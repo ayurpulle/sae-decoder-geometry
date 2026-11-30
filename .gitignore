@@ -22,3 +22,11 @@ results/test1/sigma_gemma-2-2b_val_float32.npz
 results/test1/sigma_gemma-2-2b_val_float16.npz
 results/r2_pm2/dec/
 results/r2_pm2/sigma/
+results/r2_cpl/dec/
+results/r2_rows*/dec/
+results/r2_rows*/wdec/
+results/r2_rows*/dicts/
+results/r2_rows*/sigma/
+results/r2_rows*/power/
+results/r2_cpl/*.pid
+results/r2_rows*/*.pid

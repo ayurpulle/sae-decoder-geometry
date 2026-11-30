@@ -2,8 +2,8 @@
 the 288-SAE decomposition, and the L0 share of Li et al.'s layer-12 vs layer-24 contrast.
 
 Data: the 288 Gemma Scope SAEs of results/phase1/layers.json + width_ladder_L12.json, slopes over all rows
-(as in paper/figures/make_figures_thesisB.py), named L0, the same design (intercept, log2 L0, 25 layer dummies,
-log2 width). The point estimates must reproduce thesisB_numbers.json decomposition_named_L0 (checked).
+(as in paper/figures/make_figures_gscope.py), named L0, the same design (intercept, log2 L0, 25 layer dummies,
+log2 width). The point estimates must reproduce gscope_numbers.json decomposition_named_L0 (checked).
 
 Analysis choices (fixed before looking at results):
   (a) Drop-one-factor Delta R^2 for L0, layer, width (full minus model without the factor), plus full R^2,
@@ -15,7 +15,7 @@ Analysis choices (fixed before looking at results):
   (c) Both on all 288 SAEs and on SAEs with named L0 in [30, 150] (the band containing Li et al.'s 72-124).
   (d) Li et al. contrast = slope(L24) - slope(L12), 65k SAEs (their width). Reported: Li's own SAEs (L0 72 vs 124).
       Matched contrasts, each a defensible match point:
-        - at L0 = 72 (L24 interpolated; the published thesisB number),
+        - at L0 = 72 (L24 interpolated; the published number),
         - at L0 = 124 (L12 interpolated; the interpolated case),
         - at L0 = 94.4 (geometric mean of 72 and 124, both interpolated),
         - every L0 on a 41-point log grid from 72 to 124 (both interpolated; min-max reported),
@@ -117,7 +117,7 @@ def main():
     ll0 = np.log2([saes[k]["l0"] for k in keys])
     lw = np.log2([saes[k]["n"] for k in keys])
     l0 = 2 ** ll0
-    ref = json.load(open(ROOT / "paper" / "figures" / "thesisB_numbers.json"))["decomposition_named_L0"]
+    ref = json.load(open(ROOT / "paper" / "figures" / "gscope_numbers.json"))["decomposition_named_L0"]
     out = {"notes": __doc__.split("Writes")[0].strip(), "decomposition": {}}
     for band, sel in (("all_288", np.ones(len(keys), bool)), ("L0_30_150", (l0 >= 30) & (l0 <= 150))):
         rng = np.random.default_rng(0)

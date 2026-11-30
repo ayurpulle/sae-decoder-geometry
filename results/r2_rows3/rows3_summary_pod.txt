@@ -1,0 +1,129 @@
+Pools at n = 4096 (ALL also at 8192); gamma in ranks 4-50 / 11-150 / 31-450 / 101-1000
+
+R embT: ALL 16382, rare 58 (0.4%), frequent 583 (power 0.31, 17.4 per token)
+  ALL      n  8192: 0.255 / 0.227 / 0.314 / 0.576
+  ALL      n  4096: 0.212 / 0.205 / 0.352 / 0.719   (pool 16382)
+  FIRING   n  4096: 0.210 / 0.206 / 0.353 / 0.720   (pool 16324)
+  BODY     n  4096: 0.214 / 0.208 / 0.354 / 0.724   (pool 15741)
+  RARE     n    58: 0.230 / 24.108 / 11.113 / 1.435   (pool 58)  SHORT
+  FREQUENT n   583: 0.163 / 0.220 / 0.648 / 31.866   (pool 583)  SHORT
+
+Z embT rho 0.05: ALL 9118, rare 106 (1.2%), frequent 51 (power 0.46, 17.2 per token)
+  ALL      n  8192: 0.523 / 0.719 / 0.866 / 0.953
+  ALL      n  4096: 0.513 / 0.692 / 0.834 / 1.006   (pool 9118)
+  FIRING   n  4096: 0.507 / 0.688 / 0.836 / 1.005   (pool 9012)
+  BODY     n  4096: 0.498 / 0.687 / 0.838 / 1.011   (pool 8961)
+  RARE     n   106: 0.654 / 18.359 / 21.147 / 3.176   (pool 106)  SHORT
+  FREQUENT n    51: 6.037 / 21.912 / 7.380 / 1.602   (pool 51)  SHORT
+  largest cosine with an atom, median: BODY 0.79, RARE 0.39, FREQUENT 0.37
+
+N embT rho 0.05: ALL 10174, rare 1816 (17.8%), frequent 81 (power 0.48, 17.9 per token)
+  ALL      n  8192: 0.433 / 0.546 / 0.685 / 0.851
+  ALL      n  4096: 0.412 / 0.519 / 0.669 / 0.936   (pool 10174)
+  FIRING   n  4096: 0.424 / 0.552 / 0.701 / 0.946   (pool 8358)
+  BODY     n  4096: 0.417 / 0.549 / 0.702 / 0.949   (pool 8277)
+  RARE     n  1816: 0.455 / 0.502 / 0.564 / 1.055   (pool 1816)  SHORT
+  FREQUENT n    81: 0.662 / 23.624 / 15.861 / 1.813   (pool 81)  SHORT
+  largest cosine with an atom, median: BODY 0.84, RARE 0.28, FREQUENT 0.50
+
+R embR: ALL 16384, rare 0 (0.0%), frequent 554 (power 0.20, 10.4 per token)
+  ALL      n  8192: 0.041 / 0.072 / 0.193 / 0.457
+  ALL      n  4096: 0.051 / 0.092 / 0.248 / 0.617   (pool 16384)
+  FIRING   n  4096: 0.051 / 0.092 / 0.248 / 0.617   (pool 16384)
+  BODY     n  4096: 0.052 / 0.092 / 0.249 / 0.618   (pool 15830)
+  FREQUENT n   554: 0.093 / 0.180 / 0.599 / 32.798   (pool 554)  SHORT
+
+Z embR rho 0.12: ALL 11866, rare 3131 (26.4%), frequent 59 (power 0.34, 21.2 per token)
+  ALL      n  8192: 0.408 / 0.574 / 0.856 / 0.990
+  ALL      n  4096: 0.396 / 0.559 / 0.819 / 1.033   (pool 11866)
+  FIRING   n  4096: 0.426 / 0.579 / 0.745 / 0.952   (pool 8735)
+  BODY     n  4096: 0.424 / 0.579 / 0.747 / 0.956   (pool 8676)
+  RARE     n  3131: 0.459 / 0.909 / 0.999 / 1.102   (pool 3131)  SHORT
+  FREQUENT n    59: 6.420 / 19.937 / 8.051 / 1.277   (pool 59)  SHORT
+  largest cosine with an atom, median: BODY 0.85, RARE 0.28, FREQUENT 0.35
+
+N embR rho 0.12: ALL 12589, rare 4880 (38.8%), frequent 114 (power 0.39, 22.5 per token)
+  ALL      n  8192: 0.331 / 0.479 / 0.695 / 0.860
+  ALL      n  4096: 0.327 / 0.458 / 0.665 / 0.936   (pool 12589)
+  FIRING   n  4096: 0.385 / 0.492 / 0.640 / 0.896   (pool 7709)
+  BODY     n  4096: 0.374 / 0.486 / 0.639 / 0.903   (pool 7595)
+  RARE     n  4096: 0.446 / 0.677 / 0.688 / 0.856   (pool 4880)
+  FREQUENT n   114: 0.385 / 15.616 / 19.791 / 4.140   (pool 114)  SHORT
+  largest cosine with an atom, median: BODY 0.88, RARE 0.31, FREQUENT 0.46
+
+R randL0: ALL 16384, rare 80 (0.5%), frequent 659 (power 0.34, 22.4 per token)
+  ALL      n  8192: 0.189 / 0.204 / 0.401 / 0.728
+  ALL      n  4096: 0.168 / 0.211 / 0.440 / 0.852   (pool 16384)
+  FIRING   n  4096: 0.170 / 0.212 / 0.441 / 0.853   (pool 16304)
+  BODY     n  4096: 0.132 / 0.201 / 0.432 / 0.845   (pool 15645)
+  RARE     n    80: 0.231 / 26.197 / 18.146 / 1.788   (pool 80)  SHORT
+  FREQUENT n   659: 0.610 / 0.589 / 1.171 / 29.526   (pool 659)  SHORT
+
+Z randL0 rho 0.40: ALL 14221, rare 5762 (40.5%), frequent 130 (power 0.38, 23.0 per token)
+  ALL      n  8192: 0.210 / 0.524 / 1.021 / 1.178
+  ALL      n  4096: 0.229 / 0.523 / 0.979 / 1.224   (pool 14221)
+  FIRING   n  4096: 0.218 / 0.439 / 0.705 / 0.947   (pool 8459)
+  BODY     n  4096: 0.208 / 0.421 / 0.701 / 0.954   (pool 8329)
+  RARE     n  4096: 0.367 / 0.853 / 1.426 / 1.619   (pool 5762)
+  FREQUENT n   130: 0.305 / 14.737 / 24.277 / 6.819   (pool 130)  SHORT
+  largest cosine with an atom, median: BODY 0.88, RARE 0.24, FREQUENT 0.23
+
+N randL0 rho 0.40: ALL 15429, rare 6092 (39.5%), frequent 362 (power 0.41, 18.7 per token)
+  ALL      n  8192: 0.381 / 0.636 / 0.953 / 1.113
+  ALL      n  4096: 0.385 / 0.620 / 0.918 / 1.178   (pool 15429)
+  FIRING   n  4096: 0.408 / 0.688 / 0.912 / 1.068   (pool 9337)
+  BODY     n  4096: 0.374 / 0.647 / 0.879 / 1.056   (pool 8975)
+  RARE     n  4096: 0.374 / 0.601 / 0.975 / 1.271   (pool 6092)
+  FREQUENT n   362: 0.748 / 1.330 / 17.655 / 31.026   (pool 362)  SHORT
+  largest cosine with an atom, median: BODY 0.97, RARE 0.21, FREQUENT 0.66
+
+C L0 rho 0.13: ALL 13804, rare 3387 (24.5%), frequent 64 (power 0.29, 18.3 per token)
+  ALL      n  8192: 0.397 / 0.756 / 0.782 / 0.785
+  ALL      n  4096: 0.415 / 0.714 / 0.715 / 0.866   (pool 13804)
+  FIRING   n  4096: 0.403 / 0.746 / 0.730 / 0.793   (pool 10417)
+  BODY     n  4096: 0.391 / 0.727 / 0.730 / 0.803   (pool 10353)
+  RARE     n  3387: 0.429 / 0.784 / 0.745 / 0.960   (pool 3387)  SHORT
+  FREQUENT n    64: 2.132 / 30.259 / 13.624 / 2.022   (pool 64)  SHORT
+  largest cosine with an atom, median: BODY 1.00, RARE 0.35, FREQUENT 0.52
+
+Rule (notes/prereg_rare_rows_ladder.md)
+Reproduction of the stored seed-0 standard scores (ranks 31-450 / 101-1000):
+  R embT: 0.314 / 0.576, stored 0.314 / 0.576, reproduced
+  Z embT: 0.866 / 0.953, stored 0.866 / 0.951, reproduced
+  N embT: 0.685 / 0.851, stored 0.680 / 0.837, reproduced
+  R embR: 0.193 / 0.457, stored 0.193 / 0.457, reproduced
+  Z embR: 0.856 / 0.990, stored 0.864 / 0.992, reproduced
+  N embR: 0.695 / 0.860, stored 0.699 / 0.859, reproduced
+  R randL0: 0.401 / 0.728, stored 0.401 / 0.728, reproduced
+  Z randL0: 1.021 / 1.178, stored 1.021 / 1.180, reproduced
+  N randL0: 0.953 / 1.113, stored 0.951 / 1.113, reproduced
+  C L0: 0.782 / 0.785, stored 0.786 / 0.785, reproduced
+  embR: weights match the stored run's; covariance differs from the saved Sigma by a relative 0.00e+00
+  randL0: weights match the stored run's; covariance differs from the saved Sigma by a relative 0.00e+00
+  embT: weights match the stored run's; covariance differs from the saved Sigma by a relative 0.00e+00
+  embT remainder: ALL +0.317 / +0.216; FIRING +0.348 / +0.226; BODY +0.347 / +0.225
+    FIRING against ALL: share left 1.10 / 1.05 -> DO NOT
+    BODY against ALL: share left 1.09 / 1.04 -> DO NOT
+  embT gap: ALL +0.482 / +0.287; FIRING +0.483 / +0.285; BODY +0.483 / +0.287
+    FIRING against ALL: share left 1.00 / 0.99 -> DO NOT
+    BODY against ALL: share left 1.00 / 1.00 -> DO NOT
+  embR remainder: ALL +0.417 / +0.319; FIRING +0.391 / +0.280; BODY +0.389 / +0.285
+    FIRING against ALL: share left 0.94 / 0.88 -> DO NOT
+    BODY against ALL: share left 0.93 / 0.89 -> DO NOT
+  embR gap: ALL +0.571 / +0.417; FIRING +0.496 / +0.335; BODY +0.498 / +0.338
+    FIRING against ALL: share left 0.87 / 0.80 -> DO NOT
+    BODY against ALL: share left 0.87 / 0.81 -> DO NOT
+  randL0 remainder: ALL +0.478 / +0.326; FIRING +0.472 / +0.216; BODY +0.448 / +0.211
+    FIRING against ALL: share left 0.99 / 0.66 -> PARTLY
+    BODY against ALL: share left 0.94 / 0.65 -> PARTLY
+  randL0 gap: ALL +0.539 / +0.372; FIRING +0.264 / +0.095; BODY +0.269 / +0.109
+    FIRING against ALL: share left 0.49 / 0.25 -> ACCOUNT
+    BODY against ALL: share left 0.50 / 0.29 -> ACCOUNT
+  L0 remainder: an SAE is missing
+  L0 gap: an SAE is missing
+
+The ladder's rule on the remainders (random against trained; persists at 0.70 of the trained remainder):
+  embR against embT, ALL: +0.417 / +0.319 against +0.317 / +0.216, ratio 1.31 / 1.48 -> PERSISTS
+  embR against embT, FIRING: +0.391 / +0.280 against +0.348 / +0.226, ratio 1.12 / 1.24 -> PERSISTS
+  embR against embT, BODY: +0.389 / +0.285 against +0.347 / +0.225, ratio 1.12 / 1.27 -> PERSISTS
+Statement that a remainder of this size needs no trained model, rare latents left out: INCOMPLETE (a remainder is missing; rerun with results/r2_rows present)

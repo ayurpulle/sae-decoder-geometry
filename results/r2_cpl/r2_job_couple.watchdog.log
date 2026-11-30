@@ -1,0 +1,8 @@
+[2026-11-27T09:38:58Z] [watchdog] watchdog up (pid 606): deadline 2026-11-27T16:38:58Z, idle guard <5% for 2700s, check every 60s
+[2026-11-27T10:08:00Z] [watchdog] heartbeat: GPU 99%, idle 0s, 516T free, 390 min to deadline
+[2026-11-27T10:38:03Z] [watchdog] heartbeat: GPU 100%, idle 0s, 515T free, 360 min to deadline
+[2026-11-27T11:08:05Z] [watchdog] heartbeat: GPU 100%, idle 0s, 514T free, 330 min to deadline
+[2026-11-27T11:38:10Z] [watchdog] heartbeat: GPU 100%, idle 0s, 514T free, 300 min to deadline
+[2026-11-27T12:08:13Z] [watchdog] heartbeat: GPU 100%, idle 0s, 514T free, 270 min to deadline
+[2026-11-27T12:38:15Z] [watchdog] heartbeat: GPU 99%, idle 0s, 514T free, 240 min to deadline
+[2026-11-27T13:08:18Z] [watchdog] heartbeat: GPU 100%, idle 0s, 514T free, 210 min to deadline

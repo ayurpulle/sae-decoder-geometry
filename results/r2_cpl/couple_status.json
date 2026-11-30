@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "n13": {
+   "state": "done",
+   "start_min": 0.0052665909131368,
+   "end_min": 61.99695634841919
+  },
+  "l12": {
+   "state": "done",
+   "start_min": 61.997308488686876,
+   "end_min": 96.00479100942611
+  },
+  "c04": {
+   "state": "done",
+   "start_min": 96.00566517114639,
+   "end_min": 120.9209508339564
+  },
+  "z13": {
+   "state": "done",
+   "start_min": 120.92124282519022,
+   "end_min": 183.3694916009903
+  },
+  "c08": {
+   "state": "done",
+   "start_min": 183.3697927713394,
+   "end_min": 191.83405376672744
+  },
+  "tok": {
+   "state": "done",
+   "start_min": 191.8343714038531,
+   "end_min": 194.08009173870087
+  },
+  "cembR": {
+   "state": "done",
+   "start_min": 194.08064634005228,
+   "end_min": 202.7612518509229
+  },
+  "m32": {
+   "state": "done",
+   "start_min": 202.76185434659322,
+   "end_min": 224.15404448111852
+  }
+ },
+ "notes": [
+  "pmV1L13M8192ds0: rebuilt in 53 rounds (stored 53), atom-cloud gamma differs from the stored report by at most 1.88e-12",
+  "gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0: 5367 live latents < 8192; scored on all live (fixed_n_short)",
+  "gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0: 4608 live latents < 8192; scored on all live (fixed_n_short)",
+  "gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0: 3631 live latents < 8192; scored on all live (fixed_n_short)",
+  "gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0: 4932 live latents < 8192; scored on all live (fixed_n_short)",
+  "pmV1L13M32768ds0: rebuilt in 16 rounds (stored 16), atom-cloud gamma differs from the stored report by at most 5.75e-13"
+ ],
+ "score_errors": [],
+ "job_code_sha256": "58c970eca7f220f425bc84171f97971c1b346fc27a51220f65dea9fbde65c0de",
+ "v1cmp_pmV1L13M8192ds0": {
+  "file": "results/r2/pmatch/pmV1L13M8192ds0.json",
+  "iterations": 53,
+  "atom_cloud_gamma_fixed": {
+   "(3, 50)": 0.3728208567664671,
+   "(10, 150)": 0.3603521363545287,
+   "(30, 450)": 0.5564282625095387,
+   "(100, 1000)": 0.929751933403881
+  },
+  "atom_cloud_gamma_max_abs_diff": 1.875943844709127e-12,
+  "share_top1pct": 0.318614723436804,
+  "spearman_power_rq": 0.6478818627137084,
+  "same_iterations": true
+ },
+ "v1cmp_pmV1L13M32768ds0": {
+  "file": "results/r2_pm2/pmatch/pmV1L13M32768ds0.json",
+  "iterations": 16,
+  "atom_cloud_gamma_fixed": {
+   "(3, 50)": 0.6805281949124328,
+   "(10, 150)": 0.6505084555167805,
+   "(30, 450)": 0.758754741691524,
+   "(100, 1000)": 1.0195155554759714
+  },
+  "atom_cloud_gamma_max_abs_diff": 5.74651437545981e-13,
+  "share_top1pct": 0.3444881743915523,
+  "spearman_power_rq": 0.08039356117121589,
+  "same_iterations": true
+ }
+}

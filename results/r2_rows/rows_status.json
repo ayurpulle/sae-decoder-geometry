@@ -1,0 +1,136 @@
+{
+ "steps": {
+  "n13": {
+   "state": "done",
+   "start_min": 0.384883189201355,
+   "end_min": 10.83728715578715
+  },
+  "z13": {
+   "state": "done",
+   "start_min": 10.837787493069966,
+   "end_min": 20.6405353585879
+  },
+  "n0": {
+   "state": "done",
+   "start_min": 20.641303046544394,
+   "end_min": 30.763768470287324
+  },
+  "r13": {
+   "state": "done",
+   "start_min": 30.764432601133983,
+   "end_min": 42.92407588561376
+  },
+  "r0": {
+   "state": "done",
+   "start_min": 42.92445391813914,
+   "end_min": 54.957266465822855
+  },
+  "z0": {
+   "state": "done",
+   "start_min": 54.95750357707342,
+   "end_min": 63.211490988731384
+  },
+  "z13r0": {
+   "state": "done",
+   "start_min": 63.21213725407918,
+   "end_min": 71.5440057794253
+  }
+ },
+ "notes": [
+  "pmV1L13M8192ds0: rebuilt in 53 rounds (stored 53), atom-cloud gamma differs from the stored report by at most 3.01e-12",
+  "pmV1L0M8192ds0: rebuilt in 7 rounds (stored 7), atom-cloud gamma differs from the stored report by at most 2.21e-12"
+ ],
+ "kept": [
+  {
+   "data": "L13",
+   "null": "N",
+   "rho": 0.43,
+   "fvu_eval": 0.281715762194562,
+   "step": "N",
+   "run": "gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0",
+   "n_live_eval": 14467,
+   "rare": 8487,
+   "frequent": 559,
+   "power_fvu": 0.2814188823822988
+  },
+  {
+   "data": "L13",
+   "null": "Z",
+   "rho": 0.43,
+   "fvu_eval": 0.2755925515413382,
+   "step": "Z",
+   "run": "gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4300",
+   "n_live_eval": 14612,
+   "rare": 5890,
+   "frequent": 194,
+   "power_fvu": 0.2758201366654198
+  },
+  {
+   "data": "L0",
+   "null": "N",
+   "rho": 0.13,
+   "fvu_eval": 0.11957990894012063,
+   "step": "N",
+   "run": "gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DpmV1L0M8192ds0",
+   "n_live_eval": 13363,
+   "rare": 4166,
+   "frequent": 116,
+   "power_fvu": 0.1194825215491067
+  },
+  {
+   "data": "L13",
+   "null": "R",
+   "run": "gemma-2-2b__blocks.13.hook_resid_post__real__w16384__k40__s0",
+   "n_live_eval": 16264,
+   "rare": 2527,
+   "frequent": 587,
+   "fvu_eval": 0.2875493683467947
+  },
+  {
+   "data": "L0",
+   "null": "R",
+   "run": "gemma-2-2b__blocks.0.hook_resid_post__real__w16384__k40__s0",
+   "n_live_eval": 16384,
+   "rare": 51,
+   "frequent": 605,
+   "fvu_eval": 0.11309778182979195
+  },
+  {
+   "data": "L0",
+   "null": "Z",
+   "rho": 0.13,
+   "fvu_eval": 0.11248341908803272,
+   "step": "Z",
+   "run": "gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300",
+   "n_live_eval": 13346,
+   "rare": 3709,
+   "frequent": 67,
+   "power_fvu": 0.11259537722078428
+  },
+  {
+   "data": "L13",
+   "null": "Z",
+   "rho": 0.0,
+   "fvu_eval": 0.013411637717258604,
+   "step": "Z0",
+   "run": "gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.0000",
+   "n_live_eval": 9880,
+   "rare": 63,
+   "frequent": 34,
+   "power_fvu": 0.013426765345876317
+  }
+ ],
+ "job_code_sha256": "e3c243e57cc5e0bba417e1115e684c054cfb594e969b6193a44a1d0c887ddaa4",
+ "v1cmp_pmV1L13M8192ds0": {
+  "file": "results/r2/pmatch/pmV1L13M8192ds0.json",
+  "iterations": 53,
+  "atom_cloud_gamma_max_abs_diff": 3.0065949729873864e-12
+ },
+ "v1cmp_pmV1L0M8192ds0": {
+  "file": "results/r2/pmatch/pmV1L0M8192ds0.json",
+  "iterations": 7,
+  "atom_cloud_gamma_max_abs_diff": 2.206679283744961e-12
+ },
+ "score_errors": [],
+ "couple_notes": []
+}

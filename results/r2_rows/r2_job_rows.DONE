@@ -1,0 +1,6 @@
+job=r2_job_rows
+status=DONE
+exit_code=0
+reason=job exited 0
+time=2026-11-27T20:02:01Z
+pod=ldzm24oykor2r4

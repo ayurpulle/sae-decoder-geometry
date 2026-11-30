@@ -1327,3 +1327,620 @@ trained model; coherence hypothesis narrowed, two cheaper checks), limitations, 
 model is not needed to produce a remainder of this size under this null; not that the cause is the same. Fig13 now shows the
 three-seed reference settings and the 32,768-atom setting (make_fig_null_r2.py fig_pmatch only; paper_numbers_r2.json and all
 tab_*.tex byte-identical after regeneration). Fig14 unchanged (first run; caption points to Table tab:pmatch2 and Fig13).
+
+## 2026-11-24 - Second draft folded into thesisA.tex; citation order
+
+The measurement-only draft (the 288-SAE re-measurement) is removed. Everything it reported that thesisA.tex lacked is now
+Appendix app:gscope of thesisA.tex: reproduction table, variance decomposition (named and measured L0), the layer-12 law in all
+four windows with width and row-count effects, the raw layer-13 k sweep with live counts and corrections, Li et al.'s contrast
+at matched L0 (0.214 -> 0.156), window dependence of the layer profile, gamma ranges across layers, the 20-cell cross-layer
+correlation table, Sigma token-count effects over 26 layers, massive-activation dimensions, frequency and near-duplicate
+details, the effect ledger and the reporting checklist. Tables tab:live (rows 0.25, 0.75, 1.5) and tab:li (SAE codes, firing
+indicators) gained rows. Section 5.1 and the Discussion point to the appendix. No new experiment.
+
+Renamed: `paper/figures/make_figures_thesisB.py` -> `make_figures_gscope.py`, its outputs `thesisB_fig*` -> `gscope_fig*` and
+`thesisB_numbers.json` -> `gscope_numbers.json` (regenerated: numbers byte-identical); `experiments/review5_regression.py`
+updated to the new path. Removed `paper/thesisB.tex`, `paper/thesisB.bib`, `paper/build/thesisB.pdf`.
+
+Bibliography style changed from plainnat to unsrtnat so references are numbered in order of first citation.
+
+## 2026-11-24 - Coherence on the ladder SAEs (CPU, post hoc)
+
+`experiments/ladder_coherence.py` -> `results/r2/pilot_power/ladder_coherence.json`. Same measure as the eight-layer analysis
+(n_live * mean squared off-diagonal correlation of U^T C U in a window); reproduces 4.423 / 0.556 (L13) and 6.108 / 0.277 (L0).
+Independent points with diagonal covariance read 1.00.
+
+Ranks 31-450, real (3 seeds) / power-matched null SAE / equal-power null SAE:
+embT 9.19 / 1.32 / .05-.06; embR 1.89 / 1.44 / .24; Gemma L0 6.01 / 1.16 / .27-.28; randL0 3.19 / 2.62 / .39-.40;
+Gemma L13 4.32 / 1.70 / .54-.56; randL13 2.96 / .51 / .06 (degenerate).
+
+Reading: coherence is higher with trained weights at every rung, but it does not track the remainder (embR: 1.9 vs 1.4 with
+remainder .51; randL0: 3.2 vs 2.6 with remainder .55). On the untrained data real and null differ in the diagonal profile
+instead (embR sorted-diagonal slope .01 of Sigma's vs .75 for the null): isotropic directions with power tied to direction,
+against null atoms shaped by Sigma^{1/2}. Equal-power null SAEs are below 1 because their dictionary is diagonal by
+construction (.009-.021) and rise with rho (L13: .09, .29, .56).
+
+Paper: Discussion "What the remainder could be" rewritten (coherence no longer offered as an account of the remainder in
+general; Sigma^{1/2} shaping named as a choice; three tests); Section 2 wording on the construction's starting point; Appendix
+"Local analyses": scale of the coherence, ladder paragraph, Table tab:ladcoh.
+
+## 2026-11-26 - Equal-power identity, isotropic floor and coupled dictionaries (CPU, post hoc)
+
+`experiments/coupling_precheck.py --exact` -> `results/r2/pilot_power/coupling_precheck.json`. No SAE trained.
+
+Identity: for A^T A = Sigma the unit-direction second moment is sum_j a_j a_j^T / p_j, so equal powers give Sigma / p. The
+equal-power dictionary iterated to exactly equal powers (cov err 3e-13) has atom-cloud gamma 1.000 in all four windows (L13,
+embR). The paper's R Sigma^{1/2} atoms have power cv .08-.13 (.34 embT) and read .985-1.002.
+
+Isotropic floor at n = 8,192 vs real SAE (4 windows): embR .035/.064/.174/.420 vs .040/.072/.192/.456 (real is at the floor);
+embT .033/.073/.185/.419 vs .260/.224/.313/.574; randL0 .041/.081/.201/.432 vs .188/.207/.402/.727; L0 .042/.092/.209/.451 vs
+.315/.304/.375/.623; L13 .032/.072/.203/.456 vs .466/.484/.595/.863.
+
+Coupled power-matched dictionaries (same capped power list as V1; atoms placed on Sigma's eigen-directions in order of power
+with a Gaussian band of w decades in rank; then V1's alternating iteration to exact covariance). Atom-cloud gamma:
+L13  w=inf .383/.356/.558/.928 (reproduces stored V1 atoms .373/.360/.556/.930), w=.8 .163/.189/.404/.750,
+     w=.4 .060/.123/.304/.535, w=.1 .077/.161/.400/.685
+L0   V1 .871/.860/.860/.941, w=.8 .498/.543/.621/.739, w=.4 .439/.469/.425/.472, w=.1 .450/.508/.504/.384
+embR V1 .907/.837/.810/.896, w=.4 .436/.493/.404/.435, w=.1 .367/.500/.487/.340
+Coupled atoms: Spearman(power, rq) .95-1.00, median rq below 1; real latents .20-.58, median rq 1.1-3.0.
+
+Reading: at L13 V1's atoms are already as flat as real in 31-450 (.56 vs .60), so the remainder there arises between atoms
+and SAE (.56 -> .75), not from missing coupling. At L0 coupling brings the atoms to .43 / .47 in the bulk (real .375 / .623).
+On embR the SAE-latent power list cannot reach the floor (.40 vs .19): latent powers are not the source's powers.
+Atoms -> SAE shift (31-450): +.19 (L13, rho .43), +.29 (randL0, rho .40), -.13 (L0, rho .13), -.11 (embR, .12), -.11 (embT, .05).
+
+## 2026-11-26 - Identity and reframing written into thesisA.tex
+
+No new computation; numbers from `results/r2/pilot_power/coupling_precheck.json` and stored rows.
+Section 4: new paragraph "What equal power fixes" (the identity; gamma = 1 for the equal-power dictionary is forced; isotropic
+extreme; statements are about dictionaries). Power-matched paragraph: the forced alignment is what moves the cloud; the
+construction stays near the steep end. Introduction and related work: one sentence each. Section 5.2: the gap's reference point
+is built in. Section 5.3: matching the power list is not matching the coupling (layer-0 coupled atoms .43 / .47 vs real
+.38 / .62). Section 5.5: the real embR decoder is at the isotropic floor. Discussion: third paragraph rewritten around the
+identity, with two cautions (an SAE does not reproduce its atoms' cloud; real latents are not coupled like the coupled
+dictionaries) and three remaining tests. Limitations and Conclusion: one sentence each. New Appendix app:identity (after
+app:pmatch) with Tables tab:isofloor, tab:coupled, tab:atomsae.
+Correction to an earlier reading: the atoms -> SAE shift does not track the dense share (same L13 atoms, rho .42-.43: +.09,
++.19, +.32 at 8, 16, 32 active atoms; 32,768 atoms: about -.11 at rho 0 and at rho .34).
+Abstract not yet changed (change-list item 3).
+
+## 2026-11-26 - FVU-versus-k check at layer 13 (stored runs only)
+
+Script `experiments/fvu_curve_check.py` -> `results/r2/pilot_power/fvu_curve_check.json`. No training.
+Measured, real (3 seeds) against the equal-power null with 16 active atoms and rho .43 (2 seeds), k = 8, 16, 24, 32, 40, 48,
+64, 128: FVU real .453 .378 .335 .308 .288 .274 .253 .212; null .544 .357 .313 .290 .276 .264 .247 .206; null minus real
++.091 -.021 -.022 -.017 -.012 -.009 -.006 -.007. The null's curve steps where k passes its active count (-.187 from k = 8 to
+16, real -.074); from 16 up the two fall at the same rate. Real has 6.2-6.5k live latents at k = 8; a healthier real SAE
+would widen the k = 8 miss, not close it.
+The 8-, 16- and 32-atom settings were trained at k = 40 only, with rho .43, .43, .42 (FVU .265, .276, .293; target .288), so
+stored runs cannot choose between them. Remainders at k = 40 (power-matched minus real, 31-450 / 101-1000): .050 / .038,
+.155 / .130, .286 / .262.
+Extrapolation (allocation model: strongest j atoms kept, k - j latents on the dense share at the measured Gaussian-null
+cost; one constant +.025 fitted on the 16-atom curve at k >= 16; reproduces that curve within .008 and the two stored
+k = 40 points of the other settings within .004; too low by .06 at k below the active count). With rho re-tuned to match at
+k = 40, predicted null minus real at k = 8 / 16 / 24: 8 atoms -.016 / -.021 / -.010; 12 atoms +.020 / -.010 / -.006;
+16 atoms +.052 / +.004 / -.002; 32 atoms +.141 / +.058 / +.022 (lower bounds). From k = 32 up all settings are within .02.
+Reading: the FVU curve should exclude the 32-atom setting (largest remainder) and separates 8 from 16 atoms only at k = 8.
+The model assumes equal atom power; the power-matched null was trained at k = 40 only.
+
+## 2026-11-26 - "What the calibration leaves open" written into thesisA.tex
+
+No new computation; numbers from `results/r2/pilot_power/fvu_curve_check.json` and stored rows.
+Section 4 (equal-power null): the calibration supplies one number and leaves M and L free. Section 5.3: one sentence after
+the reference-setting remainder, and a new two-paragraph passage "What the calibration leaves open" (three free quantities,
+one constraint; power-matched nulls with 8, 16, 32 active atoms pass at rho .43, .43, .42 and 32,768 atoms at rho .34;
+layer-13 remainder known only as the range .04-.29; layer 0 and the ladder have one setting; reference null's FVU within
+.023 of real's for k = 16-128 and .09 above at k = 8). Introduction, Discussion (first paragraph of "What the remainder
+could be" and the second remaining test), Limitations and Conclusion: one or two sentences each. Appendix app:robust: new
+paragraph "FVU against k" with Table tab:fvuk (real, equal-power null, Gaussian null, live counts) and a paragraph on the
+allocation model, stated as an untested extrapolation. Paper builds at 44 pages, no undefined references or overfull boxes.
+Abstract not changed (change-list item 3).
+
+## 2026-11-26 - Abstract, introduction and conclusion re-led with absolute values
+
+No new computation. Abstract: now gives the bulk gamma at layer 13 for real SAEs (.60 / .86), the equal-power null's SAE
+(.93 / 1.16) and the power-matched null's SAE (.75 / .99), says part of the gap is built in by the identity, and gives the
+remainder as .13-.16 in the reference setting, .04-.29 across settings at layer 13 and .29-.36 at layer 0, then the values
+without a trained model (.40-.51 and .39-.55). The closed-share percentages, the failed-predictions sentence and the quality
+sentence are out of the abstract; the last two were already in the Discussion (SAE quality; Limitations) and Appendix
+app:prereg. Introduction: gamma defined before first use; third and fourth paragraphs lead with the same values, with the
+43-78% share kept as a secondary figure; contributions 2 and 3 reworded (the identity; exponents and remainder range).
+Conclusion: same order. Paper builds at 44 pages, no undefined references or overfull boxes.
+
+## 2026-11-27 - GPU run: FVU curves across generator settings, coupled null at layer 0, token identity
+
+Rules, runs and predictions: `notes/prereg_coupled_fvuk.md` (final 2026-11-27 00:49 UTC, with hashes). Job
+`experiments/r2_job_couple.py` (sha256 58c970ec...), rules applied by `experiments/r2_couple_summary.py`
+(bdb9aad5...); both hashes equal the note's after the run. Results in `results/r2_cpl/` (31 rows in
+`runs_couple.jsonl`, `couple_summary.json`, `token_identity.json`, `couple_status.json`).
+Pod: one RTX PRO 4500 (32 GB), secure cloud, $0.72/h, created 09:22 UTC, job 09:38:58-13:25:18 UTC (226 min, all
+eight steps done, 0 scoring errors, every calibration matched at its first run), pod deleted 13:29 UTC after a
+checksum comparison of every pulled file; cost about $2.94. About 17 minutes were lost
+before the job started (first push copied an untracked local folder and failed on chown; setup wrote its venv to a
+network mount). `gpu/push_r2.sh` now copies an allow-list without owners and has a `couple` mode; `gpu/pull_r2.sh`
+takes the results directory as a third argument.
+
+Part 1, layer 13, shape of the FVU curve (D(k) = [F(k) - F(40)] minus the same for real; fits if |D(16)|, |D(24)| <= .03
+and D(8) <= +.03). Real F = .453 .378 .335 .288 at k = 8, 16, 24, 40.
+  power-matched, 8,192 atoms, L = 8:  F .365 .328 .305 .272, D -.071 -.034 -.014, DOES NOT FIT, remainder .050 / .038
+  power-matched, L = 12 (new):        F .382 .339 .313 .277, D -.060 -.028 -.011, FITS,         remainder .106 / .086
+  power-matched, L = 16 (reference):  F .399 .351 .321 .282, D -.048 -.021 -.008, FITS,         remainder .155 / .129
+  power-matched, L = 32:              F .449 .381 .341 .293, D -.009 -.003 +.001, FITS,         remainder .286 / .262
+  power-matched, 32,768 atoms, L = 16: F .394 .366 .333 .290, D -.061 -.015 -.005, FITS,        remainder .054 / .076
+  equal-power, L = 8:   F .391 .322 .294 .265, D -.039 -.033 -.019, DOES NOT FIT, gap .163 / .171
+  equal-power, L = 12:  F .469 .338 .303 .270, D +.034 -.023 -.015, DOES NOT FIT, gap .258 / .235
+  equal-power, L = 16:  F .544 .357 .313 .276, D +.103 -.009 -.010, DOES NOT FIT, gap .339 / .292 (stored, two seeds)
+  equal-power, L = 32:  F .689 .528 .367 .293, D +.231 +.144 +.027, DOES NOT FIT, gap .572 / .473
+Remainder over the settings that fit: .054-.286 / .076-.262 (8,192 atoms only: .106-.286 / .086-.262); over all
+settings .050-.286 / .038-.262. The rule script quotes the 8,192-atom range and lists the 32,768-atom setting as an
+extra; the paper quotes both. The reference setting fits, so .13-.16 stays the reference remainder. No equal-power
+setting fits. Three misses are within .004 of the tolerance (both nulls at L = 8, equal-power at L = 12). L = 12 at
+k = 40: both nulls matched at rho .43 (FVU .270, .277); power matching closes 59% / 64%. The four power-matched k = 8
+SAEs at 8,192 atoms have 3,631-5,367 live latents (scored on all; gamma at k < 40 is descriptive only).
+Noticed after the run, not in the rule: among the 8,192-atom settings the remainder grows as the null's curve
+approaches real's; L = 32 follows real within .009 and has the largest remainder.
+Predictions: Z L = 32 does not fit with D(16) >= .05 held; Z L = 8 fits and Z L = 12 fits failed; N L = 32 does not fit
+failed; N L = 8 fits failed; N L = 16 given .4 of fitting, fits; D_N(8) < D_Z(8) at L = 16 held; remainder at L = 12
+between L = 8 and 16 held.
+
+Part 2, layer 0, coupled power-matched null (same Sigma and capped power list, atoms placed along Sigma's
+eigen-directions in order of power; rebuilt dictionaries agree with the pre-check to 4e-5). R = .375 / .623,
+N = .738 / .916; BRACKETS at or below .425 / .673, REDUCES at or below .556 / .769.
+  w = 0.4, three seeds, rho .13, FVU .122 (target .114): C = .783 +- .005 / .785 +- .001; all four windows
+  .394 / .757 / .783 / .785; atoms .439 / .469 / .425 / .472. NO CHANGE in both windows -> verdict NO CHANGE.
+  Ranks 31-450: .045 further from real than N. Ranks 101-1000: .131 closer, 45% of the remainder.
+  w = 0.8, one seed, FVU .117: C = .734 / .873 (atoms .621 / .739).
+  SAE latents (seed 0, 1M fresh samples): Spearman(power, Rayleigh quotient) -.54 (w 0.4), -.48 (w 0.8); atoms +.999,
+  +.989; real +.21. Top-1% power share .31 and .28; atoms .10; real .11. The power-matched null's SAEs at layer 0
+  already had -.53 to -.55 and .29-.30 in stored rows, so the SAE does not inherit the dictionary's coupling.
+  embR extra (w 0.4, one seed, rho .12, FVU .108 against .085): C = .764 / .731; R .192 / .456; N .699 / .859;
+  Spearman -.59, top-1% share .42.
+Predictions: C(0.4) in .30-.55 / .40-.62 failed; NO CHANGE had probability .20; C(0.4) < C(0.8) < N in both windows
+failed (reversed in ranks 31-450); SAE Spearman >= .6 failed; coupled SAE steeper than real in the top windows held.
+
+Part 3, token-identity share (2M tokens, class means from the first half applied to the second; 14,598 token ids
+with at least 5 occurrences, covering 87.4% of the second half's tokens): random embeddings .872 (1.0000 among tokens
+with a class mean, check passed); random model block 0 .474 (.544); trained Gemma-2-2B layer 0 .677 (.854). Rule:
+<= .50 -> two comparisons. The value is at the line and the conditional figure would be "overlapping". The random
+model's embedding and block-0 weights hash to the ladder's. Prediction (.50-.90 with .6, >= .90 with .3) failed.
+
+Written into `paper/thesisA.tex`: abstract, introduction, Section 4 (two sentences), Section 5.3 (new passage "A
+coupled null at layer 0"; "What the calibration leaves open" rewritten around the curve run), Section 5.5 (fourth
+qualification), Discussion (Limitations, "What the remainder could be", remaining tests), Conclusion, Appendix
+app:prereg (new paragraph, predictions, hashes, seven table rows), app:identity (SAEs on coupled dictionaries, three
+rows in Table tab:atomsae), app:ladder (token identity), app:robust (Table tab:fvushape, the model's test). Paper
+builds at 47 pages, no undefined references or overfull boxes.
+
+## 2026-11-27 - What the dense Gaussian share does to a null's SAE (stored runs, no training)
+
+Script `experiments/dense_share_check.py`, output `results/r2/pilot_power/dense_share_check.json`; it also writes
+`paper/figures/tab_dense_r2.tex` and `paper/figures/tab_split_r2.tex`. Nothing here was planned in advance.
+
+Why the null has a dense share. With at most 8,192 atoms and rho = 0 a k = 40, width-16,384 SAE leaves FVU .007-.027
+(a latent for every atom, 40 active latents for 16 active atoms). With 32,768 equal-power atoms it leaves .309 at
+layer 13 (target .288, matched without a dense share) and .354 at layer 0 (target .114, cannot be matched).
+
+Gamma against rho, reference equal-power null, seed 0, bulk windows (ranks 31-450 / 101-1000), rho 0 -> calibrated:
+  L0  .950/1.010 -> .906/1.030   L3  .977/1.010 -> .927/1.045   L6  .951/1.007 -> .924/1.055
+  L9  .933/1.006 -> .930/1.101   L13 .868/.989  -> .930/1.156   L17 .882/.996  -> .879/1.117
+  L21 .922/.992  -> .948/1.101   L24 .894/.975  -> .956/1.125
+  Net change -.050 to +.062 in ranks 31-450 and +.021 to +.167 in ranks 101-1000. Top windows fall by .32-.43 and
+  .18-.33. Gap to real at rho 0: .26-.58 / .13-.39; at the calibrated share .23-.55 / .27-.47. At layer 13 in ranks
+  101-1000 the gap is .126 at rho 0 and .293 at rho .43. Live latents 9,927-11,055 -> 13,390-14,572.
+Generator settings at rho 0 against the calibrated share (8, 16, 32 active atoms):
+  L13 ranks 31-450 .891/.868/.908 -> .758/.930/1.168; ranks 101-1000 .980/.989/.982 -> 1.035/1.156/1.337
+  L0  ranks 31-450 .949/.950/.943 -> .809/.906/1.028; ranks 101-1000 .994/1.010/.986 -> .983/1.030/1.143
+  So the dependence of the equal-power gap on the number of active atoms comes with the dense share.
+Gaussian null (all dense): 1.42 / 2.75 at layer 13, 1.40 / 2.72 at layer 0.
+Overflow setting (65,536 atoms, 64 active, in place of the dense share): .226/.510/.932/1.156 against the reference
+null's two seeds .243,.220 / .511,.518 / .930,.939 / 1.156,1.155. Not a test of the Gaussian assumption: on its own
+that dictionary gives SAEs within .001 FVU of the Gaussian null's.
+Real is flatter than the equal-power null in both bulk windows at every Gemma-2-2B layer, setting and rho stored
+(smallest difference .112). Exception outside Gemma: randL13 at rho .30, ranks 101-1000 (null 1.107, real 1.161).
+
+Latents by firing rate (1M tokens; frequent > 1% of tokens, rare < 0.01%; an atom is active on .05-.4%):
+  SAE                         frequent n / power / active per token   between n / act.   rare      top 1%
+  L13 real                    587 / .42 / 14.7                        13,152 / 25.2      16%       .35
+  L13 equal power rho .43     192 / .48 / 23.0                         8,503 / 16.9      44%       .48
+  L13 power matched (3 seeds) 559 / .56 / 26.9                         5,420 / 13.0      62%       .53
+  L13 power matched L = 8     571 / .59 / 31.6                         6,507 /  8.3      55%       .56
+  L13 power matched L = 32    376 / .54 / 21.2                         5,517 / 18.7      63%       .52
+  L13 pm 32,768 atoms rho .34 640 / .54 / 29.8                        12,612 / 10.1      19%       .52
+  L13 pm 32,768 atoms rho 0    97 / .14 / 25.5                        15,414 / 14.5       4%       .22
+  L0 real                     605 / .16 / 19.0                        15,728 / 21.0      0.3%      .11
+  L0 equal power rho .13       68 / .26 / 17.7                         9,575 / 22.3      34%       .27
+  L0 power matched (3 seeds)  113 / .28 / 18.8                         9,070 / 21.2      37%       .29
+  L0 coupled w = 0.4           65 / .29 / 18.2                        10,362 / 21.8      30%       .31
+- In the equal-power null's SAE the frequent latents hold the whole top-1% share (118 of the top 156 latents at layer
+  13; group power .484 against top-1% .484). So the null SAE's power concentration is the coding of the dense share.
+- The frequent group exists in real SAEs too (about 600 latents) and at rho 0 (97 latents, 25.5 active per token, but
+  14% of the power): TopK fills 40 places whatever the source offers. The dense share adds the power.
+- Rare latents are 30-63% of live latents in the 8,192-atom nulls at layers 13 and 0, against 16% and 0.3% for real.
+  They are in the pool gamma is drawn from (41% and 28% of it for the two equal-power SAEs). Their median Rayleigh
+  quotient is 3.3 and 3.8 against 1.3 and 2.0 for the latents in between.
+- Decoder rows were not kept (only each decoder's covariance), so gamma with the rare or the frequent latents left
+  out cannot be computed. Open: how much those two groups contribute to a null's gamma, the gap and the remainder.
+  One retrained null SAE with its rows kept would answer it.
+
+Written into `paper/thesisA.tex`: introduction (one clause), Section 4 (new paragraph "Why the null has a dense
+share"), Section 5.2 (overflow sentence; new paragraph "What the dense share contributes"), Section 5.3 (third
+qualification rewritten with both readings of the concentration check; one sentence in "What the calibration leaves
+open"), Discussion (Limitations, "What the remainder could be", remaining tests), Appendix app:prereg (sixth
+descriptive comparison), app:pmatch (manipulation check), app:primary (pointer), new Appendix app:dense with Tables
+tab:dense and tab:split. Paper builds at 50 pages, no undefined references or overfull boxes.
+
+## 2026-11-27/28 - GPU run: scoring without the rarely firing latents (layers 13 and 0)
+
+Rule and predictions: `notes/prereg_rare_rows.md` (final 18:43 UTC, before the pod was created). Job
+`experiments/r2_job_rows.py` (sha256 e3c243e57cc5..., equal on the pod and in the status file), rule script
+`experiments/r2_rows_summary.py` (adaa7f91f1a1...), later checks `experiments/r2_rows_extra.py`, table
+`paper/figures/make_tab_rows_r2.py`. Output `results/r2_rows/` (1.2 GB: decoder rows in wdec/, per-latent arrays in
+latents/, both V1 dictionaries, rows_summary.json/.txt, rows_extra.json). Encoders kept locally in the git-ignored
+`cache/saes_rows` and `cache/saes_rows_real`.
+
+Run. Pod `ldzm24oykor2r4`, RTX PRO 4500 Blackwell, EU-RO-1, $0.72/h, created 18:44:06 UTC; job 18:46:18 to 20:02:01
+(75 min), seven SAEs, 0 errors. The laptop slept from about 19:20 to 22:30 UTC, so nothing was pulled after 19:19; the
+pod stopped itself at about 20:23 (20 min grace). Restarting it was refused (its machine's GPU had been taken), so it
+was started without a GPU from the console on 2026-11-28 at 10:33 UTC, pulled and checksum-verified, and deleted at
+10:38 UTC (lookup 404, no pods, no volumes). Cost $1.81, of which GPU $1.18 and the rest disk
+while it sat stopped. Lesson recorded: keep a job's results on a network volume.
+
+Reproduction (standard score, all live latents, 8,192 rows; stored seed-0 value in brackets), ranks 31-450 / 101-1000:
+  L13 R .599/.864 (.595/.866)  Z .932/1.156 (.930/1.156)  N .746/.991 (.751/.994)
+  L0  R .375/.625 (.376/.625)  Z .903/1.029 (.906/1.030)  N .741/.918 (.734/.916)
+V1 dictionaries rebuilt in 53 and 7 rounds (stored 53 and 7), atom clouds within 3e-12. Real tokens: covariance equal
+to the saved Sigma at layer 13, relative 3.2e-5 at layer 0.
+
+Pools at 4,096 rows (rare = fires on < 0.01% of 1M tokens; frequent = > 1%):
+  SAE     live    rare          all live       without rare    without rare and frequent   rare alone
+  L13 R   16,264  2,527 (16%)   .605 / .974    .633 / .994     .632 / .999                 .542 / 1.081 (2,527 rows)
+  L13 Z   14,612  5,890 (40%)   .901 / 1.209   .729 / .970     .719 / .974                 1.203 / 1.568
+  L13 N   14,467  8,487 (59%)   .722 / 1.067   .745 / .933     .626 / .894                 .767 / 1.097
+  L0  R   16,384     51 (0.3%)  .410 / .777    .410 / .777     .408 / .779
+  L0  Z   13,346  3,709 (28%)   .870 / 1.092   .835 / 1.013    .838 / 1.017                .999 / 1.151 (3,709 rows)
+  L0  N   13,363  4,166 (31%)   .724 / 1.005   .735 / .977     .735 / .979                 .733 / .941
+  L13 Z at rho 0: 9,880 live, 63 rare; .836 / 1.046 all live, .835 / 1.043 without rare.
+Gap (Z - R): L13 +.296/+.235 -> +.096/-.024; L0 +.460/+.315 -> +.425/+.237.
+Remainder (N - R): L13 +.117/+.094 -> +.112/-.061 (without frequent too: -.006/-.105); L0 +.314/+.228 -> +.325/+.201.
+Verdicts by the rule. Remainder, rare left out: layer 13 PARTLY (.96 / -.65 of it left), layer 0 DO NOT (1.04 / .88).
+Secondary: gap ACCOUNT at layer 13 (.32 / -.10), PARTLY at layer 0 (.92 / .75); rare and frequent left out: remainder
+ACCOUNT at layer 13, DO NOT at layer 0. Both conditions (reproduction, pool size) met.
+Power matching without rare latents: Z - N = -.016 / +.037 at layer 13 (closes none of the gap; 60% on all live at
+4,096 rows); at layer 0 it closes 24% / 15% (32% / 28% on all live).
+
+Checks chosen afterwards (`rows_extra.json`):
+- 8,192 rows where the pool allows: L13 gap .332/.292 -> .139/.027; L0 gap .528/.404 -> .492/.327; L0 remainder
+  .366/.294 -> .386/.271. (L13 N has 5,980 latents that are not rare.)
+- Threshold .001% / .01% / .1%: L13 gap .189/.070, .096/-.024, .013/-.030; remainder .155/.020, .112/-.061,
+  .029/-.070. L0 gap .423/.246, .425/.237, .397/.226; remainder .320/.203, .325/.201, .300/.188. At .1% the real
+  SAE loses 8,861 of 16,264 latents.
+- Largest cosine with an atom, median: latents between the thresholds .83-.97 (84-99% above .7; only 3% of L13 Z
+  above .9); rare .18-.29; frequent .18-.56. L13 Z's between-latents read .719/.974 where its atoms read .955/1.047.
+- On firing latents the dense share flattens the equal-power null's SAE (.835/1.043 at rho 0, .729/.970 at rho .43);
+  its rise on all live latents is in the rare rows.
+
+Predictions: held: DO NOT at layer 0; Z's ranks 101-1000 falls by >= .05 at layer 13 (fell .24); R moves < .03 at both
+layers; fewer than 5,500 of L13 N's latents match an atom at .9 (3,890). Failed: DO NOT at layer 13 (outcome PARTLY,
+given .25); Z without rare within .05 of its atoms (.23 / .08 below); at least 7,500 of each Z matched at .9 (292 and
+4,050).
+
+Reading. At layer 13 most of the equal-power gap and all of what power matching closed sit in rows of null latents
+that almost never fire. Among latents that fire on >= .01% of tokens the real decoder is flatter than either null by
+.10-.11 in ranks 31-450 and not in ranks 101-1000. At layer 0 the gap and the remainder stand (.42/.24 and .32/.20).
+One seed per condition; two layers; nothing else in the paper was rescored.
+
+Written into `paper/thesisA.tex`: abstract, introduction (new paragraph), Section 5.2 (one sentence), Section 5.3
+(pointer; new passage "With the rarely firing latents left out"), Discussion (reporting, limitations, "What the
+remainder could be", remaining tests), Conclusion, impact statement, Appendix app:prereg (fourth note, hash item,
+three table rows, seventh descriptive comparison), Appendix app:dense (run details, Table tab:rows, class readings,
+rho = 0 run, later checks, what it does not show). Paper builds at 53 pages, no undefined references or overfull boxes.
+
+## 2026-11-28 - GPU run: the equal-power gap without rarely firing latents at the other six layers
+
+Rule and predictions: `notes/prereg_rare_rows_layers.md` (file time 10:52:27 UTC; storage volume created 10:52:39,
+pod 10:52:58, job started 10:54:27). Job `experiments/r2_job_rows2.py` (sha256 25c13cabc461..., equal on the pod and
+in the status file), rule script `experiments/r2_rows2_summary.py` (3e799b492b25...), which calls the unchanged
+`r2_rows_summary.py`; later checks `experiments/r2_rows_extra.py --dir results/r2_rows2`; table
+`paper/figures/make_tab_rows_layers_r2.py`. Output `results/r2_rows2/` (1.8 GB: decoder rows in wdec/, per-latent
+arrays in latents/, rows_summary.json/.txt, rows2_layers.json, rows_extra.json). Encoders kept locally in the
+git-ignored `cache/saes_rows2` and `cache/saes_rows2_real`.
+
+Run. Pod `y1dz48fxg716ee`, RTX PRO 4500 Blackwell, EU-RO-1, $0.72/h, with /workspace on a 360 GB network volume
+(`fn3r7vjuv1`) so that results would outlive the pod. Job 10:54:27 to 12:45:41 UTC (111 min): six equal-power null
+SAEs while the real tokens of the six layers were collected in a second process, then six real SAEs; 0 errors. Results
+pulled every 4 minutes during the run; final pull checksum-identical; pod and volume deleted at 12:52 UTC (lookup 404,
+no pods, no volumes). Cost $1.48.
+
+Reproduction: all twelve SAEs have FVU within 0.0005 of the stored seed-0 ones and, scored the standard way, bulk
+gamma within 0.0042. Recollected real tokens: covariance differs from the saved Sigma by a relative 2.6e-4 to 3.2e-4
+at layers 3, 6, 9 and 1.6e-3 to 2.5e-3 at layers 17, 21, 24 (scores use the saved Sigma). The summary rerun on the
+laptop equals the pod's on every pool the rule uses.
+
+Pools at 4,096 rows, ranks 31-450 / 101-1000 (rare = fires on < 0.01% of 1M tokens):
+  layer rho   R live  rare          Z live  rare          R all        R w/o rare   Z all         Z w/o rare
+  3     .25   16,382    643 (3.9%)  14,160  5,473 (38.7%) .617 / .778  .623 / .781  .900 / 1.054  .813 / .914
+  6     .29   16,363  1,719 (10.5%) 14,353  5,716 (39.8%) .682 / .823  .702 / .837  .913 / 1.063  .829 / .922
+  9     .34   16,344  1,797 (11.0%) 14,304  5,729 (40.1%) .641 / .880  .661 / .889  .920 / 1.134  .785 / .947
+  17    .35   16,184  2,217 (13.7%) 13,983  5,570 (39.8%) .531 / .885  .551 / .895  .853 / 1.182  .692 / .966
+  21    .32   16,361  1,690 (10.3%) 13,977  5,462 (39.1%) .474 / .795  .484 / .798  .918 / 1.157  .740 / .958
+  24    .40   16,361  1,818 (11.1%) 14,233  5,647 (39.7%) .431 / .809  .441 / .815  .921 / 1.183  .730 / .959
+The null SAEs have 81-197 frequent latents and 8,323-8,590 between the thresholds (the dictionary has 8,192 atoms).
+Their rare rows alone read 1.12-1.25 / 1.20-1.50.
+
+Gap (Z - R), all live -> rare left out, share left, verdict by the rule:
+  layer  3: +.282 / +.276 -> +.190 / +.132   .67 / .48   PARTLY
+  layer  6: +.231 / +.239 -> +.126 / +.085   .55 / .35   PARTLY
+  layer  9: +.279 / +.254 -> +.124 / +.058   .44 / .23   ACCOUNT
+  layer 17: +.321 / +.298 -> +.141 / +.072   .44 / .24   ACCOUNT
+  layer 21: +.444 / +.362 -> +.256 / +.160   .58 / .44   PARTLY
+  layer 24: +.490 / +.375 -> +.289 / +.144   .59 / .38   PARTLY
+  (first run: layer 13 +.296 / +.235 -> +.096 / -.024, ACCOUNT; layer 0 +.460 / +.315 -> +.425 / +.237, PARTLY)
+Leaving out the frequent latents as well changes the gap by at most .011. Both conditions met at every layer.
+
+Eight-layer reading: with rare latents left out, real is flatter than the null by >= 0.05 in ranks 31-450 at 8 of 8
+layers and in ranks 101-1000 at 7 of 8 (layer 13 fails). By the note's rule the statement SURVIVES. Smallest passing
+values: .058 (layer 9) and .072 (layer 17), ranks 101-1000.
+
+Checks chosen afterwards (`results/r2_rows2/rows_extra.json`):
+- 8,192 rows (every pool allows it), gap without rare: L3 .196/.182, L6 .135/.116, L9 .139/.089, L17 .168/.132,
+  L21 .292/.239, L24 .350/.234 (all live: .226-.550 / .263-.464). Eight layers: 8 of 8 and 7 of 8 again.
+- Threshold .001%: six gaps .144-.347 / .117-.223; all eight layers pass both windows (L13 .189 / .070).
+  Threshold .1% (removes 52-59% of each real SAE's latents): .065-.228 / .034-.174; L17 fails ranks 101-1000 (.034),
+  L13 fails both: 7 of 8 and 6 of 8, which the rule would read as SURVIVES IN ONE WINDOW.
+- Largest cosine with an atom, median: null latents between the thresholds .83-.88 (94-99% above .7); rare .20-.25.
+- Across the eight layers the drop of the null's ranks 101-1000 gamma when rare latents are left out rises with rho
+  (.079 at rho .13 to .239 at rho .43; Spearman .98, and .79 in ranks 31-450). Layer and rho are confounded.
+
+Predictions (note): held: PARTLY at >= 4 of 6 (4); ACCOUNT at <= 2 (2); DO NOT at none; real flatter by >= .05 without
+rare latents in ranks 31-450 at all six and in ranks 101-1000 at >= 4 (all six); Z lower without rare in both windows
+at every layer; rare share of R <= 20% everywhere. Failed: rare share of Z within 28-40% everywhere (38.7-40.05%;
+layer 9 is 0.05 points over); layers 21 and 24 keep a gap >= .30 in ranks 31-450 (.256 and .289). Overall reading:
+the outcome SURVIVES had been given .3; SURVIVES IN ONE WINDOW .5.
+
+Reading. With rare latents left out the equal-power gap shrinks at every layer (it keeps 92% / 75% at layer 0, 44-67%
+/ 23-48% at the six layers here, 32% / none at layer 13), and real stays flatter at all eight layers in ranks 31-450
+(.10-.42) and at seven in ranks 101-1000 (.06-.24). Layer 13, where the decomposition was measured, is the extreme
+case. One seed per side; the count in ranks 101-1000 rests on margins of .008 and .022. Not rescored: generator
+settings, coupled null, GPT-2, the datasets without a trained model; the remainder exists at layers 13 and 0 only.
+
+Written into `paper/thesisA.tex`: abstract (last four sentences), introduction (the paragraph on rare latents),
+Section 5.2 (new passage "Without the rarely firing latents"), Section 5.3 (closing paragraph of the rare-latent
+passage), Discussion (reporting, limitations, "What the remainder could be", remaining tests), Conclusion, Appendix
+app:prereg (fifth note, hash item, three table rows), Appendix app:dense (new part "The other six layers", Table
+tab:rowslayers, later checks, relation to rho, closing paragraph). Paper builds at 55 pages, no undefined references
+or overfull boxes.
+
+## 2026-11-28 - Abstract, introduction and conclusion re-led around the rare-latent result
+
+Text only, no new numbers. Before, the abstract and introduction led with the layer-13 decomposition on all live
+latents (power matching closes about half of the gap, remainder 0.13-0.16) and carried the rescoring as a closing
+qualification; that decomposition is the part the rescoring changed most.
+
+New order in all three places:
+1. L0 law (unchanged).
+2. Equal-power gap at eight layers: 0.23-0.55 / 0.27-0.46 on all live latents; with rare latents left out, real still
+   flatter at 8 of 8 layers in ranks 31-450 (0.10-0.42) and 7 of 8 in ranks 101-1000 (0.06-0.24). Stated with its
+   conditions (4,096 rows, one SAE seed, rules fixed in advance).
+3. Power matching at layer 0 first: closes about 30%, remainder 0.29-0.36, unchanged without rare latents (0.31 /
+   0.23 with, 0.32 / 0.20 without, at 4,096 rows); coupled null reads 0.78.
+4. Layer 13 as the conditional case: about half closed on all live latents, none without rare latents; remainder
+   0.11 in ranks 31-450 only; and the all-live remainder ranges 0.04-0.29 across generator settings.
+5. Not isolating feature power; remainder without a trained model; what was not rescored.
+
+Introduction: the former closing paragraph on the two checks is folded into the paragraph on the equal-power gap and
+into a new paragraph on layer 13; contribution (3) names the rescoring. Body sections unchanged. Paper builds at 56
+pages, no undefined references or overfull boxes.
+
+## 2026-11-28 - Structural edits: main-text figure for the rescoring, shorter abstract, ladder caveat, Appendix A trimmed
+
+Text and one new figure from stored results; no new runs.
+
+- New Figure 4 (`paper/figures/make_fig_rare_r2.py` -> `fig16_rare_r2.pdf/png`), placed in Section 5.2: (a, b) the
+  equal-power gap at the eight layers on all live latents and with rare latents left out, with the 0.05 floor;
+  (c, d) real / equal-power / power-matched SAEs at layers 0 and 13 scored both ways, remainder printed. All values at
+  4,096 rows, seed 0, read from the two rows_summary.json files. The coupled null is not in it: its SAEs were scored
+  at 8,192 rows on all live latents and their rows were not kept, so they cannot be put on the same footing.
+- The first-run power-matched table (tab:pmatch, formerly Table 1) moved to Appendix B; the three-seed table
+  (tab:pmatch2) is now Table 1 and its caption carries the rule. The generator figure's caption now says it is scored
+  on all live latents and was not rescored.
+- Ladder (Section 5.5): fifth qualification. The ladder is scored on all live latents; its power-matched nulls' SAEs
+  have 46% (embR) and 42% (randL0) rare latents against 0% and 0.5% for the real SAEs (tab:split). embR (rho 0.12)
+  resembles trained layer 0, where the remainder did not move; randL0 (rho 0.40) resembles trained layer 13, and its
+  null SAE reads 0.25-0.29 above its own atoms, so its remainder is the more exposed. Not testable without retraining
+  (rows not kept).
+- Abstract cut from about 560 to about 285 words and from 37 decimal numbers to 2; the threshold (0.01% of tokens) is
+  kept so that "disappears" is tied to it. Conclusion cut from about 520 to about 375 words and now ends on the
+  coherence lead (9.2 / 1.9, 6.0 / 3.2, 4.3 / 3.0 in ranks 31-450; post hoc, third pair degenerate).
+- Section 6: the before-and-after numbers for the rare-latent check replaced by a pointer to Figure 4.
+- Appendix A: clock times and file counts removed from the per-run paragraphs; the three facts common to every run
+  (note precedes run, job hash matches, rule-script hash in the note only) are stated once. Disclosures kept: the
+  second note's edit five minutes after its run started, no version control at the time, the aborted first ladder
+  attempt, the rule script's "uninformative" return on the training machine, what was known before each note.
+  "six runs" corrected to eight. The removed text is kept below.
+- Small fixes: "three of the six settings" -> seven (Section 5.3); the one-seed settings in Appendix B now include
+  the 12-atom setting and the second dictionary draw; Table 16 sets its signs in math mode.
+
+Paper builds at 55 pages, no undefined references or overfull boxes.
+
+Text removed from Appendix A (LaTeX source, as it stood before this edit):
+
+```
+\textbf{Power-matched null.} The question, construction, five settings, decision rule and predictions are in a note dated 13 November 2026, which gives the sha256 of the job file, the generator, the SAE trainer and the code that applies the rule. The job and generator hashes are also recorded in full in each of the five result rows and in the run log, and they equal the note's. The rows' hash of the shared code covers the SAE trainer and recomputes from the current files, so the trainer that ran is the one whose hash the note gives. The note's file time (18:31 UTC) is earlier than the start of the run (22:51 UTC). The hash of the code that applies the rule is recorded only in the note; no output of the run records it.
+
+\textbf{Power-matched null: seeds and 32,768 atoms.} The later run (seeds 1 and 2 in the two reference settings; the setting with 32,768 atoms, its three seeds and two further seeds of its equal-power comparator) is governed by Parts~1 and~2 of a second note, dated 19 November 2026. It keeps the decision rule of the first note unchanged, states the predictions below and gives the sha256 of the new job file. That hash is recorded in full in all ten result rows, and its first twelve characters in the run log; it equals the note's. The rows also record the first run's job and generator hashes, which are unchanged. The note's file was created at 11:44 UTC and the run started at 11:59 UTC. The file was last modified at 12:04 UTC, after the run had started and while its first SAE was training (its running training FVU is printed to the run log), but before any SAE had finished training (12:08 UTC) or been scored; that edit added the hashes of the two ladder job files, which had not yet run, and left Parts~1 and~2 as they were. The note was not under version control at the time, so the repository cannot confirm this.
+
+\textbf{Ladder.} The run without a trained model (Section~\ref{sec:ladder}) is governed by Part~3 of the same note, dated 19 November 2026: the four datasets, the per-dataset rule with its 0.70 line, the stop rules and known weak points, and the predictions below. The hashes of its job file and of the script that applies its rule are the two ladder hashes added in the 12:04 UTC edit described above; the job file was last modified at 12:00 UTC, before that edit, and the script at 11:50 UTC. The job hash is recorded in full in all 36 result rows and its first twelve characters in the run log; it equals the note's, and so does the hash of the current rule script, which no output of the run records. A first attempt started on 19 November at 13:20 UTC and stopped at 13:46 UTC while collecting the first dataset, when a guard against an idle GPU fired; it trained no SAE and wrote no row. The run that produced the results started on 20 November at 10:01 UTC and finished at 15:12 UTC (310 minutes). At its end the rule script ran on the training machine without the trained reference rows and returned ``uninformative (trained rung missing)'' for the two block comparisons, as it is written to do; the verdicts we report are from the same, unchanged script run with those rows.
+
+\textbf{Reconstruction curves, coupled null and token identity.} The run of 27 November 2026 is governed by a third note, dated the same day and drafted the day before. It holds the shape rule for the FVU curves, the bracketed / reduced / no change rule for the coupled null with its width fixed at $w=0.4$, the token-identity rule, a stop rule under which no other width or construction is run once the results are seen, and the predictions below. It gives the sha256 of the job file, of the script that applies the rules and of the five files they import. The job hash is recorded in full in all 31 result rows and in the run's status and token-identity files, and its first twelve characters in the run log; it equals the note's. So do the hashes of the current rule script and of the dictionary code, which no output of the run records. The note's file time (00:49 UTC) precedes the start of the run (09:38 UTC). Two results were known when the note was written, and it says so: the atom clouds of the coupled dictionaries (Table~\ref{tab:coupled}), computed on CPU in the days before, and the FVU curve of the equal-power null in the reference setting (Table~\ref{tab:fvuk}), under which that setting already failed the shape rule. All 31 SAEs trained and were scored without error, and every calibration matched at its first run. Each rebuilt dictionary agreed with its stored report, the power-matched ones to $2\times10^{-12}$ in $\gamma$ and the coupled ones to $4\times10^{-5}$, and the random model rebuilt for the token-identity measurement has the same embedding and block-0 weight hashes as the ladder's. The four power-matched SAEs at $k=8$ with 8,192 atoms have only 3,631--5,367 live latents; their FVU enters the rule and their $\gamma$ is not used.
+
+\textbf{Rarely firing latents.} The run that rescored layers 13 and 0 without rarely firing latents is governed by a fourth note. It fixes the three classes of latents and their thresholds (0.01\% and 1\% of tokens, which had been chosen earlier from stored firing rates; Appendix~\ref{app:dense}), the pools, the 4,096 rows, the rule for the remainder with the same rule for the gap as a secondary reading, two conditions for a verdict (the retrained SAEs reproduce the stored scores within 0.03, and each pool has at least 4,096 latents), a stop rule and the predictions below. The note's file time (18:43 UTC, 27 November 2026) precedes the creation of the machine (18:44) and the start of the job (18:46). It gives the sha256 of the job file and of the rule script, and all 21 files on the machine matched the local ones before the job started. The job hash is recorded in the run's status file and, by its first twelve characters, in its log; the rule script's hash is in the note only. Known when the note was written: the class sizes and power shares of the stored SAEs, and the $\gamma$ of the equal-power dictionary's own atoms at 4,096 rows. No decoder row of any of these SAEs had been seen. All seven SAEs trained and were scored without error, and both conditions were met at both layers. 
+
+\textbf{Rarely firing latents at the other six layers.} The run that rescored the equal-power gap at layers 3, 6, 9, 17, 21 and 24 is governed by a fifth note, which takes the classes, thresholds, pools, 4,096 rows and scoring code of the fourth unchanged. It fixes the per-layer rule for the gap, the same two conditions, a reading of the eight layers together, a stop rule and the predictions below. Under that reading the eight-layer statement \emph{survives} if, with rare latents left out, real is flatter than the null by at least 0.05 in both bulk windows at seven or eight layers; it \emph{survives in one window} if that holds in one window at seven or eight layers and in both at fewer than seven; and it \emph{does not survive} otherwise. The note's file time (10:52:27 UTC, 28 November 2026) precedes the creation of the storage volume (10:52:39) and of the machine (10:52:58) and the start of the job (10:54). It gives the sha256 of the job file and of the script that applies the rule, and all 23 files on the machine matched the local ones before the job started. The job hash is recorded in the run's status file and, by its first twelve characters, in its log; the rule script's hash is in the note only. Known when the note was written: the results of the first run, under which layer 13 already failed ranks 101--1000, so that \emph{survives} needed all six new layers to pass in both windows; the stored standard scores at the six layers; and the live counts of the null SAEs at their calibrated share and at $\rho=0$. No decoder row and no firing rate of an SAE at these layers had been seen. All twelve SAEs trained and were scored without error, and both conditions were met at every layer. 
+
+\textbf{Quality analysis.} The plan is a second note. By our working record its sha256 was taken at 17:58 UTC on 13 November 2026, and the note's file time (17:58) is earlier than the analysis script's (18:00); the hash and that record are not in the note itself, and the analysis code was not hashed. For this analysis the hash shows only that the note is unchanged since that record.
+```
+
+## 2026-11-29 - GPU run: the datasets without a trained model and the coupled null, without rarely firing latents
+
+Question: does the Section 5.5 statement (a remainder of this size needs no trained model) hold with the rarely
+firing latents left out, and does the coupled null's "no change" at layer 0 hold too? Rule, conditions and
+predictions: `notes/prereg_rare_rows_ladder.md` (file time 2026-11-28 21:43:57 UTC, unchanged; sha256 3258b0da8c84...).
+
+Run: `experiments/r2_job_rows3.py` (sha256 93a501dc4108..., recorded in the status file and result rows), ten SAEs,
+width 16,384, k = 40, seed 0, stored configurations, decoder and encoder kept: R, Z, N on embR, randL0, embT and the
+coupled null (w = 0.4) at layer 0. Pod created 13:48:55 UTC, job 13:52:08 to 15:21:55 UTC (90 min, exit 0, 0 score
+errors), pod stopped itself at 15:41:59 UTC. The laptop lid was closed from about 15:10 UTC, so the tenth SAE was not
+pulled before the stop. The stopped pod could not restart (no free GPU on its machine); the network volume was
+attached to a 4-vCPU CPU pod ($0.12/h, about 8 minutes), everything was pulled and checked by checksum (results and
+encoders identical), and both pods and the volume were deleted and confirmed gone. Cost of the run: $1.47.
+
+Rule applied locally by `experiments/r2_rows3_summary.py` (sha256 60a14d11778c..., unchanged) with `results/r2_rows`
+present; `results/r2_rows3/rows3_summary.{json,txt}` (the pod's own output, which lacks trained layer 0, is kept as
+`rows3_summary_pod.*`; the two agree on every ALL / FIRING / BODY value).
+
+Conditions: all ten SAEs reproduce the stored seed-0 standard scores (largest difference 0.014, N on embT in ranks
+101-1000); every pool has at least 4,096 latents (smallest: N on embR, 7,709 not rare); the embedding and block-0
+hashes equal the stored run's and the recollected covariance equals the saved Sigma; the three power-matched
+dictionaries were rebuilt in the stored number of rounds (5, 20, 9).
+
+Latents (live on the eval split; rare = fire on < 0.01% of 1M tokens):
+
+| dataset | R live / rare | Z live / rare | N live / rare |
+|---|---|---|---|
+| embT (rho .05) | 16,382 / 58 | 9,118 / 106 (1.2%) | 10,174 / 1,816 (17.8%) |
+| embR (rho .12) | 16,384 / 0 | 11,866 / 3,131 (26.4%) | 12,589 / 4,880 (38.8%) |
+| randL0 (rho .40) | 16,384 / 80 | 14,221 / 5,762 (40.5%) | 15,429 / 6,092 (39.5%) |
+| layer 0, coupled | | | C: 13,804 / 3,387 (24.5%) |
+
+Gamma at 4,096 rows, ranks 31-450 / 101-1000, all live -> rare left out:
+
+| | R | Z | N | gap | remainder |
+|---|---|---|---|---|---|
+| embT | .352/.719 -> .353/.720 | .834/1.006 -> .836/1.005 | .669/.936 -> .701/.946 | .482/.287 -> .483/.285 | .317/.216 -> .348/.226 |
+| embR | .248/.617 (same) | .819/1.033 -> .745/.952 | .665/.936 -> .640/.896 | .571/.417 -> .496/.335 | .417/.319 -> .391/.280 |
+| randL0 | .440/.852 -> .441/.853 | .979/1.224 -> .705/.947 | .918/1.178 -> .912/1.068 | .539/.372 -> .264/.095 | .478/.326 -> .472/.216 |
+| trained L0 (first run) | .410/.777 | .870/1.092 -> .835/1.013 | .724/1.005 -> .735/.977 | .460/.315 -> .425/.237 | .314/.228 -> .325/.201 |
+
+Verdicts by the note:
+1. Remainder, share left without rare latents: embT 1.10 / 1.05 DO NOT; embR 0.94 / 0.88 DO NOT; randL0 0.99 / 0.66
+   PARTLY. Gap (secondary): embT DO NOT (1.00 / 0.99), embR DO NOT (0.87 / 0.80), randL0 ACCOUNT (0.49 / 0.25).
+2. Ladder rule on the rare-out remainders: embR against embT 1.12 / 1.24 PERSISTS (all live 1.31 / 1.48); randL0
+   against trained layer 0 1.45 / 1.07 PERSISTS (all live 1.52 / 1.43). BODY pool: 1.12 / 1.27 and 1.37 / 1.05.
+3. The statement: STANDS.
+4. Coupled null: C .715/.866 all live, .730/.793 rare out; R .410/.777, N .735/.977. Windows NO CHANGE / BRACKETS,
+   verdict NO CHANGE (all live: NO CHANGE / REDUCES).
+
+Predictions: 14 of 15 held. Held: the three remainder verdicts (.6, .55, .55), both ladder verdicts (.75, .7), STANDS
+(.55), randL0's N falls >= 0.05 in ranks 101-1000 (.75; 0.11), embR's N moves < 0.05 (.6; 0.03, 0.04), real SAEs
+move < 0.03 (.9; at most 0.001), Z on embT has >= 4,096 non-rare latents (.7; 9,012), coupled NO CHANGE (.8) and
+moves < 0.08 (.7; 0.015, 0.073), all ten reproduce (.85), weights match (.9). Failed: rare share of each N SAE
+within 25-48% (.8): embT is 17.8%. I had predicted from the stored shares in Table 15 (34-46%), whose denominator
+is latents live on the power pass, not the eval-live pool this rule scores.
+
+Not registered by the rule, seen afterwards, and material:
+- On randL0, without rare latents, the equal-power null's SAE (.705/.947) is closer to real than the power-matched
+  one (.912/1.068). Power matching moves that null away from real, and the remainder (.47/.22) exceeds the gap
+  (.26/.09). Its rare rows alone read 1.43/1.62 (Z) and 0.98/1.27 (N).
+- Checks chosen afterwards (`experiments/r2_rows3_extra.py`, `results/r2_rows3/rows3_extra.json`):
+  - 8,192 rows, rare out: randL0 remainder .583/.289 against trained L0 .386/.271, ratio 1.51 / 1.07 (persists);
+    randL0 gap .327/.162. embR's N pool is short (7,709).
+  - thresholds 0.001% / 0.01% / 0.1%: embR against embT 1.08/1.24, 1.12/1.24, 1.14/1.27 (persists at all three);
+    randL0 against L0 1.61/1.41, 1.45/1.07, 1.02/0.31 (partial at 0.1%, which removes 10,918 of the real SAE's
+    16,384 latents).
+  - nearer of the two nulls: on randL0 that is Z at every threshold: .291/.144, .264/.095, .154/-.020 against L0's
+    .320/.203, .325/.201, .300/.188; ratios 0.91/0.71 (persists), 0.81/0.47 (partial), 0.51/-0.10 (partial).
+  - coupled null minus real in ranks 101-1000: .161 (8,192 rows, all live), .118 (8,192, rare out), .089 (4,096, all
+    live), .016 (4,096, rare out); 55%, 43%, 39%, 8% of the remainder. Ranks 31-450: .30-.46, 0.97-1.19 of it.
+
+Reading: by the rule fixed in advance the statement stands on both comparisons. It is robust on random embeddings.
+After the random model's first block it holds in ranks 31-450 at the two lower thresholds and, in ranks 101-1000,
+depends on which null and threshold are used. One SAE seed per condition throughout.
+
+Paper (`paper/thesisA.tex`, 58 pages, no undefined references or overfull boxes): abstract's last hedge replaced;
+introduction (coupled null, what has been rescored, the ladder sentence, contribution 3); Section 5.3 (new paragraph
+on the coupled null rescored); Section 5.5 (three new paragraphs, fifth qualification rewritten); Limitations, "what
+remains to test", two sentences of the discussion, conclusion; Appendix A (sixth note, hash item, five table rows,
+"nine runs"); Appendix G (new part, Table 18 `tab:rowsladder` from `paper/figures/make_tab_rows3_r2.py`).
+Not rescored still: the other generator settings and GPT-2.
+
+## 2026-11-30 - Editorial fixes after the ladder rescoring; row-count dependence of the coupled null tied to the finite-cloud calibration
+
+- Table 3 (Appendix A) ran off the bottom of its page after the five note-6 rows were added, so those rows and the
+  quality-analysis row were not printed. It is now a `longtable` and breaks across pages (all rows present).
+- Section 4 "What was fixed in advance" now names the three runs that rescore SAEs without rarely firing latents
+  and says their job hashes are in the runs' status files.
+- Appendix G opening: "two runs" -> "three runs". Figure 6 and Table 2 captions say that all live latents are scored
+  and point to Table 18 for embT, embR and randL0 without the rarely firing latents.
+- Appendix A: the sentence about copying the tenth SAE's files after the machine had stopped is removed (the record
+  is in the entry of 2026-11-29 above).
+- Limitations (Section 6): the same 18 sentences, regrouped into five short paragraphs with italic leads (scope and
+  operating point; the generator and its dense share; rarely firing latents; without a trained model, and the coupled
+  null; predictions fixed in advance). No sentence removed or reworded.
+- Row-count dependence (`experiments/row_count_bias.py` -> `results/r2_rows3/row_count_bias.json`; chosen after the
+  results, same simulation model as `review4_live_count.py`): unit-normalised Gaussian clouds with covariance
+  Sigma^g at layer 0, ranks 31-450 / 101-1000, 4 draws (sd <= 0.002):
+
+  | true g | n = 8,192 | n = 4,096 | change |
+  |---|---|---|---|
+  | 0.25 | .266 / .508 | .323 / .675 | +.057 / +.167 |
+  | 0.5 | .454 / .651 | .467 / .790 | +.014 / +.139 |
+  | 0.75 | .700 / .849 | .688 / .960 | -.012 / +.110 |
+  | 1.0 | .957 / 1.079 | .938 / 1.166 | -.019 / +.087 |
+
+  Layer 13's Sigma gives the same within 0.003. So in ranks 101-1000 fewer rows raise every cloud, flatter ones more.
+  Interpolated at the measured 8,192-row values: a Gaussian cloud would rise by 0.144 where the real layer-0 SAE
+  rises by 0.152, and by 0.119 (all live) / 0.126 (rare out) where the coupled null's SAE rises by 0.081 / 0.051.
+  The simulation therefore gives the direction and 0.02-0.03 of the 0.07 / 0.10 by which the coupled null's excess
+  over real shrinks between 8,192 and 4,096 rows; the rest is specific to the decoders. Written into Section 5.3,
+  Appendix G and Appendix J with that qualification; the 8,192-row figure (coupled null 0.12 above real, 43% of the
+  remainder) is the less biased one.
+- Not done: shortening the introduction by moving its decimals to Section 5. It would undo part of the re-lead with
+  absolute values (2026-11-26), so it is left for a decision.
+
+Paper builds at 58 pages, no undefined references or overfull boxes.
+
+## 2026-11-30 - Introduction shortened; its decimals left to Section 5
+
+The introduction went from 1,529 to 1,125 words (26% shorter) and now ends in the first column of page 2. This
+partly reverses the re-lead with absolute values of 2026-11-26: the abstract and Figure 4 now carry the headline
+numbers. Every number taken out is stated in Section 5 (checked by search before the edit), except the two share
+figures "92% and 75%" (layer 0) and "32% and none" (layer 13), which are in the Limitations and Table 17, with the
+absolute gaps behind them in Section 5.3.
+
+- Kept in the introduction: Li et al.'s slope and the TopK replication range, 0.099 per doubling of L0, the
+  Gaussian null's FVU (52-60% against 11-29%, stated nowhere else in the main text), the null's and real decoders'
+  bulk ranges (0.88-1.16 against 0.38-0.86), the rare shares (up to 40% against at most 16%), the layer-0 share
+  closed (about 30%) and remainder (0.29-0.36), and the layer-13 range across settings (0.04-0.29).
+- Taken out: the per-window readings of R, Z and N at layers 0 and 13, seed standard deviations, the shares of the
+  gap left at each layer, the rare-out gaps and remainders, the coupled null's readings, the ladder's remainders
+  with and without rare latents, and the verdict detail in contribution (3).
+- The Schur-Horn sentence is shortened (the exact statement is in Section 4).
+
+Paper builds at 57 pages, no undefined references or overfull boxes.
+
+Introduction as it stood before this edit (LaTeX source):
+
+```
+\section{Introduction}
+
+\citet{li2025geometry} found that the decoder directions of Gemma Scope SAEs \citep{lieberum2024gemmascope} have a power-law covariance spectrum, steepest in the middle of the network, with a slope of $-0.47$ over ranks 11--150 at layer 12 of Gemma-2-2B. A replication on TopK SAEs found $-0.54$ to $-0.72$ \citep{peter2025progressive}. Statistics of this kind are used to argue about how a model organises its features. Before such an argument can rest on a spectrum, one needs to know how much of the spectrum an SAE would produce from data that shares only a few simple properties with the model's activations. This paper measures that for Gemma-2-2B.
+
+Two properties are obvious candidates. The first is the SAE's operating point. Across 28 Gemma Scope SAEs at one layer of Gemma-2-2B the slope rises by 0.099 per doubling of the number of active latents $\Lz$, so two SAEs at the same layer can differ by more than Li et al.'s cross-layer effect. The second is the covariance $\Sig$ of the activations. An SAE trained on Gaussian samples with covariance $\Sig$ inherits part of $\Sig$'s spectrum, but it cannot code those samples sparsely (it leaves 52--60\% of the variance unexplained against 11--29\% on real data), so any comparison with it mixes data structure with operating regime. We therefore build a sparse synthetic source, a \emph{null}, whose covariance is exactly $\Sig$, whose atoms are random directions, and whose share of dense Gaussian variance is calibrated so that a TopK SAE \citep{gao2024scaling} trained on it has the real SAE's fraction of variance unexplained (FVU).
+
+We report every slope as a ratio $\gamma$ to $\Sig$'s slope in the same window, so $\gamma=1$ means as steep as $\Sig$ and a smaller $\gamma$ means flatter. With equal power on every atom, this null's SAE has a bulk spectrum that falls about as steeply as $\Sig$'s: over eight Gemma-2-2B layers its $\gamma$ is 0.88--0.95 in ranks 31--450 and 1.03--1.16 in ranks 101--1000. Real decoders have 0.38--0.69 and 0.62--0.86. They are flatter at all eight layers, at every $k$ from 8 to 128, under every generator setting we tried, and with or without the null's dense share. The bulk windows extend Li et al.'s fit over the next decade of ranks, which is where a power law that reflects feature organisation should still hold and where the difference from a null that shares only $\Sig$ is largest.
+
+The size of this gap depends on which latents are scored. We score an SAE on a random draw of its live latents, and in the equal-power null's SAE 28--40\% of those fire on fewer than one token in 10,000, against 0.3--16\% in the real SAEs. We therefore rescored the eight layers at 4,096 rows with these latents left out of every SAE, under rules fixed before each run and with one SAE seed per condition. The gap shrinks at every layer. It keeps 92\% and 75\% of its size at layer 0, 44--67\% and 23--48\% at layers 3, 6, 9, 17, 21 and 24, and 32\% and none of it at layer 13. Real decoders remain flatter than the null's at all eight layers in ranks 31--450, by 0.10--0.42, and at seven of the eight in ranks 101--1000, by 0.06--0.24 (Section~\ref{sec:equal}). A real decoder flatter than the equal-power null's is therefore the result that stands with or without the rarely firing latents, at a smaller size without them. Part of even this difference is built into the null: any dictionary with covariance exactly $\Sig$ and equal atom power has a direction cloud with $\Sig$'s spectrum (Section~\ref{sec:nulls}), while real SAEs spread their power very unequally over latents.
+
+We therefore built a second null whose atoms carry the real SAE's distribution of latent power. A power vector can be realised by a dictionary with covariance exactly $\Sig$ if and only if it is majorized by $\Sig$'s eigenvalues (the Schur--Horn theorem), so the covariance also pushes high-power atoms toward $\Sig$'s leading directions. At layer 0 the three decoders read as follows in the two bulk windows: real SAEs 0.38 and 0.62, the equal-power null's SAE 0.91 and 1.03, and the power-matched null's SAE 0.74 and 0.92. Matching power moves the null about 30\% of the way to real, and a remainder of 0.29--0.36 is left that neither null produces. Leaving out the rarely firing latents does not change it: at 4,096 rows it is 0.31 and 0.23 with them and 0.32 and 0.20 without. At layer 0 we also trained SAEs on a null whose dictionary ties atom power to $\Sig$'s directions and is itself as flat as the real decoder. Its SAE reads 0.78 in both bulk windows and, by a rule fixed in advance, is no closer to real than the power-matched null's; the SAE does not inherit the coupling built into the dictionary. The verdict is the same without the rarely firing latents, because ranks 31--450 do not move, although in ranks 101--1000 this SAE then comes within 0.02 of real at 4,096 rows.
+
+Layer 13 gives a different picture on all live latents, and that picture does not hold up. There the readings are 0.60 and 0.86, 0.93 and 1.16, and 0.75 and 0.99 (seed standard deviation 0.002--0.003 over three SAE seeds; one further dictionary draw agreed within 0.004), so matching power moves the null about half of the way to real and 0.13--0.16 remains. With the rarely firing latents left out, the equal-power gap falls from 0.30 and 0.24 to 0.10 and $-0.02$, the two nulls' SAEs read within 0.04 of each other, and power matching closes none of the gap (Section~\ref{sec:pmatch}). What it closed on all live latents was a difference between the two nulls' rarely firing latents. The all-live decomposition at layer 13 is loose in a second way as well. The null has free quantities that our calibration does not fix, and across five settings that pass it the layer-13 remainder runs from 0.04 to 0.29, and the share of the gap that power matching produces from 43\% to 78\%. A second constraint, the shape of the FVU curve from $k=8$ to 40 under a rule fixed in advance, excludes one of the five, the one with the smallest remainder, and leaves 0.05 to 0.29. The equal-power comparison at the eight layers, the power-matched one at layers 13 and 0, the coupled null and the datasets without a trained model have been rescored in this way. The other generator settings and GPT-2 are scored on all live latents only.
+
+Two cautions apply to the remainder at either layer. The SAE trained on the power-matched null ends up with more concentrated latent power than the real SAE, so the experiment shows what a null with real-like atom power produces; it does not isolate feature power as a cause of the gap. And the remainder does not need a trained model. On random token embeddings it is 0.40--0.51, and after the first block of a randomly initialised Gemma-2-2B it is 0.39--0.55, at least as large as on the trained model by a rule fixed in advance (Section~\ref{sec:ladder}). With the rarely firing latents left out the same rule gives the same verdict for both, with remainders of 0.28--0.39 and 0.22--0.47 against 0.23--0.35 and 0.20--0.32 on their trained counterparts. The two do not hold equally well. On random embeddings the result is the same at every firing threshold we tried. After the random model's first block the equal-power null, without its rarely firing latents, comes closer to real than the power-matched one and leaves 0.09--0.26. On random embeddings the real decoder is an isotropic cloud, so the remainder there is the null SAE's distance from isotropy. We do not know what produces the remainder on the trained model, and its presence there is therefore not by itself evidence about what the model has learned.
+
+\textbf{Contributions.}
+(1)~Evidence that the decoder slope is an operating-point statistic: a law in $\Lz$ at fixed layer, a layer profile that changes with $\Lz$, and a primary-window comparison with a null that spans $-0.19$ to $+0.13$ across generator settings. From these we derive a reporting protocol (Sections~\ref{sec:l0}, \ref{sec:equal} and \ref{sec:disc}).
+(2)~A construction for a sparse null with covariance exactly $\Sig$ and a prescribed distribution of atom power, an identity that ties a dictionary's spectrum to how its power is spread over directions, and a measurement of how much of the power distribution an SAE trained on the null recovers (Sections~\ref{sec:nulls} and \ref{sec:pmatch}, Appendices~\ref{app:pmatch} and \ref{app:identity}).
+(3)~Bulk exponents of real, equal-power and power-matched decoders at matched covariance and reconstruction error, scored on all live latents and again without the latents that almost never fire, a step that the equal-power gap survives at a smaller size and the layer-13 effect of power matching does not (Sections~\ref{sec:equal} and~\ref{sec:pmatch}); the range of the remainder across generator settings, which neither the calibration nor the FVU at smaller $k$ narrows much; a null with power tied to direction, whose SAE is no closer to real at layer 0 (Section~\ref{sec:pmatch}); and a test showing that the remainder is no smaller without a trained model, with or without the rarely firing latents (Section~\ref{sec:ladder}).
+Appendix~\ref{app:prereg} lists every rule and prediction we fixed in advance and how it turned out.
+
+```

@@ -1,0 +1,617 @@
+[2026-11-27T09:38:58Z] [launcher] job experiments/r2_job_couple.py | max_hours 7 (25200s) | grace 20 min | pod g4vo6sag4vjch7 | python .venv/bin/python 
+[2026-11-27T09:38:58Z] [launcher] watchdog pid 606
+[2026-11-27T09:38:58Z] [launcher] job pid 612
+[2026-11-27T09:38:58Z] [watchdog] watchdog up (pid 606): deadline 2026-11-27T16:38:58Z, idle guard <5% for 2700s, check every 60s
+[2026-11-27 09:39:10] job couple: git 8723fd29539db91674637e65a771e6f9f5a2be82, job sha256 58c970eca7f2, pmatch job f9905b2932ef, generator 9794b80e6548, pre-check 6fd747cd6922, out /workspace/SAE/results/r2_cpl, 566984 GB free, budget 360 min
+[2026-11-27 09:39:10] step n13 (0 min into the job)
+[2026-11-27 09:39:11] wrote /workspace/SAE/cache/acts/gemma-2-2b-sig/blocks.13.hook_resid_post/stats.npz from /workspace/SAE/results/r2/sigma/gemma-2-2b_L13.npz
+[2026-11-27 09:39:15] dictionary device cuda (float64 eigh of 2304 x 2304: cuda 0.14s, cpu 0.48s)
+[2026-11-27 09:39:59] dictionary V1: 53 rounds, power err 3.0e-02, rq err None, cov err 1.5e-12 (float32 3.0e-08), moved 0.040, 45s
+[2026-11-27 09:40:10] pmV1L13M8192ds0: atom-cloud gamma 0.373 / 0.360 / 0.556 / 0.930, top-10 power share 0.176 (real 0.177), top-1% 0.319 (real 0.346), moved 0.040
+[2026-11-27 09:40:10] pmV1L13M8192ds0: rebuilt in 53 rounds (stored 53), atom-cloud gamma differs from the stored report by at most 1.88e-12
+[2026-11-27 09:40:10] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0 (1 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.9003 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.5123 dead 0.000 17s
+[sparse w16384 s0] step 1000/6957 fvu 0.4365 dead 0.001 39s
+[sparse w16384 s0] step 1500/6957 fvu 0.4493 dead 0.005 65s
+[sparse w16384 s0] step 2000/6957 fvu 0.4107 dead 0.027 92s
+[sparse w16384 s0] step 2500/6957 fvu 0.4001 dead 0.172 119s
+[sparse w16384 s0] step 3000/6957 fvu 0.4096 dead 0.364 146s
+[sparse w16384 s0] step 3500/6957 fvu 0.3712 dead 0.458 174s
+[sparse w16384 s0] step 4000/6957 fvu 0.3800 dead 0.503 201s
+[sparse w16384 s0] step 4500/6957 fvu 0.3839 dead 0.539 228s
+[sparse w16384 s0] step 5000/6957 fvu 0.3775 dead 0.575 256s
+[sparse w16384 s0] step 5500/6957 fvu 0.3986 dead 0.606 283s
+[sparse w16384 s0] step 6000/6957 fvu 0.3606 dead 0.629 311s
+[sparse w16384 s0] step 6500/6957 fvu 0.3605 dead 0.644 338s
+[sparse w16384 s0] step 6957/6957 fvu 0.3825 dead 0.654 363s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.3653335825515144
+[2026-11-27 09:46:44] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0 (8 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8424 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.4678 dead 0.000 19s
+[sparse w16384 s0] step 1000/6957 fvu 0.3844 dead 0.000 38s
+[sparse w16384 s0] step 1500/6957 fvu 0.3938 dead 0.000 57s
+[sparse w16384 s0] step 2000/6957 fvu 0.3593 dead 0.000 81s
+[2026-11-27 09:48:36] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 5367, fvu 0.365, L0 8.0, primary window (10, 150) gamma full 0.567 fixed-n 0.567 [112s]
+[2026-11-27 09:48:36] gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0: 5367 live latents < 8192; scored on all live (fixed_n_short)
+[sparse w16384 s0] step 2500/6957 fvu 0.3510 dead 0.000 109s
+[sparse w16384 s0] step 3000/6957 fvu 0.3602 dead 0.001 138s
+[sparse w16384 s0] step 3500/6957 fvu 0.3282 dead 0.001 166s
+[sparse w16384 s0] step 4000/6957 fvu 0.3377 dead 0.001 194s
+[sparse w16384 s0] step 4500/6957 fvu 0.3431 dead 0.001 223s
+[sparse w16384 s0] step 5000/6957 fvu 0.3388 dead 0.003 251s
+[sparse w16384 s0] step 5500/6957 fvu 0.3577 dead 0.002 279s
+[sparse w16384 s0] step 6000/6957 fvu 0.3240 dead 0.003 308s
+[sparse w16384 s0] step 6500/6957 fvu 0.3230 dead 0.004 336s
+[sparse w16384 s0] step 6957/6957 fvu 0.3444 dead 0.018 362s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.32838918336073153
+[2026-11-27 09:53:17] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0 (14 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8024 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.4491 dead 0.000 21s
+[sparse w16384 s0] step 1000/6957 fvu 0.3605 dead 0.000 42s
+[sparse w16384 s0] step 1500/6957 fvu 0.3621 dead 0.000 63s
+[2026-11-27 09:55:03] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 12644, fvu 0.328, L0 16.0, primary window (10, 150) gamma full 0.469 fixed-n 0.458 [106s]
+[sparse w16384 s0] step 2000/6957 fvu 0.3271 dead 0.000 84s
+[sparse w16384 s0] step 2500/6957 fvu 0.3181 dead 0.000 104s
+[sparse w16384 s0] step 3000/6957 fvu 0.3281 dead 0.000 125s
+[sparse w16384 s0] step 3500/6957 fvu 0.2987 dead 0.000 148s
+[sparse w16384 s0] step 4000/6957 fvu 0.3098 dead 0.000 172s
+[sparse w16384 s0] step 4500/6957 fvu 0.3157 dead 0.000 200s
+[sparse w16384 s0] step 5000/6957 fvu 0.3127 dead 0.000 230s
+[sparse w16384 s0] step 5500/6957 fvu 0.3309 dead 0.001 260s
+[sparse w16384 s0] step 6000/6957 fvu 0.3005 dead 0.000 290s
+[sparse w16384 s0] step 6500/6957 fvu 0.3001 dead 0.002 320s
+[sparse w16384 s0] step 6957/6957 fvu 0.3198 dead 0.009 348s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.30514207032163054
+[2026-11-27 09:59:35] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0 (20 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8972 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.5282 dead 0.000 18s
+[sparse w16384 s0] step 1000/6957 fvu 0.4881 dead 0.001 40s
+[sparse w16384 s0] step 1500/6957 fvu 0.4927 dead 0.005 68s
+[2026-11-27 10:01:21] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L8__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 13206, fvu 0.305, L0 24.0, primary window (10, 150) gamma full 0.367 fixed-n 0.359 [106s]
+[sparse w16384 s0] step 2000/6957 fvu 0.4539 dead 0.018 96s
+[sparse w16384 s0] step 2500/6957 fvu 0.4542 dead 0.071 124s
+[sparse w16384 s0] step 3000/6957 fvu 0.4177 dead 0.218 152s
+[sparse w16384 s0] step 3500/6957 fvu 0.4221 dead 0.333 180s
+[sparse w16384 s0] step 4000/6957 fvu 0.4149 dead 0.412 209s
+[sparse w16384 s0] step 4500/6957 fvu 0.3946 dead 0.492 237s
+[sparse w16384 s0] step 5000/6957 fvu 0.4142 dead 0.570 266s
+[sparse w16384 s0] step 5500/6957 fvu 0.4124 dead 0.640 294s
+[sparse w16384 s0] step 6000/6957 fvu 0.3945 dead 0.674 323s
+[sparse w16384 s0] step 6500/6957 fvu 0.3820 dead 0.694 352s
+[sparse w16384 s0] step 6957/6957 fvu 0.3994 dead 0.703 378s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.3988834281457131
+[2026-11-27 10:06:24] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0 (27 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8356 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.4806 dead 0.000 20s
+[sparse w16384 s0] step 1000/6957 fvu 0.4252 dead 0.000 40s
+[sparse w16384 s0] step 1500/6957 fvu 0.4236 dead 0.000 60s
+[2026-11-27T10:08:00Z] [watchdog] heartbeat: GPU 99%, idle 0s, 516T free, 390 min to deadline
+[sparse w16384 s0] step 2000/6957 fvu 0.3887 dead 0.000 81s
+[2026-11-27 10:08:17] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 4608, fvu 0.399, L0 8.0, primary window (10, 150) gamma full 0.625 fixed-n 0.625 [112s]
+[2026-11-27 10:08:17] gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0: 4608 live latents < 8192; scored on all live (fixed_n_short)
+[sparse w16384 s0] step 2500/6957 fvu 0.3901 dead 0.000 107s
+[sparse w16384 s0] step 3000/6957 fvu 0.3616 dead 0.000 136s
+[sparse w16384 s0] step 3500/6957 fvu 0.3661 dead 0.001 165s
+[sparse w16384 s0] step 4000/6957 fvu 0.3617 dead 0.001 195s
+[sparse w16384 s0] step 4500/6957 fvu 0.3452 dead 0.001 224s
+[sparse w16384 s0] step 5000/6957 fvu 0.3630 dead 0.002 253s
+[sparse w16384 s0] step 5500/6957 fvu 0.3634 dead 0.003 283s
+[sparse w16384 s0] step 6000/6957 fvu 0.3482 dead 0.005 312s
+[sparse w16384 s0] step 6500/6957 fvu 0.3360 dead 0.008 342s
+[sparse w16384 s0] step 6957/6957 fvu 0.3520 dead 0.031 369s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.3514478999912215
+[2026-11-27 10:13:05] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0 (34 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7931 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.4569 dead 0.000 22s
+[sparse w16384 s0] step 1000/6957 fvu 0.3925 dead 0.000 44s
+[sparse w16384 s0] step 1500/6957 fvu 0.3833 dead 0.000 66s
+[sparse w16384 s0] step 2000/6957 fvu 0.3501 dead 0.000 88s
+[2026-11-27 10:15:02] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 12344, fvu 0.351, L0 16.0, primary window (10, 150) gamma full 0.542 fixed-n 0.532 [117s]
+[sparse w16384 s0] step 2500/6957 fvu 0.3494 dead 0.000 110s
+[sparse w16384 s0] step 3000/6957 fvu 0.3233 dead 0.000 132s
+[sparse w16384 s0] step 3500/6957 fvu 0.3277 dead 0.000 154s
+[sparse w16384 s0] step 4000/6957 fvu 0.3240 dead 0.000 177s
+[sparse w16384 s0] step 4500/6957 fvu 0.3110 dead 0.000 204s
+[sparse w16384 s0] step 5000/6957 fvu 0.3283 dead 0.000 235s
+[sparse w16384 s0] step 5500/6957 fvu 0.3302 dead 0.001 266s
+[sparse w16384 s0] step 6000/6957 fvu 0.3170 dead 0.001 297s
+[sparse w16384 s0] step 6500/6957 fvu 0.3066 dead 0.004 329s
+[sparse w16384 s0] step 6957/6957 fvu 0.3214 dead 0.013 357s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.3208023583955427
+[2026-11-27 10:19:34] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0 (40 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8971 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.5831 dead 0.000 20s
+[sparse w16384 s0] step 1000/6957 fvu 0.5494 dead 0.000 44s
+[sparse w16384 s0] step 1500/6957 fvu 0.5369 dead 0.003 73s
+[2026-11-27 10:21:33] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 12752, fvu 0.321, L0 24.0, primary window (10, 150) gamma full 0.433 fixed-n 0.423 [118s]
+[sparse w16384 s0] step 2000/6957 fvu 0.5290 dead 0.012 103s
+[sparse w16384 s0] step 2500/6957 fvu 0.5083 dead 0.039 133s
+[sparse w16384 s0] step 3000/6957 fvu 0.4865 dead 0.143 164s
+[sparse w16384 s0] step 3500/6957 fvu 0.4636 dead 0.249 194s
+[sparse w16384 s0] step 4000/6957 fvu 0.4759 dead 0.322 225s
+[sparse w16384 s0] step 4500/6957 fvu 0.4577 dead 0.394 255s
+[sparse w16384 s0] step 5000/6957 fvu 0.4677 dead 0.476 286s
+[sparse w16384 s0] step 5500/6957 fvu 0.4667 dead 0.569 317s
+[sparse w16384 s0] step 6000/6957 fvu 0.4460 dead 0.658 347s
+[sparse w16384 s0] step 6500/6957 fvu 0.4491 dead 0.712 378s
+[sparse w16384 s0] step 6957/6957 fvu 0.4528 dead 0.741 406s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0 fvu_eval 0.44895081872378123
+[2026-11-27 10:26:54] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0 (48 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8332 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.5293 dead 0.000 22s
+[sparse w16384 s0] step 1000/6957 fvu 0.4789 dead 0.000 44s
+[sparse w16384 s0] step 1500/6957 fvu 0.4589 dead 0.000 66s
+[2026-11-27 10:28:41] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0: live 3631, fvu 0.449, L0 8.0, primary window (10, 150) gamma full 0.688 fixed-n 0.688 [107s]
+[2026-11-27 10:28:41] gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0: 3631 live latents < 8192; scored on all live (fixed_n_short)
+[sparse w16384 s0] step 2000/6957 fvu 0.4478 dead 0.000 89s
+[sparse w16384 s0] step 2500/6957 fvu 0.4311 dead 0.000 115s
+[sparse w16384 s0] step 3000/6957 fvu 0.4140 dead 0.000 146s
+[sparse w16384 s0] step 3500/6957 fvu 0.3965 dead 0.001 177s
+[sparse w16384 s0] step 4000/6957 fvu 0.4045 dead 0.002 209s
+[sparse w16384 s0] step 4500/6957 fvu 0.3889 dead 0.002 241s
+[sparse w16384 s0] step 5000/6957 fvu 0.3971 dead 0.003 272s
+[sparse w16384 s0] step 5500/6957 fvu 0.3964 dead 0.005 304s
+[sparse w16384 s0] step 6000/6957 fvu 0.3785 dead 0.008 336s
+[sparse w16384 s0] step 6500/6957 fvu 0.3808 dead 0.010 367s
+[sparse w16384 s0] step 6957/6957 fvu 0.3842 dead 0.031 397s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0 fvu_eval 0.380623269773406
+[2026-11-27 10:34:04] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0 (55 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7882 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.5016 dead 0.000 24s
+[sparse w16384 s0] step 1000/6957 fvu 0.4400 dead 0.000 48s
+[sparse w16384 s0] step 1500/6957 fvu 0.4139 dead 0.000 72s
+[2026-11-27 10:36:00] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0: live 13608, fvu 0.381, L0 16.0, primary window (10, 150) gamma full 0.619 fixed-n 0.611 [116s]
+[sparse w16384 s0] step 2000/6957 fvu 0.3982 dead 0.000 96s
+[sparse w16384 s0] step 2500/6957 fvu 0.3805 dead 0.000 120s
+[sparse w16384 s0] step 3000/6957 fvu 0.3660 dead 0.000 144s
+[sparse w16384 s0] step 3500/6957 fvu 0.3496 dead 0.000 169s
+[sparse w16384 s0] step 4000/6957 fvu 0.3582 dead 0.000 195s
+[2026-11-27T10:38:03Z] [watchdog] heartbeat: GPU 100%, idle 0s, 515T free, 360 min to deadline
+[sparse w16384 s0] step 4500/6957 fvu 0.3446 dead 0.000 227s
+[sparse w16384 s0] step 5000/6957 fvu 0.3524 dead 0.001 260s
+[sparse w16384 s0] step 5500/6957 fvu 0.3533 dead 0.002 293s
+[sparse w16384 s0] step 6000/6957 fvu 0.3386 dead 0.002 327s
+[sparse w16384 s0] step 6500/6957 fvu 0.3415 dead 0.004 360s
+[sparse w16384 s0] step 6957/6957 fvu 0.3447 dead 0.014 391s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0 fvu_eval 0.34106276040776834
+[2026-11-27 10:41:09] step l12 (62 min into the job)
+[2026-11-27 10:41:09] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L12__halfnormal__rho0.4300 (62 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7966 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.5864 dead 0.000 26s
+[sparse w16384 s0] step 1000/6957 fvu 0.4471 dead 0.000 51s
+[sparse w16384 s0] step 1500/6957 fvu 0.3113 dead 0.000 76s
+[2026-11-27 10:43:06] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L32__halfnormal__rho0.4200__DpmV1L13M8192ds0: live 12796, fvu 0.341, L0 24.0, primary window (10, 150) gamma full 0.502 fixed-n 0.493 [117s]
+[sparse w16384 s0] step 2000/6957 fvu 0.2853 dead 0.000 102s
+[sparse w16384 s0] step 2500/6957 fvu 0.2805 dead 0.000 127s
+[sparse w16384 s0] step 3000/6957 fvu 0.2782 dead 0.000 152s
+[sparse w16384 s0] step 3500/6957 fvu 0.2769 dead 0.000 177s
+[sparse w16384 s0] step 4000/6957 fvu 0.2758 dead 0.000 204s
+[sparse w16384 s0] step 4500/6957 fvu 0.2732 dead 0.000 235s
+[sparse w16384 s0] step 5000/6957 fvu 0.2725 dead 0.000 269s
+[sparse w16384 s0] step 5500/6957 fvu 0.2727 dead 0.001 304s
+[sparse w16384 s0] step 6000/6957 fvu 0.2718 dead 0.000 338s
+[sparse w16384 s0] step 6500/6957 fvu 0.2702 dead 0.001 373s
+[sparse w16384 s0] step 6957/6957 fvu 0.2712 dead 0.006 404s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L12__halfnormal__rho0.4300 fvu_eval 0.27023788054499986
+[2026-11-27 10:48:30] Z|L13|M8192_L12: rho 0.43, FVU 0.270, target 0.288, matched
+[2026-11-27 10:48:30] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0 (69 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7441 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.4262 dead 0.000 26s
+[sparse w16384 s0] step 1000/6957 fvu 0.3608 dead 0.000 51s
+[sparse w16384 s0] step 1500/6957 fvu 0.3352 dead 0.000 76s
+[2026-11-27 10:50:26] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L12__halfnormal__rho0.4300: live 14309, fvu 0.270, L0 40.0, primary window (10, 150) gamma full 0.437 fixed-n 0.431 [116s]
+[sparse w16384 s0] step 2000/6957 fvu 0.3024 dead 0.000 102s
+[sparse w16384 s0] step 2500/6957 fvu 0.2938 dead 0.000 127s
+[sparse w16384 s0] step 3000/6957 fvu 0.2840 dead 0.000 152s
+[sparse w16384 s0] step 3500/6957 fvu 0.2832 dead 0.000 177s
+[sparse w16384 s0] step 4000/6957 fvu 0.2856 dead 0.000 202s
+[sparse w16384 s0] step 4500/6957 fvu 0.2733 dead 0.000 228s
+[sparse w16384 s0] step 5000/6957 fvu 0.2792 dead 0.000 255s
+[sparse w16384 s0] step 5500/6957 fvu 0.2750 dead 0.000 287s
+[sparse w16384 s0] step 6000/6957 fvu 0.2693 dead 0.000 321s
+[sparse w16384 s0] step 6500/6957 fvu 0.2717 dead 0.000 355s
+[sparse w16384 s0] step 6957/6957 fvu 0.2818 dead 0.002 386s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.27679135434061825
+[2026-11-27 10:55:29] N|L13|M8192_L12: rho 0.43, FVU 0.277, target 0.288, matched
+[2026-11-27 10:55:29] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0 (76 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.9021 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.5183 dead 0.000 18s
+[sparse w16384 s0] step 1000/6957 fvu 0.4800 dead 0.001 39s
+[sparse w16384 s0] step 1500/6957 fvu 0.4690 dead 0.006 66s
+[2026-11-27 10:57:23] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 14210, fvu 0.277, L0 40.0, primary window (10, 150) gamma full 0.393 fixed-n 0.387 [115s]
+[sparse w16384 s0] step 2000/6957 fvu 0.4326 dead 0.020 93s
+[sparse w16384 s0] step 2500/6957 fvu 0.4228 dead 0.097 121s
+[sparse w16384 s0] step 3000/6957 fvu 0.4077 dead 0.276 149s
+[sparse w16384 s0] step 3500/6957 fvu 0.4045 dead 0.392 177s
+[sparse w16384 s0] step 4000/6957 fvu 0.4046 dead 0.458 205s
+[sparse w16384 s0] step 4500/6957 fvu 0.3832 dead 0.513 233s
+[sparse w16384 s0] step 5000/6957 fvu 0.3883 dead 0.576 260s
+[sparse w16384 s0] step 5500/6957 fvu 0.3810 dead 0.630 288s
+[sparse w16384 s0] step 6000/6957 fvu 0.3721 dead 0.662 316s
+[sparse w16384 s0] step 6500/6957 fvu 0.3752 dead 0.677 344s
+[sparse w16384 s0] step 6957/6957 fvu 0.3879 dead 0.685 370s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.38191109194352124
+[2026-11-27 11:02:10] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0 (83 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8430 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.4715 dead 0.000 20s
+[sparse w16384 s0] step 1000/6957 fvu 0.4228 dead 0.000 39s
+[sparse w16384 s0] step 1500/6957 fvu 0.4071 dead 0.000 59s
+[sparse w16384 s0] step 2000/6957 fvu 0.3758 dead 0.000 81s
+[2026-11-27 11:04:07] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 4932, fvu 0.382, L0 8.0, primary window (10, 150) gamma full 0.601 fixed-n 0.601 [117s]
+[2026-11-27 11:04:07] gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0: 4932 live latents < 8192; scored on all live (fixed_n_short)
+[sparse w16384 s0] step 2500/6957 fvu 0.3678 dead 0.000 107s
+[sparse w16384 s0] step 3000/6957 fvu 0.3555 dead 0.000 136s
+[sparse w16384 s0] step 3500/6957 fvu 0.3533 dead 0.001 165s
+[sparse w16384 s0] step 4000/6957 fvu 0.3541 dead 0.002 194s
+[sparse w16384 s0] step 4500/6957 fvu 0.3383 dead 0.001 223s
+[sparse w16384 s0] step 5000/6957 fvu 0.3439 dead 0.002 252s
+[sparse w16384 s0] step 5500/6957 fvu 0.3376 dead 0.002 281s
+[sparse w16384 s0] step 6000/6957 fvu 0.3302 dead 0.003 309s
+[2026-11-27T11:08:05Z] [watchdog] heartbeat: GPU 100%, idle 0s, 514T free, 330 min to deadline
+[sparse w16384 s0] step 6500/6957 fvu 0.3327 dead 0.005 338s
+[sparse w16384 s0] step 6957/6957 fvu 0.3447 dead 0.022 365s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.3389802612328072
+[2026-11-27 11:08:47] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0 (90 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8013 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.4496 dead 0.000 22s
+[sparse w16384 s0] step 1000/6957 fvu 0.3922 dead 0.000 43s
+[sparse w16384 s0] step 1500/6957 fvu 0.3719 dead 0.000 64s
+[sparse w16384 s0] step 2000/6957 fvu 0.3393 dead 0.000 86s
+[2026-11-27 11:10:44] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 12487, fvu 0.339, L0 16.0, primary window (10, 150) gamma full 0.530 fixed-n 0.518 [117s]
+[sparse w16384 s0] step 2500/6957 fvu 0.3309 dead 0.000 107s
+[sparse w16384 s0] step 3000/6957 fvu 0.3204 dead 0.000 128s
+[sparse w16384 s0] step 3500/6957 fvu 0.3193 dead 0.000 151s
+[sparse w16384 s0] step 4000/6957 fvu 0.3212 dead 0.000 176s
+[sparse w16384 s0] step 4500/6957 fvu 0.3084 dead 0.000 203s
+[sparse w16384 s0] step 5000/6957 fvu 0.3150 dead 0.000 231s
+[sparse w16384 s0] step 5500/6957 fvu 0.3104 dead 0.001 262s
+[sparse w16384 s0] step 6000/6957 fvu 0.3038 dead 0.001 293s
+[sparse w16384 s0] step 6500/6957 fvu 0.3068 dead 0.003 323s
+[sparse w16384 s0] step 6957/6957 fvu 0.3179 dead 0.009 352s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.3126870786951955
+[2026-11-27 11:15:10] step c04 (96 min into the job)
+[2026-11-27 11:15:10] wrote /workspace/SAE/cache/acts/gemma-2-2b-sig/blocks.0.hook_resid_post/stats.npz from /workspace/SAE/results/r2/sigma/gemma-2-2b_L0.npz
+[2026-11-27 11:15:54]     exact: 18 rounds, power err 9.7e-03, cov err 1.6e-13, 39s
+[2026-11-27 11:15:56] cplL0w04: atom-cloud gamma 0.439 / 0.469 / 0.425 / 0.472, within 0.0000 of the pre-check, Spearman(power, rq) 0.999, top-1% power share 0.104 (real 0.109), 18 rounds, 45s
+[2026-11-27 11:15:56] train gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w04 (97 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7907 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.3933 dead 0.000 26s
+[2026-11-27 11:17:08] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L12__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 12849, fvu 0.313, L0 24.0, primary window (10, 150) gamma full 0.410 fixed-n 0.402 [118s]
+[sparse w16384 s0] step 1000/6957 fvu 0.2194 dead 0.000 52s
+[sparse w16384 s0] step 1500/6957 fvu 0.1726 dead 0.000 78s
+[sparse w16384 s0] step 2000/6957 fvu 0.1534 dead 0.000 104s
+[sparse w16384 s0] step 2500/6957 fvu 0.1486 dead 0.000 131s
+[sparse w16384 s0] step 3000/6957 fvu 0.1421 dead 0.000 164s
+[sparse w16384 s0] step 3500/6957 fvu 0.1374 dead 0.001 200s
+[sparse w16384 s0] step 4000/6957 fvu 0.1318 dead 0.003 235s
+[sparse w16384 s0] step 4500/6957 fvu 0.1309 dead 0.003 271s
+[sparse w16384 s0] step 5000/6957 fvu 0.1285 dead 0.005 306s
+[sparse w16384 s0] step 5500/6957 fvu 0.1283 dead 0.006 342s
+[sparse w16384 s0] step 6000/6957 fvu 0.1250 dead 0.010 377s
+[sparse w16384 s0] step 6500/6957 fvu 0.1212 dead 0.014 413s
+[sparse w16384 s0] step 6957/6957 fvu 0.1215 dead 0.027 446s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w04 fvu_eval 0.12214288944981579
+[2026-11-27 11:23:54] C|L0|w0.4|M8192_L16: rho 0.13, FVU 0.122, target 0.114, matched
+[2026-11-27 11:24:05] gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w04: SAE latent Spearman(power, rq) -0.537, top-1% power share 0.306 (real 0.109)
+[2026-11-27 11:24:05] train gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s1__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w04 (105 min into the job)
+[sparse w16384 s1] step 50/6957 fvu 0.7904 dead 0.000 3s
+[sparse w16384 s1] step 500/6957 fvu 0.3935 dead 0.000 26s
+[sparse w16384 s1] step 1000/6957 fvu 0.2192 dead 0.000 52s
+[sparse w16384 s1] step 1500/6957 fvu 0.1735 dead 0.000 78s
+[2026-11-27 11:26:03] scored gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w04: live 13952, fvu 0.122, L0 40.0, primary window (10, 150) gamma full 0.780 fixed-n 0.760 [118s]
+[sparse w16384 s1] step 2000/6957 fvu 0.1532 dead 0.000 104s
+[sparse w16384 s1] step 2500/6957 fvu 0.1486 dead 0.000 132s
+[sparse w16384 s1] step 3000/6957 fvu 0.1415 dead 0.001 167s
+[sparse w16384 s1] step 3500/6957 fvu 0.1370 dead 0.002 203s
+[sparse w16384 s1] step 4000/6957 fvu 0.1318 dead 0.003 238s
+[sparse w16384 s1] step 4500/6957 fvu 0.1315 dead 0.003 273s
+[sparse w16384 s1] step 5000/6957 fvu 0.1295 dead 0.005 309s
+[sparse w16384 s1] step 5500/6957 fvu 0.1295 dead 0.006 344s
+[sparse w16384 s1] step 6000/6957 fvu 0.1252 dead 0.009 380s
+[sparse w16384 s1] step 6500/6957 fvu 0.1212 dead 0.012 415s
+[sparse w16384 s1] step 6957/6957 fvu 0.1219 dead 0.024 448s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s1__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w04 fvu_eval 0.12237842266965317
+[2026-11-27 11:32:05] train gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s2__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w04 (113 min into the job)
+[sparse w16384 s2] step 50/6957 fvu 0.7898 dead 0.000 3s
+[sparse w16384 s2] step 500/6957 fvu 0.3958 dead 0.000 26s
+[sparse w16384 s2] step 1000/6957 fvu 0.2200 dead 0.000 52s
+[sparse w16384 s2] step 1500/6957 fvu 0.1740 dead 0.000 78s
+[2026-11-27 11:34:00] scored gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s1__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w04: live 13894, fvu 0.122, L0 40.0, primary window (10, 150) gamma full 0.775 fixed-n 0.753 [115s]
+[sparse w16384 s2] step 2000/6957 fvu 0.1555 dead 0.000 104s
+[sparse w16384 s2] step 2500/6957 fvu 0.1490 dead 0.000 132s
+[sparse w16384 s2] step 3000/6957 fvu 0.1420 dead 0.000 166s
+[sparse w16384 s2] step 3500/6957 fvu 0.1376 dead 0.001 201s
+[sparse w16384 s2] step 4000/6957 fvu 0.1321 dead 0.003 237s
+[sparse w16384 s2] step 4500/6957 fvu 0.1322 dead 0.005 272s
+[sparse w16384 s2] step 5000/6957 fvu 0.1297 dead 0.005 308s
+[2026-11-27T11:38:10Z] [watchdog] heartbeat: GPU 100%, idle 0s, 514T free, 300 min to deadline
+[sparse w16384 s2] step 5500/6957 fvu 0.1293 dead 0.006 343s
+[sparse w16384 s2] step 6000/6957 fvu 0.1255 dead 0.009 379s
+[sparse w16384 s2] step 6500/6957 fvu 0.1218 dead 0.013 414s
+[sparse w16384 s2] step 6957/6957 fvu 0.1221 dead 0.025 447s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s2__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w04 fvu_eval 0.1226776698870167
+[2026-11-27 11:40:05] step z13 (121 min into the job)
+[2026-11-27 11:40:05] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L8__halfnormal__rho0.4300 (121 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.9382 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.7300 dead 0.000 17s
+[sparse w16384 s0] step 1000/6957 fvu 0.6874 dead 0.030 43s
+[sparse w16384 s0] step 1500/6957 fvu 0.6454 dead 0.061 70s
+[2026-11-27 11:42:00] scored gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s2__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w04: live 13862, fvu 0.123, L0 40.0, primary window (10, 150) gamma full 0.776 fixed-n 0.758 [115s]
+[sparse w16384 s0] step 2000/6957 fvu 0.5957 dead 0.006 97s
+[sparse w16384 s0] step 2500/6957 fvu 0.5557 dead 0.004 123s
+[sparse w16384 s0] step 3000/6957 fvu 0.5233 dead 0.012 150s
+[sparse w16384 s0] step 3500/6957 fvu 0.4849 dead 0.056 177s
+[sparse w16384 s0] step 4000/6957 fvu 0.4652 dead 0.119 204s
+[sparse w16384 s0] step 4500/6957 fvu 0.4459 dead 0.273 232s
+[sparse w16384 s0] step 5000/6957 fvu 0.4311 dead 0.426 259s
+[sparse w16384 s0] step 5500/6957 fvu 0.4174 dead 0.464 287s
+[sparse w16384 s0] step 6000/6957 fvu 0.4005 dead 0.463 314s
+[sparse w16384 s0] step 6500/6957 fvu 0.3926 dead 0.470 341s
+[sparse w16384 s0] step 6957/6957 fvu 0.3922 dead 0.476 366s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L8__halfnormal__rho0.4300 fvu_eval 0.39113848465372686
+[2026-11-27 11:46:46] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L8__halfnormal__rho0.4300 (128 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8923 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.6516 dead 0.000 19s
+[sparse w16384 s0] step 1000/6957 fvu 0.4950 dead 0.000 38s
+[sparse w16384 s0] step 1500/6957 fvu 0.4288 dead 0.000 63s
+[2026-11-27 11:48:38] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L8__halfnormal__rho0.4300: live 8437, fvu 0.391, L0 8.0, primary window (10, 150) gamma full 0.902 fixed-n 0.901 [112s]
+[sparse w16384 s0] step 2000/6957 fvu 0.3968 dead 0.000 83s
+[sparse w16384 s0] step 2500/6957 fvu 0.3768 dead 0.000 108s
+[sparse w16384 s0] step 3000/6957 fvu 0.3654 dead 0.000 136s
+[sparse w16384 s0] step 3500/6957 fvu 0.3560 dead 0.001 164s
+[sparse w16384 s0] step 4000/6957 fvu 0.3485 dead 0.002 193s
+[sparse w16384 s0] step 4500/6957 fvu 0.3361 dead 0.003 221s
+[sparse w16384 s0] step 5000/6957 fvu 0.3276 dead 0.003 250s
+[sparse w16384 s0] step 5500/6957 fvu 0.3258 dead 0.002 279s
+[sparse w16384 s0] step 6000/6957 fvu 0.3262 dead 0.003 307s
+[sparse w16384 s0] step 6500/6957 fvu 0.3227 dead 0.005 336s
+[sparse w16384 s0] step 6957/6957 fvu 0.3238 dead 0.018 362s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L8__halfnormal__rho0.4300 fvu_eval 0.32232324605167684
+[2026-11-27 11:53:22] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L8__halfnormal__rho0.4300 (134 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8553 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.6075 dead 0.000 21s
+[sparse w16384 s0] step 1000/6957 fvu 0.3970 dead 0.000 42s
+[sparse w16384 s0] step 1500/6957 fvu 0.3328 dead 0.000 63s
+[sparse w16384 s0] step 2000/6957 fvu 0.3125 dead 0.000 83s
+[2026-11-27 11:55:18] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L8__halfnormal__rho0.4300: live 14607, fvu 0.322, L0 16.0, primary window (10, 150) gamma full 0.764 fixed-n 0.749 [116s]
+[sparse w16384 s0] step 2500/6957 fvu 0.3057 dead 0.000 104s
+[sparse w16384 s0] step 3000/6957 fvu 0.3018 dead 0.000 127s
+[sparse w16384 s0] step 3500/6957 fvu 0.3008 dead 0.000 156s
+[sparse w16384 s0] step 4000/6957 fvu 0.3015 dead 0.001 186s
+[sparse w16384 s0] step 4500/6957 fvu 0.2980 dead 0.001 217s
+[sparse w16384 s0] step 5000/6957 fvu 0.2946 dead 0.001 247s
+[sparse w16384 s0] step 5500/6957 fvu 0.2959 dead 0.001 277s
+[sparse w16384 s0] step 6000/6957 fvu 0.2969 dead 0.002 308s
+[sparse w16384 s0] step 6500/6957 fvu 0.2943 dead 0.003 338s
+[sparse w16384 s0] step 6957/6957 fvu 0.2951 dead 0.014 366s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L8__halfnormal__rho0.4300 fvu_eval 0.29373901688333576
+[2026-11-27 12:00:04] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L12__halfnormal__rho0.4300 (141 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.9380 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.7399 dead 0.000 18s
+[sparse w16384 s0] step 1000/6957 fvu 0.7218 dead 0.018 44s
+[sparse w16384 s0] step 1500/6957 fvu 0.7111 dead 0.027 72s
+[2026-11-27 12:01:59] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L8__halfnormal__rho0.4300: live 14147, fvu 0.294, L0 24.0, primary window (10, 150) gamma full 0.578 fixed-n 0.563 [116s]
+[sparse w16384 s0] step 2000/6957 fvu 0.6806 dead 0.008 99s
+[sparse w16384 s0] step 2500/6957 fvu 0.6518 dead 0.003 126s
+[sparse w16384 s0] step 3000/6957 fvu 0.6174 dead 0.004 153s
+[sparse w16384 s0] step 3500/6957 fvu 0.5817 dead 0.008 180s
+[sparse w16384 s0] step 4000/6957 fvu 0.5604 dead 0.017 207s
+[sparse w16384 s0] step 4500/6957 fvu 0.5326 dead 0.013 234s
+[sparse w16384 s0] step 5000/6957 fvu 0.5121 dead 0.011 262s
+[sparse w16384 s0] step 5500/6957 fvu 0.4964 dead 0.006 289s
+[sparse w16384 s0] step 6000/6957 fvu 0.4792 dead 0.008 316s
+[sparse w16384 s0] step 6500/6957 fvu 0.4708 dead 0.026 343s
+[sparse w16384 s0] step 6957/6957 fvu 0.4703 dead 0.054 369s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L12__halfnormal__rho0.4300 fvu_eval 0.46912649638193477
+[2026-11-27 12:06:48] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L12__halfnormal__rho0.4300 (148 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8921 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.6808 dead 0.000 20s
+[sparse w16384 s0] step 1000/6957 fvu 0.6094 dead 0.000 39s
+[2026-11-27T12:08:13Z] [watchdog] heartbeat: GPU 100%, idle 0s, 514T free, 270 min to deadline
+[sparse w16384 s0] step 1500/6957 fvu 0.5337 dead 0.000 61s
+[2026-11-27 12:08:46] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L12__halfnormal__rho0.4300: live 14194, fvu 0.469, L0 8.0, primary window (10, 150) gamma full 0.873 fixed-n 0.866 [118s]
+[sparse w16384 s0] step 2000/6957 fvu 0.4787 dead 0.001 90s
+[sparse w16384 s0] step 2500/6957 fvu 0.4476 dead 0.001 119s
+[sparse w16384 s0] step 3000/6957 fvu 0.4216 dead 0.001 148s
+[sparse w16384 s0] step 3500/6957 fvu 0.4009 dead 0.002 177s
+[sparse w16384 s0] step 4000/6957 fvu 0.3828 dead 0.003 206s
+[sparse w16384 s0] step 4500/6957 fvu 0.3635 dead 0.005 235s
+[sparse w16384 s0] step 5000/6957 fvu 0.3491 dead 0.004 264s
+[sparse w16384 s0] step 5500/6957 fvu 0.3446 dead 0.003 293s
+[sparse w16384 s0] step 6000/6957 fvu 0.3409 dead 0.003 323s
+[sparse w16384 s0] step 6500/6957 fvu 0.3385 dead 0.005 352s
+[sparse w16384 s0] step 6957/6957 fvu 0.3392 dead 0.015 378s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L12__halfnormal__rho0.4300 fvu_eval 0.33815234720066983
+[2026-11-27 12:13:42] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L12__halfnormal__rho0.4300 (155 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8549 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.6410 dead 0.000 22s
+[sparse w16384 s0] step 1000/6957 fvu 0.5090 dead 0.000 43s
+[sparse w16384 s0] step 1500/6957 fvu 0.3920 dead 0.000 64s
+[sparse w16384 s0] step 2000/6957 fvu 0.3405 dead 0.000 86s
+[2026-11-27 12:15:40] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L12__halfnormal__rho0.4300: live 14709, fvu 0.338, L0 16.0, primary window (10, 150) gamma full 0.813 fixed-n 0.801 [119s]
+[sparse w16384 s0] step 2500/6957 fvu 0.3228 dead 0.000 107s
+[sparse w16384 s0] step 3000/6957 fvu 0.3155 dead 0.000 130s
+[sparse w16384 s0] step 3500/6957 fvu 0.3111 dead 0.000 160s
+[sparse w16384 s0] step 4000/6957 fvu 0.3095 dead 0.001 191s
+[sparse w16384 s0] step 4500/6957 fvu 0.3064 dead 0.001 222s
+[sparse w16384 s0] step 5000/6957 fvu 0.3056 dead 0.001 253s
+[sparse w16384 s0] step 5500/6957 fvu 0.3054 dead 0.001 283s
+[sparse w16384 s0] step 6000/6957 fvu 0.3044 dead 0.002 314s
+[sparse w16384 s0] step 6500/6957 fvu 0.3024 dead 0.003 345s
+[sparse w16384 s0] step 6957/6957 fvu 0.3038 dead 0.013 374s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L12__halfnormal__rho0.4300 fvu_eval 0.3026483682235796
+[2026-11-27 12:20:31] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L32__halfnormal__rho0.4200 (161 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.9382 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.7409 dead 0.000 20s
+[sparse w16384 s0] step 1000/6957 fvu 0.7296 dead 0.015 49s
+[sparse w16384 s0] step 1500/6957 fvu 0.7273 dead 0.021 79s
+[2026-11-27 12:22:28] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L12__halfnormal__rho0.4300: live 14270, fvu 0.303, L0 24.0, primary window (10, 150) gamma full 0.633 fixed-n 0.617 [116s]
+[sparse w16384 s0] step 2000/6957 fvu 0.7199 dead 0.006 109s
+[sparse w16384 s0] step 2500/6957 fvu 0.7204 dead 0.002 139s
+[sparse w16384 s0] step 3000/6957 fvu 0.7170 dead 0.001 168s
+[sparse w16384 s0] step 3500/6957 fvu 0.7138 dead 0.001 198s
+[sparse w16384 s0] step 4000/6957 fvu 0.7103 dead 0.001 228s
+[sparse w16384 s0] step 4500/6957 fvu 0.7068 dead 0.002 257s
+[sparse w16384 s0] step 5000/6957 fvu 0.7023 dead 0.003 287s
+[sparse w16384 s0] step 5500/6957 fvu 0.6989 dead 0.002 316s
+[sparse w16384 s0] step 6000/6957 fvu 0.6941 dead 0.003 346s
+[sparse w16384 s0] step 6500/6957 fvu 0.6907 dead 0.005 376s
+[sparse w16384 s0] step 6957/6957 fvu 0.6896 dead 0.012 403s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L32__halfnormal__rho0.4200 fvu_eval 0.6891802519613432
+[2026-11-27 12:27:52] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L32__halfnormal__rho0.4200 (169 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8924 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.6838 dead 0.000 22s
+[sparse w16384 s0] step 1000/6957 fvu 0.6704 dead 0.000 44s
+[sparse w16384 s0] step 1500/6957 fvu 0.6654 dead 0.000 66s
+[2026-11-27 12:29:43] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M8192__L32__halfnormal__rho0.4200: live 14476, fvu 0.689, L0 8.0, primary window (10, 150) gamma full 0.819 fixed-n 0.822 [111s]
+[sparse w16384 s0] step 2000/6957 fvu 0.6523 dead 0.000 91s
+[sparse w16384 s0] step 2500/6957 fvu 0.6435 dead 0.000 121s
+[sparse w16384 s0] step 3000/6957 fvu 0.6286 dead 0.001 152s
+[sparse w16384 s0] step 3500/6957 fvu 0.6116 dead 0.001 184s
+[sparse w16384 s0] step 4000/6957 fvu 0.5943 dead 0.002 216s
+[sparse w16384 s0] step 4500/6957 fvu 0.5781 dead 0.003 247s
+[sparse w16384 s0] step 5000/6957 fvu 0.5626 dead 0.004 279s
+[sparse w16384 s0] step 5500/6957 fvu 0.5486 dead 0.002 311s
+[sparse w16384 s0] step 6000/6957 fvu 0.5381 dead 0.003 343s
+[sparse w16384 s0] step 6500/6957 fvu 0.5294 dead 0.004 374s
+[sparse w16384 s0] step 6957/6957 fvu 0.5271 dead 0.011 403s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L32__halfnormal__rho0.4200 fvu_eval 0.5276507422864546
+[2026-11-27 12:35:13] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L32__halfnormal__rho0.4200 (176 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8553 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.6464 dead 0.000 24s
+[sparse w16384 s0] step 1000/6957 fvu 0.6288 dead 0.000 48s
+[sparse w16384 s0] step 1500/6957 fvu 0.6158 dead 0.000 72s
+[2026-11-27 12:37:09] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M8192__L32__halfnormal__rho0.4200: live 14572, fvu 0.528, L0 16.0, primary window (10, 150) gamma full 0.562 fixed-n 0.563 [115s]
+[sparse w16384 s0] step 2000/6957 fvu 0.5870 dead 0.000 96s
+[sparse w16384 s0] step 2500/6957 fvu 0.5551 dead 0.000 121s
+[sparse w16384 s0] step 3000/6957 fvu 0.5100 dead 0.000 145s
+[2026-11-27T12:38:15Z] [watchdog] heartbeat: GPU 99%, idle 0s, 514T free, 240 min to deadline
+[sparse w16384 s0] step 3500/6957 fvu 0.4689 dead 0.000 170s
+[sparse w16384 s0] step 4000/6957 fvu 0.4354 dead 0.000 201s
+[sparse w16384 s0] step 4500/6957 fvu 0.4133 dead 0.001 234s
+[sparse w16384 s0] step 5000/6957 fvu 0.3949 dead 0.001 267s
+[sparse w16384 s0] step 5500/6957 fvu 0.3823 dead 0.001 301s
+[sparse w16384 s0] step 6000/6957 fvu 0.3738 dead 0.003 335s
+[sparse w16384 s0] step 6500/6957 fvu 0.3690 dead 0.003 369s
+[sparse w16384 s0] step 6957/6957 fvu 0.3668 dead 0.012 399s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L32__halfnormal__rho0.4200 fvu_eval 0.3671909159822074
+[2026-11-27 12:42:32] step c08 (183 min into the job)
+[2026-11-27 12:42:49]     exact: 6 rounds, power err 9.7e-03, cov err 1.7e-13, 15s
+[2026-11-27 12:42:52] cplL0w08: atom-cloud gamma 0.498 / 0.543 / 0.621 / 0.739, within 0.0000 of the pre-check, Spearman(power, rq) 0.989, top-1% power share 0.104 (real 0.109), 6 rounds, 19s
+[2026-11-27 12:42:52] train gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w08 (184 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7886 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.3844 dead 0.000 26s
+[sparse w16384 s0] step 1000/6957 fvu 0.2222 dead 0.000 52s
+[2026-11-27 12:44:25] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M8192__L32__halfnormal__rho0.4200: live 14483, fvu 0.367, L0 24.0, primary window (10, 150) gamma full 0.694 fixed-n 0.688 [113s]
+[sparse w16384 s0] step 1500/6957 fvu 0.1749 dead 0.000 79s
+[sparse w16384 s0] step 2000/6957 fvu 0.1553 dead 0.000 105s
+[sparse w16384 s0] step 2500/6957 fvu 0.1467 dead 0.000 131s
+[sparse w16384 s0] step 3000/6957 fvu 0.1384 dead 0.000 163s
+[sparse w16384 s0] step 3500/6957 fvu 0.1316 dead 0.001 198s
+[sparse w16384 s0] step 4000/6957 fvu 0.1257 dead 0.002 234s
+[sparse w16384 s0] step 4500/6957 fvu 0.1250 dead 0.002 269s
+[sparse w16384 s0] step 5000/6957 fvu 0.1231 dead 0.003 305s
+[sparse w16384 s0] step 5500/6957 fvu 0.1230 dead 0.003 340s
+[sparse w16384 s0] step 6000/6957 fvu 0.1200 dead 0.006 376s
+[sparse w16384 s0] step 6500/6957 fvu 0.1160 dead 0.011 411s
+[sparse w16384 s0] step 6957/6957 fvu 0.1168 dead 0.024 444s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w08 fvu_eval 0.11742220184555224
+[2026-11-27 12:50:49] C|L0|w0.8|M8192_L16: rho 0.13, FVU 0.117, target 0.114, matched
+[2026-11-27 12:51:00] gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w08: SAE latent Spearman(power, rq) -0.477, top-1% power share 0.281 (real 0.109)
+[2026-11-27 12:51:00] step tok (192 min into the job)
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:03<00:06,  3.32s/it]Fetching 3 files:  67%|██████▋   | 2/3 [00:09<00:05,  5.15s/it]Fetching 3 files: 100%|██████████| 3/3 [00:10<00:00,  3.19s/it]Fetching 3 files: 100%|██████████| 3/3 [00:10<00:00,  3.54s/it]
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:01,  4.65it/s]Loading weights:  39%|███▉      | 113/288 [00:00<00:00, 340.16it/s]Loading weights:  55%|█████▍    | 157/288 [00:00<00:00, 363.47it/s]Loading weights:  68%|██████▊   | 196/288 [00:00<00:00, 370.31it/s]Loading weights:  82%|████████▏ | 235/288 [00:00<00:00, 369.66it/s]Loading weights:  97%|█████████▋| 278/288 [00:00<00:00, 382.50it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 353.12it/s]
+[2026-11-27 12:52:08] tok: 123 batches of 16 x 1024 tokens read, 68s
+[2026-11-27 12:52:13] tok embR: share 0.8724, among tokens with a class mean 1.0000 (87.4% of B, 14598 class means), 73s
+[2026-11-27 12:52:47] scored gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DcplL0w08: live 13787, fvu 0.117, L0 40.0, primary window (10, 150) gamma full 0.601 fixed-n 0.591 [107s]
+[2026-11-27 12:52:58] tok randL0: share 0.4743, among tokens with a class mean 0.5439 (87.4% of B, 14598 class means), 45s
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<00:56,  5.12it/s]Loading weights:  35%|███▌      | 102/288 [00:00<00:00, 427.60it/s]Loading weights:  56%|█████▌    | 161/288 [00:00<00:00, 368.38it/s]Loading weights:  72%|███████▏  | 208/288 [00:00<00:00, 392.82it/s]Loading weights:  88%|████████▊ | 254/288 [00:00<00:00, 404.35it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 364.61it/s]
+[2026-11-27 12:53:14] tok gemL0: share 0.6770, among tokens with a class mean 0.8539 (87.4% of B, 14598 class means), 16s
+[2026-11-27 12:53:14] step cembR (194 min into the job)
+[2026-11-27 12:53:15] wrote /workspace/SAE/cache/acts/ladder-embR-sig/blocks.0.hook_resid_post/stats.npz from /workspace/SAE/results/r2/sigma/ladder-embR.npz
+[2026-11-27 12:53:41]     exact: 11 rounds, power err 9.1e-03, cov err 9.9e-14, 22s
+[2026-11-27 12:53:43] cplembRw04: atom-cloud gamma 0.436 / 0.493 / 0.404 / 0.435, within 0.0000 of the pre-check, Spearman(power, rq) 0.999, top-1% power share 0.105 (real 0.105), 11 rounds, 28s
+[2026-11-27 12:53:43] train ladder-embR-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1200__DcplembRw04 (195 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.6981 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.3639 dead 0.000 26s
+[sparse w16384 s0] step 1000/6957 fvu 0.2263 dead 0.000 52s
+[sparse w16384 s0] step 1500/6957 fvu 0.1700 dead 0.000 78s
+[sparse w16384 s0] step 2000/6957 fvu 0.1456 dead 0.000 104s
+[sparse w16384 s0] step 2500/6957 fvu 0.1385 dead 0.000 131s
+[sparse w16384 s0] step 3000/6957 fvu 0.1336 dead 0.001 166s
+[sparse w16384 s0] step 3500/6957 fvu 0.1273 dead 0.001 201s
+[sparse w16384 s0] step 4000/6957 fvu 0.1237 dead 0.006 237s
+[sparse w16384 s0] step 4500/6957 fvu 0.1208 dead 0.009 272s
+[sparse w16384 s0] step 5000/6957 fvu 0.1185 dead 0.014 308s
+[sparse w16384 s0] step 5500/6957 fvu 0.1160 dead 0.019 344s
+[sparse w16384 s0] step 6000/6957 fvu 0.1108 dead 0.023 379s
+[sparse w16384 s0] step 6500/6957 fvu 0.1083 dead 0.031 415s
+[sparse w16384 s0] step 6957/6957 fvu 0.1077 dead 0.041 449s
+saved /workspace/SAE/cache/saes_cpl/ladder-embR-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1200__DcplembRw04 fvu_eval 0.10769896736537564
+[2026-11-27 13:01:44] C|embR|w0.4|M8192_L16: rho 0.12, FVU 0.108, target 0.085, matched
+[2026-11-27 13:01:55] ladder-embR-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1200__DcplembRw04: SAE latent Spearman(power, rq) -0.592, top-1% power share 0.416 (real 0.105)
+[2026-11-27 13:01:55] step m32 (203 min into the job)
+[2026-11-27 13:02:23] dictionary V1: 16 rounds, power err 2.9e-02, rq err None, cov err 1.2e-12 (float32 2.1e-08), moved 0.000, 28s
+[2026-11-27 13:02:40] pmV1L13M32768ds0: atom-cloud gamma 0.681 / 0.651 / 0.759 / 1.020, top-10 power share 0.132 (real 0.177), top-1% 0.344 (real 0.346), moved 0.000
+[2026-11-27 13:02:40] pmV1L13M32768ds0: rebuilt in 16 rounds (stored 16), atom-cloud gamma differs from the stored report by at most 5.75e-13
+[2026-11-27 13:02:40] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M32768__L16__halfnormal__rho0.3400__DpmV1L13M32768ds0 (204 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8987 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.5575 dead 0.000 19s
+[2026-11-27 13:03:49] scored ladder-embR-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1200__DcplembRw04: live 13867, fvu 0.108, L0 40.0, primary window (10, 150) gamma full 0.711 fixed-n 0.693 [114s]
+[sparse w16384 s0] step 1000/6957 fvu 0.4776 dead 0.001 46s
+[sparse w16384 s0] step 1500/6957 fvu 0.5030 dead 0.005 75s
+[sparse w16384 s0] step 2000/6957 fvu 0.4746 dead 0.012 103s
+[sparse w16384 s0] step 2500/6957 fvu 0.4818 dead 0.017 132s
+[sparse w16384 s0] step 3000/6957 fvu 0.4136 dead 0.014 161s
+[sparse w16384 s0] step 3500/6957 fvu 0.4537 dead 0.010 190s
+[sparse w16384 s0] step 4000/6957 fvu 0.3997 dead 0.007 219s
+[sparse w16384 s0] step 4500/6957 fvu 0.4207 dead 0.007 248s
+[sparse w16384 s0] step 5000/6957 fvu 0.3964 dead 0.006 276s
+[sparse w16384 s0] step 5500/6957 fvu 0.4113 dead 0.005 305s
+[2026-11-27T13:08:18Z] [watchdog] heartbeat: GPU 100%, idle 0s, 514T free, 210 min to deadline
+[sparse w16384 s0] step 6000/6957 fvu 0.3948 dead 0.005 334s
+[sparse w16384 s0] step 6500/6957 fvu 0.3720 dead 0.009 363s
+[sparse w16384 s0] step 6957/6957 fvu 0.3893 dead 0.024 389s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M32768__L16__halfnormal__rho0.3400__DpmV1L13M32768ds0 fvu_eval 0.3940766703309156
+[2026-11-27 13:09:43] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M32768__L16__halfnormal__rho0.3400__DpmV1L13M32768ds0 (211 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8304 dead 0.000 2s
+[sparse w16384 s0] step 500/6957 fvu 0.5179 dead 0.000 21s
+[sparse w16384 s0] step 1000/6957 fvu 0.4263 dead 0.000 42s
+[sparse w16384 s0] step 1500/6957 fvu 0.4396 dead 0.000 63s
+[2026-11-27 13:11:35] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k8__s0__ds0__M32768__L16__halfnormal__rho0.3400__DpmV1L13M32768ds0: live 14538, fvu 0.394, L0 8.0, primary window (10, 150) gamma full 0.768 fixed-n 0.754 [112s]
+[sparse w16384 s0] step 2000/6957 fvu 0.4129 dead 0.000 84s
+[sparse w16384 s0] step 2500/6957 fvu 0.4186 dead 0.000 110s
+[sparse w16384 s0] step 3000/6957 fvu 0.3635 dead 0.000 136s
+[sparse w16384 s0] step 3500/6957 fvu 0.4051 dead 0.000 166s
+[sparse w16384 s0] step 4000/6957 fvu 0.3590 dead 0.000 196s
+[sparse w16384 s0] step 4500/6957 fvu 0.3838 dead 0.001 227s
+[sparse w16384 s0] step 5000/6957 fvu 0.3633 dead 0.001 257s
+[sparse w16384 s0] step 5500/6957 fvu 0.3793 dead 0.001 288s
+[sparse w16384 s0] step 6000/6957 fvu 0.3659 dead 0.002 318s
+[sparse w16384 s0] step 6500/6957 fvu 0.3446 dead 0.003 349s
+[sparse w16384 s0] step 6957/6957 fvu 0.3618 dead 0.012 377s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M32768__L16__halfnormal__rho0.3400__DpmV1L13M32768ds0 fvu_eval 0.3658796687983006
+[2026-11-27 13:16:34] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M32768__L16__halfnormal__rho0.3400__DpmV1L13M32768ds0 (217 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7806 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.4996 dead 0.000 23s
+[sparse w16384 s0] step 1000/6957 fvu 0.4059 dead 0.000 46s
+[sparse w16384 s0] step 1500/6957 fvu 0.4125 dead 0.000 69s
+[2026-11-27 13:18:29] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k16__s0__ds0__M32768__L16__halfnormal__rho0.3400__DpmV1L13M32768ds0: live 14141, fvu 0.366, L0 16.0, primary window (10, 150) gamma full 0.461 fixed-n 0.450 [115s]
+[sparse w16384 s0] step 2000/6957 fvu 0.3813 dead 0.000 92s
+[sparse w16384 s0] step 2500/6957 fvu 0.3843 dead 0.000 115s
+[sparse w16384 s0] step 3000/6957 fvu 0.3314 dead 0.000 138s
+[sparse w16384 s0] step 3500/6957 fvu 0.3661 dead 0.000 162s
+[sparse w16384 s0] step 4000/6957 fvu 0.3246 dead 0.000 187s
+[sparse w16384 s0] step 4500/6957 fvu 0.3458 dead 0.000 215s
+[sparse w16384 s0] step 5000/6957 fvu 0.3287 dead 0.000 245s
+[sparse w16384 s0] step 5500/6957 fvu 0.3433 dead 0.000 276s
+[sparse w16384 s0] step 6000/6957 fvu 0.3316 dead 0.000 309s
+[sparse w16384 s0] step 6500/6957 fvu 0.3142 dead 0.001 341s
+[sparse w16384 s0] step 6957/6957 fvu 0.3278 dead 0.003 371s
+saved /workspace/SAE/cache/saes_cpl/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M32768__L16__halfnormal__rho0.3400__DpmV1L13M32768ds0 fvu_eval 0.33281479969981187
+[2026-11-27 13:25:17] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k24__s0__ds0__M32768__L16__halfnormal__rho0.3400__DpmV1L13M32768ds0: live 15284, fvu 0.333, L0 24.0, primary window (10, 150) gamma full 0.399 fixed-n 0.387 [118s]
+[2026-11-27 13:25:18] results /workspace/SAE/results/r2_cpl: 0.75 GB
+[2026-11-27 13:25:18] JOB DONE couple (226 min; steps n13 done, l12 done, c04 done, z13 done, c08 done, tok done, cembR done, m32 done; 0 score errors)
+[2026-11-27T13:25:21Z] [launcher] wrote results/r2_cpl/r2_job_couple.DONE: exit_code=0 reason=job exited 0
+[2026-11-27T13:25:21Z] [launcher] grace period 20 min before stopping the pod: pull results now (gpu/pull_r2.sh)

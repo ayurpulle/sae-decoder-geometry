@@ -1,0 +1,86 @@
+Pools at n = 4096 (ALL also at 8192); gamma in ranks 4-50 / 11-150 / 31-450 / 101-1000
+
+N layer 13 rho 0.43: ALL 14467, rare 8487 (58.7%), frequent 559 (power 0.56, 27.0 per token)
+  ALL      n  8192: 0.239 / 0.419 / 0.746 / 0.991
+  ALL      n  4096: 0.238 / 0.407 / 0.722 / 1.067   (pool 14467)
+  FIRING   n  4096: 0.271 / 0.505 / 0.745 / 0.933   (pool 5980)
+  BODY     n  4096: 0.204 / 0.363 / 0.626 / 0.894   (pool 5421)
+  MATCHED  n  3890: 0.079 / 0.178 / 0.445 / 0.796   (pool 3890)  SHORT
+  RARE     n  4096: 0.206 / 0.414 / 0.767 / 1.097   (pool 8487)
+  FREQUENT n   559: 0.465 / 0.980 / 3.352 / 34.509   (pool 559)  SHORT
+  atoms: 3890 latents matched at cos >= 0.9 to 3890 of 8192 atoms (42.0% of the dictionary's power); by class FIRING 3890, BODY 3890, RARE 0, FREQUENT 0; 71.8% of the latents in between
+
+R layer 13: ALL 16264, rare 2527 (15.5%), frequent 587 (power 0.42, 14.7 per token)
+  ALL      n  8192: 0.473 / 0.491 / 0.599 / 0.864
+  ALL      n  4096: 0.449 / 0.455 / 0.605 / 0.974   (pool 16264)
+  FIRING   n  4096: 0.476 / 0.489 / 0.633 / 0.994   (pool 13737)
+  BODY     n  4096: 0.462 / 0.483 / 0.632 / 0.999   (pool 13150)
+  RARE     n  2527: 0.187 / 0.261 / 0.542 / 1.081   (pool 2527)  SHORT
+  FREQUENT n   587: 0.535 / 0.619 / 1.160 / 34.405   (pool 587)  SHORT
+
+Z layer 13 rho 0.43: ALL 14612, rare 5890 (40.3%), frequent 194 (power 0.48, 23.0 per token)
+  ALL      n  8192: 0.232 / 0.509 / 0.932 / 1.156
+  ALL      n  4096: 0.240 / 0.497 / 0.901 / 1.209   (pool 14612)
+  FIRING   n  4096: 0.244 / 0.452 / 0.729 / 0.970   (pool 8722)
+  BODY     n  4096: 0.189 / 0.398 / 0.719 / 0.974   (pool 8528)
+  MATCHED  n   292: 0.168 / 0.351 / 25.224 / nan   (pool 292)  SHORT
+  RARE     n  4096: 0.247 / 0.592 / 1.203 / 1.568   (pool 5890)
+  FREQUENT n   194: 0.554 / 3.061 / 28.893 / 17.704   (pool 194)  SHORT
+  atoms: 292 latents matched at cos >= 0.9 to 292 of 8192 atoms (2.9% of the dictionary's power); by class FIRING 292, BODY 292, RARE 0, FREQUENT 0; 3.4% of the latents in between
+
+Z0 layer 13 rho 0.00: ALL 9880, rare 63 (0.6%), frequent 34 (power 0.24, 14.2 per token)
+  ALL      n  8192: 0.550 / 0.689 / 0.865 / 0.988
+  ALL      n  4096: 0.536 / 0.659 / 0.836 / 1.046   (pool 9880)
+  FIRING   n  4096: 0.537 / 0.659 / 0.835 / 1.043   (pool 9817)
+  BODY     n  4096: 0.534 / 0.663 / 0.834 / 1.039   (pool 9783)
+  MATCHED  n  3587: 0.539 / 0.666 / 0.828 / 1.033   (pool 3587)  SHORT
+  RARE     n    63: 0.374 / 24.057 / 13.876 / 1.873   (pool 63)  SHORT
+  atoms: 3587 latents matched at cos >= 0.9 to 3587 of 8192 atoms (39.8% of the dictionary's power); by class FIRING 3587, BODY 3587, RARE 0, FREQUENT 0; 36.7% of the latents in between
+
+N layer 0 rho 0.13: ALL 13363, rare 4166 (31.2%), frequent 116 (power 0.28, 18.7 per token)
+  ALL      n  8192: 0.383 / 0.559 / 0.741 / 0.918
+  ALL      n  4096: 0.368 / 0.537 / 0.724 / 1.005   (pool 13363)
+  FIRING   n  4096: 0.378 / 0.580 / 0.735 / 0.977   (pool 9197)
+  BODY     n  4096: 0.364 / 0.571 / 0.735 / 0.979   (pool 9081)
+  MATCHED  n  4096: 0.325 / 0.521 / 0.694 / 0.968   (pool 5317)
+  RARE     n  4096: 0.419 / 0.673 / 0.733 / 0.941   (pool 4166)
+  FREQUENT n   116: 0.501 / 21.083 / 24.918 / 5.066   (pool 116)  SHORT
+  atoms: 5317 latents matched at cos >= 0.9 to 5317 of 8192 atoms (48.3% of the dictionary's power); by class FIRING 5317, BODY 5317, RARE 0, FREQUENT 0; 58.6% of the latents in between
+
+R layer 0: ALL 16384, rare 51 (0.3%), frequent 605 (power 0.16, 19.0 per token)
+  ALL      n  8192: 0.307 / 0.304 / 0.375 / 0.625
+  ALL      n  4096: 0.263 / 0.271 / 0.410 / 0.777   (pool 16384)
+  FIRING   n  4096: 0.257 / 0.272 / 0.410 / 0.777   (pool 16333)
+  BODY     n  4096: 0.253 / 0.267 / 0.408 / 0.779   (pool 15728)
+  RARE     n    51: 0.297 / 29.355 / 10.050 / 1.485   (pool 51)  SHORT
+  FREQUENT n   605: 0.651 / 0.705 / 1.195 / 33.453   (pool 605)  SHORT
+
+Z layer 0 rho 0.13: ALL 13346, rare 3709 (27.8%), frequent 67 (power 0.25, 17.4 per token)
+  ALL      n  8192: 0.429 / 0.674 / 0.903 / 1.029
+  ALL      n  4096: 0.417 / 0.656 / 0.870 / 1.092   (pool 13346)
+  FIRING   n  4096: 0.418 / 0.685 / 0.835 / 1.013   (pool 9637)
+  BODY     n  4096: 0.399 / 0.679 / 0.838 / 1.017   (pool 9570)
+  MATCHED  n  4050: 0.368 / 0.647 / 0.819 / 0.991   (pool 4050)  SHORT
+  RARE     n  3709: 0.482 / 0.889 / 0.999 / 1.151   (pool 3709)  SHORT
+  FREQUENT n    67: 2.219 / 30.160 / 13.997 / 1.971   (pool 67)  SHORT
+  atoms: 4050 latents matched at cos >= 0.9 to 4050 of 8192 atoms (46.4% of the dictionary's power); by class FIRING 4050, BODY 4050, RARE 0, FREQUENT 0; 42.3% of the latents in between
+
+Rule (notes/prereg_rare_rows.md)
+  layer 13 R: standard score 0.599 / 0.864, stored 0.595 / 0.866, reproduced
+  layer 13 Z: standard score 0.932 / 1.156, stored 0.930 / 1.156, reproduced
+  layer 13 N: standard score 0.746 / 0.991, stored 0.751 / 0.994, reproduced
+  layer 13 remainder: ALL +0.117 / +0.094; FIRING +0.112 / -0.061; BODY -0.006 / -0.105
+    FIRING against ALL: ratio 0.96 / -0.65 -> PARTLY
+    BODY against ALL: ratio -0.05 / -1.12 -> ACCOUNT
+  layer 13 gap: ALL +0.296 / +0.235; FIRING +0.096 / -0.024; BODY +0.087 / -0.025
+    FIRING against ALL: ratio 0.32 / -0.10 -> ACCOUNT
+    BODY against ALL: ratio 0.29 / -0.11 -> ACCOUNT
+  layer 0 R: standard score 0.375 / 0.625, stored 0.376 / 0.625, reproduced
+  layer 0 Z: standard score 0.903 / 1.029, stored 0.906 / 1.030, reproduced
+  layer 0 N: standard score 0.741 / 0.918, stored 0.734 / 0.915, reproduced
+  layer 0 remainder: ALL +0.314 / +0.228; FIRING +0.325 / +0.201; BODY +0.326 / +0.200
+    FIRING against ALL: ratio 1.04 / 0.88 -> DO NOT
+    BODY against ALL: ratio 1.04 / 0.88 -> DO NOT
+  layer 0 gap: ALL +0.460 / +0.315; FIRING +0.425 / +0.237; BODY +0.429 / +0.238
+    FIRING against ALL: ratio 0.92 / 0.75 -> PARTLY
+    BODY against ALL: ratio 0.93 / 0.75 -> PARTLY

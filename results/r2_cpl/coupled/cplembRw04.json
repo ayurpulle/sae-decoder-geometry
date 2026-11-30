@@ -1,0 +1,85 @@
+{
+ "kind": "coupled",
+ "tag": "cplembRw04",
+ "dataset": "ladder-embR",
+ "w_decades": 0.4,
+ "seed": 777,
+ "M": 8192,
+ "max_iter": 200,
+ "power_tol": 0.01,
+ "iterations": 11,
+ "power_max_abs_log_err": 0.00906341350140443,
+ "cov_rel_frob_err": 9.872416366401808e-14,
+ "converged": true,
+ "cov_rel_frob_err_float64": 9.890982346449169e-14,
+ "cov_rel_frob_err_float32": 9.029464621952944e-09,
+ "power_share_moved_by_projection": 0.0,
+ "atom_cloud_gamma": {
+  "(3, 50)": 0.4356289510242002,
+  "(10, 150)": 0.4934669949469825,
+  "(30, 450)": 0.4039234927658737,
+  "(100, 1000)": 0.43457667172645914
+ },
+ "start_atom_cloud_gamma": {
+  "(3, 50)": 0.4076004562880977,
+  "(10, 150)": 0.3842178619266161,
+  "(30, 450)": 0.3460499759906818,
+  "(100, 1000)": 0.5787120105007995
+ },
+ "rq_log10_quantiles": {
+  "0.01": -0.3912175956284638,
+  "0.1": -0.3681882598600418,
+  "0.5": -0.1935767792396576,
+  "0.9": 0.8558702376326706,
+  "0.99": 1.6131893508573436
+ },
+ "spearman_power_rq": 0.9985181408989967,
+ "share_with_neighbour_cos_above_0.5": 0.025,
+ "power": {
+  "n": 8192,
+  "share_top1": 0.00226535322635247,
+  "share_top10": 0.018384192700743873,
+  "share_top1pct": 0.10526084154237642,
+  "share_top10pct": 0.43192618964652496,
+  "ess_frac": 0.3274560836537734,
+  "median_over_mean": 0.5779007262793835,
+  "gini": 0.50900308830177
+ },
+ "power_target": {
+  "n": 8192,
+  "share_top1": 0.0022449141571178597,
+  "share_top10": 0.018228158650799773,
+  "share_top1pct": 0.10448251663433095,
+  "share_top10pct": 0.43000148834216473,
+  "ess_frac": 0.33033299526631915,
+  "median_over_mean": 0.5805452250908134,
+  "gini": 0.5071543979742664
+ },
+ "real_power": {
+  "n": 16384,
+  "share_top1": 0.0011449917800760085,
+  "share_top10": 0.009776088026793014,
+  "share_top1pct": 0.10516527746854595,
+  "share_top10pct": 0.4302283463014684,
+  "ess_frac": 0.32975872784427956,
+  "median_over_mean": 0.5802791181695476,
+  "gini": 0.5073427885644577
+ },
+ "real_spearman_power_rq": 0.1963632664877004,
+ "real_power_file_sha256": "6bbd6f9e92d4efc7412f0ea0dba060e130f30621bab22ff9e0c682d8c3166db8",
+ "precheck_atom_cloud_gamma": [
+  0.4356,
+  0.4935,
+  0.4039,
+  0.4346
+ ],
+ "max_abs_diff_from_precheck": 3.300505301750967e-05,
+ "agree_tol": 0.01,
+ "agrees_with_precheck": true,
+ "seconds": 28.479227304458618,
+ "precheck_sha256": "6fd747cd69221ab099d61d8b4ec88ce05e73edcdd6b2cdd6374c10f0ab7486e8",
+ "generator_sha256": "9794b80e6548e79bcee9181f9c8444d2058038f13e691d9585f0ddd43d80aa2a",
+ "job_code_sha256": "58c970eca7f220f425bc84171f97971c1b346fc27a51220f65dea9fbde65c0de",
+ "built_at": "2026-11-27T12:53:43",
+ "dict_file_sha256": "d10e93818c3d812fcc92ac3faa992ef2db9ac6935efe871407bb20893832fecf"
+}

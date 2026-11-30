@@ -1,0 +1,22 @@
+Part 1, layer 13. Real F(k): k=8 0.453, k=16 0.378, k=24 0.335, k=40 0.288
+  setting        rho   F(8)  F(16)  F(24)  F(40) |  D(8)   D(16)  D(24) | verdict       | minus real at k=40
+  N|M8192_L8    0.43  0.365  0.328  0.305  0.272 | -0.071  -0.034  -0.014 | DOES NOT FIT  | 0.050 / 0.038
+  N|M8192_L12   0.43  0.382  0.339  0.313  0.277 | -0.060  -0.028  -0.011 | FITS          | 0.106 / 0.086
+  N|M8192_L16   0.43  0.399  0.351  0.321  0.282 | -0.048  -0.021  -0.008 | FITS          | 0.155 / 0.129
+  N|M8192_L32   0.42  0.449  0.381  0.341  0.293 | -0.009  -0.003  +0.001 | FITS          | 0.286 / 0.262
+  N|M32768_L16  0.34  0.394  0.366  0.333  0.290 | -0.061  -0.015  -0.005 | FITS          | 0.054 / 0.076
+  Z|M8192_L8    0.43  0.391  0.322  0.294  0.265 | -0.039  -0.033  -0.019 | DOES NOT FIT  | 0.163 / 0.171
+  Z|M8192_L12   0.43  0.469  0.338  0.303  0.270 | +0.034  -0.023  -0.015 | DOES NOT FIT  | 0.258 / 0.235
+  Z|M8192_L16   0.43  0.544  0.357  0.313  0.276 | +0.103  -0.009  -0.010 | DOES NOT FIT  | 0.339 / 0.292
+  Z|M8192_L32   0.42  0.689  0.528  0.367  0.293 | +0.231  +0.144  +0.027 | DOES NOT FIT  | 0.572 / 0.473
+  remainder_N_minus_R: fitting settings ['N|M8192_L12', 'N|M8192_L16', 'N|M8192_L32']; range 0.106-0.286 / 0.086-0.262; over all settings 0.050-0.286 / 0.038-0.262
+  gap_Z_minus_R: fitting settings []; range none; over all settings 0.163-0.572 / 0.171-0.473
+  predictions: {'Z L=32 does not fit, with D(16) >= +.05 (.85)': True, 'Z L=8 fits (.6)': False, 'Z L=12 fits (.7)': False, 'N L=32 does not fit (.7)': False, 'N L=16 fits (.4)': True, 'N L=8 fits (.6)': False, 'D_N(8) < D_Z(8) at L=16 (.75)': True, 'remainder at L=12 between those at 8 and 16, both windows (.85)': True}
+Part 2, layer 0. R 0.375 / 0.623, N 0.738 / 0.916; brackets at or below 0.425 / 0.673, reduces at or below 0.556 / 0.769
+  w=0.4: seeds [0, 1, 2], rho [0.13], FVU [0.122, 0.122, 0.123] (target 0.114), live [13952, 13894, 13862]; C all windows 0.394 / 0.757 / 0.783 / 0.785; atoms 0.439 / 0.469 / 0.425 / 0.472; class {'(30, 450)': 'NO CHANGE', '(100, 1000)': 'NO CHANGE'}; SAE Spearman(power, rq) -0.537, top-1% share 0.306
+  w=0.8: seeds [0], rho [0.13], FVU [0.117] (target 0.114), live [13787]; C all windows 0.376 / 0.591 / 0.734 / 0.873; atoms 0.498 / 0.543 / 0.621 / 0.739; class {'(30, 450)': 'NO CHANGE', '(100, 1000)': 'NO CHANGE'}; SAE Spearman(power, rq) -0.477, top-1% share 0.281
+  embR w=0.4: seeds [0], rho [0.12], FVU [0.108] (target 0.085), live [13867]; C all windows 0.434 / 0.693 / 0.764 / 0.731; atoms 0.436 / 0.493 / 0.404 / 0.435; SAE Spearman(power, rq) -0.592, top-1% share 0.416; R 0.040 / 0.072 / 0.192 / 0.456, N 0.321 / 0.482 / 0.699 / 0.859
+  verdict (w = 0.4): NO CHANGE
+  predictions: {'C(0.4) in .30-.55 / .40-.62': False, 'verdict (BRACKETS .35, REDUCES .45, NO CHANGE .20)': 'NO CHANGE', 'SAE Spearman(power, rq) >= .6 (.8)': False, "top windows: coupled null's SAE steeper than real (.6)": True, 'C(0.4) < C(0.8) < N in both bulk windows (.8)': False}
+Part 3. {'shares': {'embR': {'share': 0.8724301146172203, 'share_tokens_with_class_mean': 1.0, 'fraction_of_B_tokens_with_class_mean': 0.874196, 'n_class_means': 14598}, 'randL0': {'share': 0.47427294975790213, 'share_tokens_with_class_mean': 0.5438509698080174, 'fraction_of_B_tokens_with_class_mean': 0.874196, 'n_class_means': 14598}, 'gemL0': {'share': 0.6769523557850055, 'share_tokens_with_class_mean': 0.853948975004044, 'fraction_of_B_tokens_with_class_mean': 0.874196, 'n_class_means': 14598}}, 'check_embR_ok': True, 'verdict': 'two comparisons', 'same_init_as_ladder': {'embedding_sha256': True, 'block0_sha256': True}, 'predictions': {'between .50 and .90 (.6)': False, 'at least .90 (.3)': False}}
+wrote results/r2_cpl/couple_summary.json

@@ -1,0 +1,252 @@
+[2026-11-27T18:46:18Z] [launcher] job experiments/r2_job_rows.py | max_hours 2.25 (8100s) | grace 20 min | pod ldzm24oykor2r4 | python .venv/bin/python 
+[2026-11-27T18:46:18Z] [launcher] watchdog pid 478
+[2026-11-27T18:46:18Z] [launcher] job pid 484
+[2026-11-27T18:46:18Z] [watchdog] watchdog up (pid 478): deadline 2026-11-27T21:01:18Z, idle guard <5% for 1800s, check every 60s
+[2026-11-27 18:46:32] job rows: git 8723fd29539db91674637e65a771e6f9f5a2be82, job sha256 e3c243e57cc5, couple job 58c970eca7f2, pmatch job f9905b2932ef, robust job 004abb481ff7, generator 9794b80e6548, out /workspace/SAE/results/r2_rows, 566480 GB free for the cache, budget 100 min
+[2026-11-27 18:46:50] wrote /workspace/SAE/cache/acts/gemma-2-2b-sig/blocks.13.hook_resid_post/stats.npz from /workspace/SAE/results/r2/sigma/gemma-2-2b_L13.npz
+[2026-11-27 18:46:52] wrote /workspace/SAE/cache/acts/gemma-2-2b-sig/blocks.0.hook_resid_post/stats.npz from /workspace/SAE/results/r2/sigma/gemma-2-2b_L0.npz
+[2026-11-27 18:46:54] collecting layers [13, 0] in the background (pid 561, log rows_collect.log)
+[2026-11-27 18:46:54] step n13 (0 min into the job)
+[2026-11-27 18:46:56] dictionary device cuda (float64 eigh of 2304 x 2304: cuda 0.14s, cpu 0.56s)
+[2026-11-27 18:47:42] dictionary V1: 53 rounds, power err 3.0e-02, rq err None, cov err 1.7e-12 (float32 3.0e-08), moved 0.040, 45s
+[2026-11-27 18:47:54] pmV1L13M8192ds0: atom-cloud gamma 0.373 / 0.360 / 0.556 / 0.930, top-10 power share 0.176 (real 0.177), top-1% 0.319 (real 0.346), moved 0.040
+[2026-11-27 18:47:54] pmV1L13M8192ds0: rebuilt in 53 rounds (stored 53), atom-cloud gamma differs from the stored report by at most 3.01e-12
+[2026-11-27 18:47:55] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0 (1 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7355 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.4315 dead 0.000 35s
+[sparse w16384 s0] step 1000/6957 fvu 0.3592 dead 0.000 70s
+[sparse w16384 s0] step 1500/6957 fvu 0.3438 dead 0.000 105s
+[sparse w16384 s0] step 2000/6957 fvu 0.3102 dead 0.000 139s
+[sparse w16384 s0] step 2500/6957 fvu 0.3096 dead 0.000 174s
+[sparse w16384 s0] step 3000/6957 fvu 0.2852 dead 0.000 208s
+[sparse w16384 s0] step 3500/6957 fvu 0.2892 dead 0.000 243s
+[sparse w16384 s0] step 4000/6957 fvu 0.2857 dead 0.000 277s
+[sparse w16384 s0] step 4500/6957 fvu 0.2738 dead 0.000 311s
+[sparse w16384 s0] step 5000/6957 fvu 0.2892 dead 0.000 348s
+[sparse w16384 s0] step 5500/6957 fvu 0.2905 dead 0.000 387s
+[sparse w16384 s0] step 6000/6957 fvu 0.2788 dead 0.000 429s
+[sparse w16384 s0] step 6500/6957 fvu 0.2695 dead 0.001 474s
+[sparse w16384 s0] step 6957/6957 fvu 0.2824 dead 0.002 515s
+saved /workspace/SAE/cache/saes_rows/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0 fvu_eval 0.281715762194562
+[2026-11-27 18:57:21] kept gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0: 14467 live on the eval split, 8487 rare, 559 frequent, power-sample FVU 0.281
+[2026-11-27 18:57:21] step z13 (11 min into the job)
+[2026-11-27 18:57:21] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4300 (11 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7974 dead 0.000 4s
+[sparse w16384 s0] step 500/6957 fvu 0.5909 dead 0.000 33s
+[sparse w16384 s0] step 1000/6957 fvu 0.5280 dead 0.000 66s
+[2026-11-27 18:59:15] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4300__DpmV1L13M8192ds0: live 14467, fvu 0.282, L0 40.0, primary window (10, 150) gamma full 0.426 fixed-n 0.419 [114s]
+[sparse w16384 s0] step 1500/6957 fvu 0.3817 dead 0.000 99s
+[sparse w16384 s0] step 2000/6957 fvu 0.3016 dead 0.000 133s
+[sparse w16384 s0] step 2500/6957 fvu 0.2872 dead 0.000 166s
+[sparse w16384 s0] step 3000/6957 fvu 0.2840 dead 0.000 199s
+[sparse w16384 s0] step 3500/6957 fvu 0.2820 dead 0.000 233s
+[sparse w16384 s0] step 4000/6957 fvu 0.2809 dead 0.000 267s
+[sparse w16384 s0] step 4500/6957 fvu 0.2805 dead 0.000 305s
+[sparse w16384 s0] step 5000/6957 fvu 0.2791 dead 0.000 347s
+[sparse w16384 s0] step 5500/6957 fvu 0.2791 dead 0.000 392s
+[sparse w16384 s0] step 6000/6957 fvu 0.2787 dead 0.001 437s
+[sparse w16384 s0] step 6500/6957 fvu 0.2767 dead 0.001 483s
+[sparse w16384 s0] step 6957/6957 fvu 0.2771 dead 0.004 524s
+saved /workspace/SAE/cache/saes_rows/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4300 fvu_eval 0.2755925515413382
+[2026-11-27 19:07:10] kept gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4300: 14612 live on the eval split, 5890 rare, 194 frequent, power-sample FVU 0.276
+[2026-11-27 19:07:10] step n0 (21 min into the job)
+[2026-11-27 19:07:20] dictionary V1: 7 rounds, power err 2.8e-02, rq err None, cov err 8.3e-13 (float32 1.0e-08), moved 0.000, 10s
+[2026-11-27 19:07:38] pmV1L0M8192ds0: atom-cloud gamma 0.871 / 0.860 / 0.860 / 0.941, top-10 power share 0.031 (real 0.028), top-1% 0.102 (real 0.109), moved 0.000
+[2026-11-27 19:07:38] pmV1L0M8192ds0: rebuilt in 7 rounds (stored 7), atom-cloud gamma differs from the stored report by at most 2.21e-12
+[2026-11-27 19:07:38] train gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DpmV1L0M8192ds0 (21 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7754 dead 0.000 4s
+[sparse w16384 s0] step 500/6957 fvu 0.3758 dead 0.000 34s
+[2026-11-27 19:09:02] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4300: live 14612, fvu 0.276, L0 40.0, primary window (10, 150) gamma full 0.514 fixed-n 0.509 [113s]
+[sparse w16384 s0] step 1000/6957 fvu 0.2260 dead 0.000 68s
+[sparse w16384 s0] step 1500/6957 fvu 0.1822 dead 0.000 102s
+[sparse w16384 s0] step 2000/6957 fvu 0.1581 dead 0.000 136s
+[sparse w16384 s0] step 2500/6957 fvu 0.1490 dead 0.000 168s
+[sparse w16384 s0] step 3000/6957 fvu 0.1407 dead 0.000 202s
+[sparse w16384 s0] step 3500/6957 fvu 0.1346 dead 0.000 243s
+[sparse w16384 s0] step 4000/6957 fvu 0.1279 dead 0.001 288s
+[sparse w16384 s0] step 4500/6957 fvu 0.1275 dead 0.002 333s
+[sparse w16384 s0] step 5000/6957 fvu 0.1250 dead 0.002 378s
+[sparse w16384 s0] step 5500/6957 fvu 0.1248 dead 0.004 424s
+[2026-11-27T19:15:21Z] [watchdog] heartbeat: GPU 100%, idle 0s, 516T free, 105 min to deadline
+[sparse w16384 s0] step 6000/6957 fvu 0.1214 dead 0.004 462s
+[sparse w16384 s0] step 6500/6957 fvu 0.1188 dead 0.010 497s
+[sparse w16384 s0] step 6957/6957 fvu 0.1190 dead 0.025 529s
+saved /workspace/SAE/cache/saes_rows/gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DpmV1L0M8192ds0 fvu_eval 0.11957990894012063
+[2026-11-27 19:17:17] kept gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DpmV1L0M8192ds0: 13363 live on the eval split, 4166 rare, 116 frequent, power-sample FVU 0.119
+[2026-11-27 19:17:17] step r13 (31 min into the job)
+[2026-11-27 19:17:17] train P gemma-2-2b__blocks.13.hook_resid_post__real__w16384__k40__s0
+[real w16384 s0] step 50/6957 fvu 0.7422 dead 0.000 28s
+[real w16384 s0] step 500/6957 fvu 0.4463 dead 0.000 87s
+[2026-11-27 19:19:11] scored gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300__DpmV1L0M8192ds0: live 13363, fvu 0.120, L0 40.0, primary window (10, 150) gamma full 0.568 fixed-n 0.559 [114s]
+[real w16384 s0] step 1000/6957 fvu 0.3377 dead 0.000 144s
+[real w16384 s0] step 1500/6957 fvu 0.3534 dead 0.000 184s
+[real w16384 s0] step 2000/6957 fvu 0.3162 dead 0.000 237s
+[real w16384 s0] step 2500/6957 fvu 0.2986 dead 0.000 286s
+[real w16384 s0] step 3000/6957 fvu 0.2940 dead 0.000 326s
+[real w16384 s0] step 3500/6957 fvu 0.2546 dead 0.000 370s
+[real w16384 s0] step 4000/6957 fvu 0.2903 dead 0.000 414s
+[real w16384 s0] step 4500/6957 fvu 0.2829 dead 0.000 461s
+[real w16384 s0] step 5000/6957 fvu 0.2778 dead 0.000 505s
+[real w16384 s0] step 5500/6957 fvu 0.2865 dead 0.000 550s
+[real w16384 s0] step 6000/6957 fvu 0.2851 dead 0.000 593s
+[real w16384 s0] step 6500/6957 fvu 0.2845 dead 0.000 639s
+saved /workspace/SAE/cache/saes_rows_real/gemma-2-2b__blocks.13.hook_resid_post__real__w16384__k40__s0 fvu_eval 0.2875493683467947
+[2026-11-27 19:29:18] deleted /workspace/SAE/cache/acts/gemma-2-2b/blocks.13.hook_resid_post/acts.npy (stats.npz kept)
+[2026-11-27 19:29:26] power gemma-2-2b__blocks.13.hook_resid_post__real__w16384__k40__s0: weighted bulk gamma 0.95/1.18, unweighted 0.60/0.87, top10 0.18, body rq +0.48, head/body True [8s]
+[2026-11-27 19:29:27] kept gemma-2-2b__blocks.13.hook_resid_post__real__w16384__k40__s0: 16264 live on the eval split, 2527 rare
+[2026-11-27 19:29:27] step r0 (43 min into the job)
+[2026-11-27 19:29:27] train P gemma-2-2b__blocks.0.hook_resid_post__real__w16384__k40__s0
+[real w16384 s0] step 50/6957 fvu 0.5268 dead 0.000 23s
+[real w16384 s0] step 500/6957 fvu 0.2647 dead 0.000 84s
+[real w16384 s0] step 1000/6957 fvu 0.1572 dead 0.000 145s
+[real w16384 s0] step 1500/6957 fvu 0.1398 dead 0.000 192s
+[real w16384 s0] step 2000/6957 fvu 0.1227 dead 0.000 253s
+[real w16384 s0] step 2500/6957 fvu 0.1090 dead 0.000 305s
+[real w16384 s0] step 3000/6957 fvu 0.1198 dead 0.000 347s
+[real w16384 s0] step 3500/6957 fvu 0.0861 dead 0.000 390s
+[real w16384 s0] step 4000/6957 fvu 0.1076 dead 0.000 432s
+[real w16384 s0] step 4500/6957 fvu 0.1018 dead 0.000 474s
+[real w16384 s0] step 5000/6957 fvu 0.1041 dead 0.000 515s
+[real w16384 s0] step 5500/6957 fvu 0.1163 dead 0.000 556s
+[real w16384 s0] step 6000/6957 fvu 0.1128 dead 0.000 597s
+[real w16384 s0] step 6500/6957 fvu 0.1027 dead 0.000 638s
+saved /workspace/SAE/cache/saes_rows_real/gemma-2-2b__blocks.0.hook_resid_post__real__w16384__k40__s0 fvu_eval 0.11309778182979195
+[2026-11-27 19:40:52] WARNING /workspace/SAE/cache/acts/gemma-2-2b/blocks.0.hook_resid_post/stats.npz differs from /workspace/SAE/results/r2/sigma/gemma-2-2b_L0.npz: relative Frobenius 3.23e-05
+[2026-11-27 19:41:20] deleted /workspace/SAE/cache/acts/gemma-2-2b/blocks.0.hook_resid_post/acts.npy (stats.npz kept)
+[2026-11-27 19:41:28] power gemma-2-2b__blocks.0.hook_resid_post__real__w16384__k40__s0: weighted bulk gamma 0.51/0.68, unweighted 0.37/0.62, top10 0.03, body rq +0.16, head/body False [8s]
+[2026-11-27 19:41:29] kept gemma-2-2b__blocks.0.hook_resid_post__real__w16384__k40__s0: 16384 live on the eval split, 51 rare
+[2026-11-27 19:41:29] step z0 (55 min into the job)
+[2026-11-27 19:41:29] train gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300 (55 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.8035 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.5460 dead 0.000 26s
+[sparse w16384 s0] step 1000/6957 fvu 0.1515 dead 0.000 52s
+[sparse w16384 s0] step 1500/6957 fvu 0.1276 dead 0.000 77s
+[sparse w16384 s0] step 2000/6957 fvu 0.1227 dead 0.000 103s
+[sparse w16384 s0] step 2500/6957 fvu 0.1202 dead 0.000 132s
+[sparse w16384 s0] step 3000/6957 fvu 0.1189 dead 0.001 166s
+[sparse w16384 s0] step 3500/6957 fvu 0.1174 dead 0.003 201s
+[2026-11-27T19:45:24Z] [watchdog] heartbeat: GPU 100%, idle 0s, 515T free, 75 min to deadline
+[sparse w16384 s0] step 4000/6957 fvu 0.1172 dead 0.004 236s
+[sparse w16384 s0] step 4500/6957 fvu 0.1164 dead 0.007 272s
+[sparse w16384 s0] step 5000/6957 fvu 0.1148 dead 0.005 307s
+[sparse w16384 s0] step 5500/6957 fvu 0.1153 dead 0.008 342s
+[sparse w16384 s0] step 6000/6957 fvu 0.1149 dead 0.010 378s
+[sparse w16384 s0] step 6500/6957 fvu 0.1132 dead 0.018 413s
+[sparse w16384 s0] step 6957/6957 fvu 0.1139 dead 0.036 446s
+saved /workspace/SAE/cache/saes_rows/gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300 fvu_eval 0.11248341908803272
+[2026-11-27 19:49:44] kept gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300: 13346 live on the eval split, 3709 rare, 67 frequent, power-sample FVU 0.113
+[2026-11-27 19:49:44] step z13r0 (63 min into the job)
+[2026-11-27 19:49:44] train gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.0000 (63 min into the job)
+[sparse w16384 s0] step 50/6957 fvu 0.7960 dead 0.000 3s
+[sparse w16384 s0] step 500/6957 fvu 0.3438 dead 0.000 26s
+[sparse w16384 s0] step 1000/6957 fvu 0.0344 dead 0.000 51s
+[sparse w16384 s0] step 1500/6957 fvu 0.0206 dead 0.000 76s
+[2026-11-27 19:51:34] scored gemma-2-2b-sig__blocks.0.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.1300: live 13346, fvu 0.112, L0 40.0, primary window (10, 150) gamma full 0.680 fixed-n 0.674 [110s]
+[sparse w16384 s0] step 2000/6957 fvu 0.0178 dead 0.000 102s
+[sparse w16384 s0] step 2500/6957 fvu 0.0168 dead 0.004 135s
+[sparse w16384 s0] step 3000/6957 fvu 0.0160 dead 0.052 170s
+[sparse w16384 s0] step 3500/6957 fvu 0.0153 dead 0.184 205s
+[sparse w16384 s0] step 4000/6957 fvu 0.0151 dead 0.316 241s
+[sparse w16384 s0] step 4500/6957 fvu 0.0150 dead 0.367 276s
+[sparse w16384 s0] step 5000/6957 fvu 0.0147 dead 0.382 311s
+[sparse w16384 s0] step 5500/6957 fvu 0.0149 dead 0.387 347s
+[sparse w16384 s0] step 6000/6957 fvu 0.0144 dead 0.390 382s
+[sparse w16384 s0] step 6500/6957 fvu 0.0138 dead 0.393 417s
+[sparse w16384 s0] step 6957/6957 fvu 0.0133 dead 0.395 450s
+saved /workspace/SAE/cache/saes_rows/gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.0000 fvu_eval 0.013411637717258604
+[2026-11-27 19:58:04] kept gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.0000: 9880 live on the eval split, 63 rare, 34 frequent, power-sample FVU 0.013
+[2026-11-27 19:59:46] scored gemma-2-2b-sig__blocks.13.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.0000: live 9880, fvu 0.013, L0 40.0, primary window (10, 150) gamma full 0.695 fixed-n 0.689 [102s]
+/workspace/SAE/geometry.py:73: RuntimeWarning: invalid value encountered in log10
+  y = np.log10(eig[lo:hi])
+Pools at n = 4096 (ALL also at 8192); gamma in ranks 4-50 / 11-150 / 31-450 / 101-1000
+
+N layer 13 rho 0.43: ALL 14467, rare 8487 (58.7%), frequent 559 (power 0.56, 27.0 per token)
+  ALL      n  8192: 0.239 / 0.419 / 0.746 / 0.991
+  ALL      n  4096: 0.238 / 0.407 / 0.722 / 1.067   (pool 14467)
+  FIRING   n  4096: 0.271 / 0.505 / 0.745 / 0.933   (pool 5980)
+  BODY     n  4096: 0.204 / 0.363 / 0.626 / 0.894   (pool 5421)
+  MATCHED  n  3890: 0.079 / 0.178 / 0.445 / 0.796   (pool 3890)  SHORT
+  RARE     n  4096: 0.206 / 0.414 / 0.767 / 1.097   (pool 8487)
+  FREQUENT n   559: 0.465 / 0.980 / 3.352 / 34.509   (pool 559)  SHORT
+  atoms: 3890 latents matched at cos >= 0.9 to 3890 of 8192 atoms (42.0% of the dictionary's power); by class FIRING 3890, BODY 3890, RARE 0, FREQUENT 0; 71.8% of the latents in between
+
+R layer 13: ALL 16264, rare 2527 (15.5%), frequent 587 (power 0.42, 14.7 per token)
+  ALL      n  8192: 0.473 / 0.491 / 0.599 / 0.864
+  ALL      n  4096: 0.449 / 0.455 / 0.605 / 0.974   (pool 16264)
+  FIRING   n  4096: 0.476 / 0.489 / 0.633 / 0.994   (pool 13737)
+  BODY     n  4096: 0.462 / 0.483 / 0.632 / 0.999   (pool 13150)
+  RARE     n  2527: 0.187 / 0.261 / 0.542 / 1.081   (pool 2527)  SHORT
+  FREQUENT n   587: 0.535 / 0.619 / 1.160 / 34.405   (pool 587)  SHORT
+
+Z layer 13 rho 0.43: ALL 14612, rare 5890 (40.3%), frequent 194 (power 0.48, 23.0 per token)
+  ALL      n  8192: 0.232 / 0.509 / 0.932 / 1.156
+  ALL      n  4096: 0.240 / 0.497 / 0.901 / 1.209   (pool 14612)
+  FIRING   n  4096: 0.244 / 0.452 / 0.729 / 0.970   (pool 8722)
+  BODY     n  4096: 0.189 / 0.398 / 0.719 / 0.974   (pool 8528)
+  MATCHED  n   292: 0.168 / 0.351 / 25.224 / nan   (pool 292)  SHORT
+  RARE     n  4096: 0.247 / 0.592 / 1.203 / 1.568   (pool 5890)
+  FREQUENT n   194: 0.554 / 3.061 / 28.893 / 17.704   (pool 194)  SHORT
+  atoms: 292 latents matched at cos >= 0.9 to 292 of 8192 atoms (2.9% of the dictionary's power); by class FIRING 292, BODY 292, RARE 0, FREQUENT 0; 3.4% of the latents in between
+
+Z0 layer 13 rho 0.00: ALL 9880, rare 63 (0.6%), frequent 34 (power 0.24, 14.2 per token)
+  ALL      n  8192: 0.550 / 0.689 / 0.865 / 0.988
+  ALL      n  4096: 0.536 / 0.659 / 0.836 / 1.046   (pool 9880)
+  FIRING   n  4096: 0.537 / 0.659 / 0.835 / 1.043   (pool 9817)
+  BODY     n  4096: 0.534 / 0.663 / 0.834 / 1.039   (pool 9783)
+  MATCHED  n  3587: 0.539 / 0.666 / 0.828 / 1.033   (pool 3587)  SHORT
+  RARE     n    63: 0.374 / 24.057 / 13.876 / 1.873   (pool 63)  SHORT
+  atoms: 3587 latents matched at cos >= 0.9 to 3587 of 8192 atoms (39.8% of the dictionary's power); by class FIRING 3587, BODY 3587, RARE 0, FREQUENT 0; 36.7% of the latents in between
+
+N layer 0 rho 0.13: ALL 13363, rare 4166 (31.2%), frequent 116 (power 0.28, 18.7 per token)
+  ALL      n  8192: 0.383 / 0.559 / 0.741 / 0.918
+  ALL      n  4096: 0.368 / 0.537 / 0.724 / 1.005   (pool 13363)
+  FIRING   n  4096: 0.378 / 0.580 / 0.735 / 0.977   (pool 9197)
+  BODY     n  4096: 0.364 / 0.571 / 0.735 / 0.979   (pool 9081)
+  MATCHED  n  4096: 0.325 / 0.521 / 0.694 / 0.968   (pool 5317)
+  RARE     n  4096: 0.419 / 0.673 / 0.733 / 0.941   (pool 4166)
+  FREQUENT n   116: 0.501 / 21.083 / 24.918 / 5.066   (pool 116)  SHORT
+  atoms: 5317 latents matched at cos >= 0.9 to 5317 of 8192 atoms (48.3% of the dictionary's power); by class FIRING 5317, BODY 5317, RARE 0, FREQUENT 0; 58.6% of the latents in between
+
+R layer 0: ALL 16384, rare 51 (0.3%), frequent 605 (power 0.16, 19.0 per token)
+  ALL      n  8192: 0.307 / 0.304 / 0.375 / 0.625
+  ALL      n  4096: 0.263 / 0.271 / 0.410 / 0.777   (pool 16384)
+  FIRING   n  4096: 0.257 / 0.272 / 0.410 / 0.777   (pool 16333)
+  BODY     n  4096: 0.253 / 0.267 / 0.408 / 0.779   (pool 15728)
+  RARE     n    51: 0.297 / 29.355 / 10.050 / 1.485   (pool 51)  SHORT
+  FREQUENT n   605: 0.651 / 0.705 / 1.195 / 33.453   (pool 605)  SHORT
+
+Z layer 0 rho 0.13: ALL 13346, rare 3709 (27.8%), frequent 67 (power 0.25, 17.4 per token)
+  ALL      n  8192: 0.429 / 0.674 / 0.903 / 1.029
+  ALL      n  4096: 0.417 / 0.656 / 0.870 / 1.092   (pool 13346)
+  FIRING   n  4096: 0.418 / 0.685 / 0.835 / 1.013   (pool 9637)
+  BODY     n  4096: 0.399 / 0.679 / 0.838 / 1.017   (pool 9570)
+  MATCHED  n  4050: 0.368 / 0.647 / 0.819 / 0.991   (pool 4050)  SHORT
+  RARE     n  3709: 0.482 / 0.889 / 0.999 / 1.151   (pool 3709)  SHORT
+  FREQUENT n    67: 2.219 / 30.160 / 13.997 / 1.971   (pool 67)  SHORT
+  atoms: 4050 latents matched at cos >= 0.9 to 4050 of 8192 atoms (46.4% of the dictionary's power); by class FIRING 4050, BODY 4050, RARE 0, FREQUENT 0; 42.3% of the latents in between
+
+Rule (notes/prereg_rare_rows.md)
+  layer 13 R: standard score 0.599 / 0.864, stored 0.595 / 0.866, reproduced
+  layer 13 Z: standard score 0.932 / 1.156, stored 0.930 / 1.156, reproduced
+  layer 13 N: standard score 0.746 / 0.991, stored 0.751 / 0.994, reproduced
+  layer 13 remainder: ALL +0.117 / +0.094; FIRING +0.112 / -0.061; BODY -0.006 / -0.105
+    FIRING against ALL: ratio 0.96 / -0.65 -> PARTLY
+    BODY against ALL: ratio -0.05 / -1.12 -> ACCOUNT
+  layer 13 gap: ALL +0.296 / +0.235; FIRING +0.096 / -0.024; BODY +0.087 / -0.025
+    FIRING against ALL: ratio 0.32 / -0.10 -> ACCOUNT
+    BODY against ALL: ratio 0.29 / -0.11 -> ACCOUNT
+  layer 0 R: standard score 0.375 / 0.625, stored 0.376 / 0.625, reproduced
+  layer 0 Z: standard score 0.903 / 1.029, stored 0.906 / 1.030, reproduced
+  layer 0 N: standard score 0.741 / 0.918, stored 0.734 / 0.915, reproduced
+  layer 0 remainder: ALL +0.314 / +0.228; FIRING +0.325 / +0.201; BODY +0.326 / +0.200
+    FIRING against ALL: ratio 1.04 / 0.88 -> DO NOT
+    BODY against ALL: ratio 1.04 / 0.88 -> DO NOT
+  layer 0 gap: ALL +0.460 / +0.315; FIRING +0.425 / +0.237; BODY +0.429 / +0.238
+    FIRING against ALL: ratio 0.92 / 0.75 -> PARTLY
+    BODY against ALL: ratio 0.93 / 0.75 -> PARTLY
+[2026-11-27 20:01:59] results /workspace/SAE/results/r2_rows: 1.48 GB
+[2026-11-27 20:01:59] JOB DONE rows (75 min; steps n13 done, z13 done, n0 done, r13 done, r0 done, z0 done, z13r0 done; 0 score errors)
+[2026-11-27T20:02:01Z] [launcher] wrote results/r2_rows/r2_job_rows.DONE: exit_code=0 reason=job exited 0
+[2026-11-27T20:02:01Z] [launcher] grace period 20 min before stopping the pod: pull results now (gpu/pull_r2.sh)
+[2026-11-27T20:22:03Z] [launcher] STOPPING POD (ldzm24oykor2r4): job finished (status=DONE)
+[2026-11-27T20:22:04Z] [launcher] stopped via 'runpodctl stop pod'

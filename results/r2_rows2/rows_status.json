@@ -1,0 +1,196 @@
+{
+ "steps": {
+  "z9": {
+   "state": "done",
+   "start_min": 0.5210873564084371,
+   "end_min": 10.077668154239655
+  },
+  "z17": {
+   "state": "done",
+   "start_min": 10.080963277816773,
+   "end_min": 19.780931305885314
+  },
+  "z6": {
+   "state": "done",
+   "start_min": 19.783032389481864,
+   "end_min": 29.637068863709768
+  },
+  "z21": {
+   "state": "done",
+   "start_min": 29.639698406060536,
+   "end_min": 39.37842311064402
+  },
+  "z3": {
+   "state": "done",
+   "start_min": 39.381130973498024,
+   "end_min": 49.31340078512827
+  },
+  "z24": {
+   "state": "done",
+   "start_min": 49.31588955322901,
+   "end_min": 58.75533385276795
+  },
+  "r9": {
+   "state": "done",
+   "start_min": 60.76007657845815,
+   "end_min": 68.78303522666296
+  },
+  "r17": {
+   "state": "done",
+   "start_min": 68.78444755077362,
+   "end_min": 77.39140921433767
+  },
+  "r6": {
+   "state": "done",
+   "start_min": 77.39253763755163,
+   "end_min": 84.93013442754746
+  },
+  "r21": {
+   "state": "done",
+   "start_min": 84.93118577798208,
+   "end_min": 92.49462823470434
+  },
+  "r3": {
+   "state": "done",
+   "start_min": 92.49516059160233,
+   "end_min": 99.85355511109034
+  },
+  "r24": {
+   "state": "done",
+   "start_min": 99.85419325033824,
+   "end_min": 107.341790163517
+  }
+ },
+ "notes": [],
+ "kept": [
+  {
+   "data": "L9",
+   "null": "Z",
+   "rho": 0.34,
+   "fvu_eval": 0.23411587308512904,
+   "step": "Z",
+   "run": "gemma-2-2b-sig__blocks.9.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.3400",
+   "n_live_eval": 14304,
+   "rare": 5729,
+   "frequent": 160,
+   "power_fvu": 0.23432985094909697
+  },
+  {
+   "data": "L17",
+   "null": "Z",
+   "rho": 0.35,
+   "fvu_eval": 0.24071586467670514,
+   "step": "Z",
+   "run": "gemma-2-2b-sig__blocks.17.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.3500",
+   "n_live_eval": 13983,
+   "rare": 5570,
+   "frequent": 90,
+   "power_fvu": 0.24091714482339227
+  },
+  {
+   "data": "L6",
+   "null": "Z",
+   "rho": 0.29,
+   "fvu_eval": 0.20478334209772228,
+   "step": "Z",
+   "run": "gemma-2-2b-sig__blocks.6.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.2900",
+   "n_live_eval": 14353,
+   "rare": 5716,
+   "frequent": 136,
+   "power_fvu": 0.20492451779137102
+  },
+  {
+   "data": "L21",
+   "null": "Z",
+   "rho": 0.32,
+   "fvu_eval": 0.2370636681018351,
+   "step": "Z",
+   "run": "gemma-2-2b-sig__blocks.21.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.3200",
+   "n_live_eval": 13977,
+   "rare": 5462,
+   "frequent": 81,
+   "power_fvu": 0.23725519097322073
+  },
+  {
+   "data": "L3",
+   "null": "Z",
+   "rho": 0.25,
+   "fvu_eval": 0.18931122247080812,
+   "step": "Z",
+   "run": "gemma-2-2b-sig__blocks.3.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.2500",
+   "n_live_eval": 14160,
+   "rare": 5473,
+   "frequent": 97,
+   "power_fvu": 0.1894932841962333
+  },
+  {
+   "data": "L24",
+   "null": "Z",
+   "rho": 0.4,
+   "fvu_eval": 0.25380568131734527,
+   "step": "Z",
+   "run": "gemma-2-2b-sig__blocks.24.hook_resid_post__sparse__w16384__k40__s0__ds0__M8192__L16__halfnormal__rho0.4000",
+   "n_live_eval": 14233,
+   "rare": 5647,
+   "frequent": 197,
+   "power_fvu": 0.25407793022345576
+  },
+  {
+   "data": "L9",
+   "null": "R",
+   "run": "gemma-2-2b__blocks.9.hook_resid_post__real__w16384__k40__s0",
+   "n_live_eval": 16344,
+   "rare": 1797,
+   "frequent": 705,
+   "fvu_eval": 0.24963040134852912
+  },
+  {
+   "data": "L17",
+   "null": "R",
+   "run": "gemma-2-2b__blocks.17.hook_resid_post__real__w16384__k40__s0",
+   "n_live_eval": 16184,
+   "rare": 2217,
+   "frequent": 554,
+   "fvu_eval": 0.25132654754786277
+  },
+  {
+   "data": "L6",
+   "null": "R",
+   "run": "gemma-2-2b__blocks.6.hook_resid_post__real__w16384__k40__s0",
+   "n_live_eval": 16363,
+   "rare": 1719,
+   "frequent": 711,
+   "fvu_eval": 0.2150537682344636
+  },
+  {
+   "data": "L21",
+   "null": "R",
+   "run": "gemma-2-2b__blocks.21.hook_resid_post__real__w16384__k40__s0",
+   "n_live_eval": 16361,
+   "rare": 1690,
+   "frequent": 628,
+   "fvu_eval": 0.25152277869861195
+  },
+  {
+   "data": "L3",
+   "null": "R",
+   "run": "gemma-2-2b__blocks.3.hook_resid_post__real__w16384__k40__s0",
+   "n_live_eval": 16382,
+   "rare": 643,
+   "frequent": 697,
+   "fvu_eval": 0.20399375075893175
+  },
+  {
+   "data": "L24",
+   "null": "R",
+   "run": "gemma-2-2b__blocks.24.hook_resid_post__real__w16384__k40__s0",
+   "n_live_eval": 16361,
+   "rare": 1818,
+   "frequent": 630,
+   "fvu_eval": 0.26807806425474756
+  }
+ ],
+ "job_code_sha256": "25c13cabc46188e02b7062366ae99dc9b2d46fff99d15f163404b6d57533caf4",
+ "score_errors": [],
+ "couple_notes": []
+}
