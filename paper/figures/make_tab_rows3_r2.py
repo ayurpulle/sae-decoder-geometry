@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-NAMES = {"R": "real", "Z": "equal power", "N": "power matched", "C": "coupled ($w=0.4$)"}
+NAMES = {"R": "real", "Z": "equal variance", "N": "variance matched", "C": "coupled ($w=0.4$)"}
 DATA = {"embT": "embT", "embR": "embR", "randL0": "randL0", "L0": "layer 0"}
 VERDICT = {"PERSISTS": "persists", "PARTIAL": "partial", "ABSENT": "absent", "UNINFORMATIVE": "uninformative"}
 
@@ -46,7 +46,7 @@ def main():
                      f"{bulk('FIRING')} & {bulk('BODY')} \\\\")
             first = False
         d = res["datasets"].get(data, {})
-        for q, lab in (("gap", "gap (equal power $-$ real)"), ("remainder", "remainder (power matched $-$ real)")):
+        for q, lab in (("gap", "gap (equal variance $-$ real)"), ("remainder", "remainder (variance matched $-$ real)")):
             v = d.get(q)
             if not v or (data == "L0" and q == "gap"):
                 continue

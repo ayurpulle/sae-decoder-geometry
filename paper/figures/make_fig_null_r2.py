@@ -49,7 +49,7 @@ GPT_LABEL = {"(3, 50)": "ranks 2–17", "(10, 150)": "ranks 4–50", "(30, 450)"
              "(100, 1000)": "ranks 34–333"}
 COL = {"real": OI["blue"], "gaussian": OI["verm"], "sparse2": OI["green"]}
 LAB = {"real": "real activations", "gaussian": r"Gaussian $N(\mu,\Sigma)$ null",
-       "sparse2": r"equal-power null (FVU matched at $k=40$)"}
+       "sparse2": r"equal-variance null (FVU matched at $k=40$)"}
 
 
 def rows(name):
@@ -1545,8 +1545,8 @@ def fig_pmatch():
                                        alpha=0.13, lw=0))
             ax.plot([i], [o["real"]], "o", color=OI["blue"], ms=3.4, label="real" if i == 0 else None)
             ax.plot([i], [o["equal_power"]], "^", mfc="white", mec=OI["green"], ms=3.8, mew=0.9,
-                    label="equal-power null" if i == 0 else None)
-            ax.plot([i], [o["power_matched"]], "D", color=OI["verm"], ms=3.2, label="power-matched null" if i == 0 else None)
+                    label="equal-variance null" if i == 0 else None)
+            ax.plot([i], [o["power_matched"]], "D", color=OI["verm"], ms=3.2, label="variance-matched null" if i == 0 else None)
             if o["three"]:
                 ax.plot([i + 0.2] * len(o["seeds"]), o["seeds"], ".", color=OI["verm"], ms=1.6, alpha=0.7)
                 ax.errorbar([i], [o["power_matched"]], yerr=[o["sd"]], color=OI["verm"], lw=0.6, capsize=1.2)
@@ -1742,9 +1742,9 @@ def fig_generator():
             ax.set_ylabel(r"null $-$ real $\gamma$", fontsize=7)
         panel_tag(ax, "ab"[j], x=-0.1)
     from matplotlib.patches import Patch
-    hs = [Patch(color=OI["green"], alpha=0.35, lw=0, label="equal-power gap"),
+    hs = [Patch(color=OI["green"], alpha=0.35, lw=0, label="equal-variance gap"),
           Patch(facecolor=OI["green"], alpha=0.35, hatch="////", edgecolor=OI["verm"], lw=0,
-                label="closed by power matching"),
+                label="closed by variance matching"),
           Patch(color=OI["verm"], lw=0, label="remaining")]
     fig.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=3, fontsize=5.8, frameon=False,
                handletextpad=0.3, columnspacing=0.8)

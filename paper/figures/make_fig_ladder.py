@@ -53,8 +53,8 @@ def main():
             ax.plot([xi], [R], "o", color=OI["blue"], ms=3.6, zorder=3, label="real" if i == 0 else None)
             for r in seeds.get(key, []):
                 ax.plot([xi - 0.24], [r["gamma_fixed"][w]], ".", color=OI["blue"], ms=1.6, alpha=0.6)
-            for v, mk, kw, lab in ((Z, "^", dict(mfc="white", mec=OI["green"], mew=0.9, ms=4.0), "equal-power null"),
-                                   (Nv, "D", dict(color=OI["verm"], ms=3.4), "power-matched null")):
+            for v, mk, kw, lab in ((Z, "^", dict(mfc="white", mec=OI["green"], mew=0.9, ms=4.0), "equal-variance null"),
+                                   (Nv, "D", dict(color=OI["verm"], ms=3.4), "variance-matched null")):
                 if v <= YMAX:
                     ax.plot([xi], [v], mk, zorder=3, label=lab if i == 0 else None, **kw)
                 else:
@@ -161,7 +161,7 @@ dataset & FVU & $\rho$ & $R$ & $Z$ & $N$ & $G$ & Rem & $R$ & $Z$ & $N$ & $G$ & R
         lines.append(" & ".join(cells) + r" \\")
     tex = (r"""\begin{tabular}{l rrr cc c c c}
 \toprule
- & \multicolumn{3}{c}{$\Sigma$} & \multicolumn{2}{c}{$\Sigma$ slope ($R^2$)} & cloud fit & live latents & top-1\% power \\
+ & \multicolumn{3}{c}{$\Sigma$} & \multicolumn{2}{c}{$\Sigma$ slope ($R^2$)} & cloud fit & live latents & top-1\% variance \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-6}
 dataset & top-1 & top-10 & PR & 31--450 & 101--1000 & min $R^2$ & $R$/$Z$/$N$ (min) & real/dict./null SAE \\
 \midrule

@@ -60,7 +60,7 @@ def main():
         ax.set_xlabel("layer", fontsize=7, labelpad=1.5)
         ax.set_title(WIN_LABEL[w], fontsize=7.5)
         if j == 0:
-            ax.set_ylabel(r"equal-power gap in $\gamma$" "\n(null minus real)", fontsize=7)
+            ax.set_ylabel(r"equal-variance gap in $\gamma$" "\n(null minus real)", fontsize=7)
         panel_tag(ax, "ab"[j], x=-0.08)
 
     cols = [(0, "ALL"), (0, "FIRING"), (13, "ALL"), (13, "FIRING")]
@@ -74,8 +74,8 @@ def main():
             ax.add_patch(plt.Rectangle((xi - 0.2, lo), 0.4, hi - lo, color=OI["verm"], alpha=0.2, lw=0))
             ax.plot([xi], [R], "o", color=OI["blue"], ms=3.6, zorder=3, label="real" if i == 0 else None)
             ax.plot([xi], [Z], "^", mfc="white", mec=OI["green"], mew=0.9, ms=4.0, zorder=3,
-                    label="equal-power null" if i == 0 else None)
-            ax.plot([xi], [N], "D", color=OI["verm"], ms=3.2, zorder=4, label="power-matched null" if i == 0 else None)
+                    label="equal-variance null" if i == 0 else None)
+            ax.plot([xi], [N], "D", color=OI["verm"], ms=3.2, zorder=4, label="variance-matched null" if i == 0 else None)
             ax.text(xi, min(R, Z, N) - 0.045, f"{N - R:.2f}".replace("-", "\u2212"), ha="center", va="top",
                     fontsize=5.6, color=OI["verm"])
         ax.axvline((xs[1] + xs[2]) / 2, color=OI["grey"], lw=0.5, ls=":")

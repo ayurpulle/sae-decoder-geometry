@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-NAMES = {"R": "real", "Z": "equal power", "N": "power matched"}
+NAMES = {"R": "real", "Z": "equal variance", "N": "variance matched"}
 
 
 def pair(g):
@@ -42,7 +42,7 @@ def main():
                      f"{bulk('FIRING')} & {bulk('BODY')} \\\\")
             first = False
         lay = res["layers"].get(str(layer), {})
-        for q, lab in (("gap", "gap (equal power $-$ real)"), ("remainder", "remainder (power matched $-$ real)")):
+        for q, lab in (("gap", "gap (equal variance $-$ real)"), ("remainder", "remainder (variance matched $-$ real)")):
             v = lay.get(q)
             if not v:
                 continue
