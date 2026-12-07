@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an SAE’s spectrum does and doesn’t tell you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+:root {
+  --bg: #FAF8F3; --panel: #F2EEE5; --ink: #1C1B19; --ink2: #55524C; --ink3: #8F8A80; --rule: #E2DCD0; --grid: #E9E4DA;
+  --real: #0072B2; --eq: #009E73; --vm: #C97F00;
+  --w1: #79aed6; --w2: #2f7fbd; --w3: #0a4a7c;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181B; --panel: #1F2226; --ink: #ECE9E2; --ink2: #B7B3AA; --ink3: #7C7870; --rule: #2F3237; --grid: #262A2E;
+    --real: #3B8FD9; --eq: #1FA67E; --vm: #CC8826;
+    --w1: #2f6fa8; --w2: #5598d6; --w3: #a6cff2;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 19px/1.62 var(--serif); font-optical-sizing: auto; }
+.page { max-width: 680px; margin: 0 auto; padding: 0 20px 96px; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink3); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+p { margin: 0 0 1.15em; }
+em { font-style: italic; }
+b, strong { font-weight: 600; }
+sub { font-size: .72em; }
+
+header.top { padding: 88px 0 28px; }
+h1 { font: 500 clamp(2.3rem, 6.2vw, 3.4rem)/1.08 var(--serif); letter-spacing: -.015em; margin: 0 0 22px; text-wrap: balance; }
+.dek { font-size: 1.28rem; line-height: 1.45; color: var(--ink2); margin: 0 0 26px; text-wrap: pretty; }
+.byline { font: 400 .78rem/1.7 var(--mono); color: var(--ink2); letter-spacing: .01em; }
+.byline b { font-weight: 500; color: var(--ink); }
+
+section { margin-top: 68px; }
+.kicker { display: block; font: 500 .72rem/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--ink2); margin-bottom: 12px; }
+h2 { font: 500 1.72rem/1.2 var(--serif); letter-spacing: -.008em; margin: 0 0 20px; text-wrap: balance; }
+.brief { margin: 44px 0 0; padding: 22px 0 6px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.brief ol { margin: 0; padding: 0 0 0 1.3em; }
+.brief li { margin: 0 0 .7em; padding-left: .2em; }
+.brief li::marker { font: 500 .8rem var(--mono); color: var(--ink2); }
+.check { margin: 0 0 1.15em; padding-left: 1.3em; }
+.check li { margin-bottom: .75em; padding-left: .2em; }
+.check li::marker { font: 500 .8rem var(--mono); color: var(--ink2); }
+
+/* notes: in the margin on wide screens, set off below the paragraph on narrow ones */
+.nref { font: 500 .62em var(--mono); vertical-align: super; line-height: 0; color: var(--ink2); margin-left: 1px; }
+.note { display: block; margin: .7em 0 0; padding: 0 0 0 .9em; border-left: 2px solid var(--rule); font: 400 .8rem/1.5 var(--sans); color: var(--ink2); }
+.note .n { font: 500 .72rem var(--mono); margin-right: .35em; color: var(--ink); }
+
+figure { margin: 40px 0 44px; }
+.fig-n { font: 500 .72rem/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--ink2); }
+.fig-title { font: 600 1.02rem/1.35 var(--sans); margin: 8px 0 14px; text-wrap: balance; }
+figcaption { font: 400 .86rem/1.55 var(--sans); color: var(--ink2); margin-top: 14px; }
+figcaption b { font-weight: 600; color: var(--ink); }
+.plot svg { display: block; max-width: 100%; overflow: visible; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 14px; }
+.ctl { display: flex; flex-direction: column; gap: 5px; }
+.ctl-l { font: 500 .68rem/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink2); }
+.seg { display: inline-flex; border: 1px solid var(--ink3); border-radius: 7px; overflow: hidden; }
+.seg button { font: 500 .8rem/1 var(--sans); padding: .56em .8em; background: transparent; color: var(--ink2); border: 0; border-left: 1px solid var(--ink3); cursor: pointer; }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button:focus-visible, input[type=range]:focus-visible, summary:focus-visible { outline: 2px solid var(--real); outline-offset: 2px; }
+.readout { font: 400 .86rem/1.4 var(--sans); color: var(--ink2); margin: 0 0 10px; }
+.readout b { font: 500 .95rem var(--mono); color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; list-style: none; font: 400 .8rem/1.4 var(--sans); color: var(--ink2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.bar { width: 16px; height: 8px; border-radius: 3px; background: var(--ink); opacity: .14; }
+.slider { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; font: 400 .82rem/1.3 var(--sans); color: var(--ink2); }
+.slider input { flex: 1 1 220px; accent-color: var(--ink); }
+.slider output { font: 500 .78rem var(--mono); color: var(--ink); }
+details.nums { margin-top: 12px; font: 400 .8rem/1.4 var(--sans); color: var(--ink2); }
+details.nums summary { cursor: pointer; width: fit-content; }
+.tbl { overflow-x: auto; margin-top: 10px; }
+table { border-collapse: collapse; font: 400 .78rem/1.3 var(--sans); font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-weight: 600; color: var(--ink); }
+tbody th { font-weight: 500; color: var(--ink); }
+
+/* chart ink */
+svg text { font-family: var(--sans); fill: var(--ink2); }
+.t-tick { font-size: 12px; font-variant-numeric: tabular-nums; }
+.t-axis { font-size: 12.5px; }
+.t-note { font-size: 11.5px; }
+.t-anno { font-size: 13px; font-weight: 500; fill: var(--ink); }
+.t-lab { font-size: 12.5px; fill: var(--ink); }
+.t-row { font-size: 13.5px; font-weight: 500; fill: var(--ink); }
+.t-sub { font-size: 12px; }
+.t-group { font: 500 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.t-val { font: 500 12px var(--mono); fill: var(--ink); }
+.t-big { font: 500 19px var(--mono); fill: var(--ink); }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis, .ref, .leader { stroke: var(--ink3); stroke-width: 1; }
+.fit { stroke: var(--ink2); stroke-width: 1.5; }
+.dot { stroke: var(--bg); stroke-width: 2; }
+.dot.real { fill: var(--real); } .dot.eq { fill: var(--eq); } .dot.vm { fill: var(--vm); }
+.dot.w1 { fill: var(--w1); } .dot.w2 { fill: var(--w2); } .dot.w3 { fill: var(--w3); }
+.sel { fill: none; stroke: var(--ink); stroke-width: 2; }
+.pub { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+.band { fill: var(--panel); }
+.ghost { fill: none; stroke: var(--ink3); stroke-width: 1; }
+.spec { fill: none; stroke: var(--real); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.fitline { stroke: var(--ink); stroke-width: 1.5; }
+.gapbar { fill: var(--ink); opacity: .14; }
+.hit { fill: transparent; }
+.tip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: var(--bg); padding: 9px 11px; border-radius: 7px; font: 400 .76rem/1.45 var(--sans); max-width: 270px; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.tip[hidden] { display: none; }
+.tip-h { font-weight: 600; margin-bottom: 4px; }
+.tip-r b { font: 500 .78rem var(--mono); }
+.tip-k { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+/* step diagrams */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.step { background: var(--panel); border-radius: 10px; padding: 16px 16px 14px; font: 400 .84rem/1.5 var(--sans); color: var(--ink2); }
+.step h4 { font: 600 .9rem/1.3 var(--sans); color: var(--ink); margin: 10px 0 6px; }
+.step p { margin: 0 0 .6em; }
+.step p:last-child { margin: 0; }
+.step svg { display: block; width: 100%; height: 76px; }
+.step .chip { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+.step .then { font: 500 .7rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); margin: 12px 0 5px; }
+.shared { font: 400 .84rem/1.5 var(--sans); color: var(--ink2); margin: 12px 0 0; }
+.i-ink { fill: var(--ink2); } .i-soft { fill: var(--ink3); opacity: .45; } .i-real { fill: var(--real); } .i-line { fill: none; stroke: var(--real); stroke-width: 2; stroke-linecap: round; } .i-ax { stroke: var(--ink3); stroke-width: 1; fill: none; }
+
+footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rule); font: 400 .86rem/1.6 var(--sans); color: var(--ink2); }
+
+.wide { width: min(960px, calc(100vw - 40px)); margin-left: 50%; transform: translateX(-50%); }
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  header.top { padding-top: 56px; }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (min-width: 1240px) {
+  .page { margin-left: calc(50% - 480px); }
+  .wide { width: 960px; margin-left: 0; transform: none; }
+  .note { float: right; clear: right; width: 236px; margin: .25em -280px 1em 0; padding: 0; border: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main class="page">
+
+<!--
+  HOW TO FILL THIS IN
+  Write between the headings as ordinary paragraphs:
+      <p>Your text.</p>
+  A margin note goes at the END of a paragraph (it sits in the margin on a wide screen, under the paragraph on a phone):
+      <p>Your text.<span class="nref">1</span><span class="note" role="note"><span class="n">1</span>The note.</span></p>
+  A link:  <a href="https://example.org">words</a>      Emphasis:  <em>words</em>      L0:  L<sub>0</sub>
+  Figures can be moved by cutting and pasting a whole <figure> ... </figure> block. Their captions are yours to edit.
+  To refresh the figures' numbers from results/, run:  python blog/build.py
+-->
+
+<header class="top">
+  <h1>What an SAE’s spectrum does and doesn’t tell you</h1>
+  <div class="byline"><b>Ayur Pulle</b> · December 2026<br><a href="https://github.com/ayurpulle/sae-decoder-geometry/blob/master/paper/build/thesisA.pdf">Paper (PDF)</a> · <a href="https://github.com/ayurpulle/sae-decoder-geometry">Code and results</a></div>
+</header>
+
+<figure class="wide" id="fig-hero">
+  <span class="fig-n">Fig. 1</span>
+  <h3 class="fig-title">One layer of one model, 28 sparse autoencoders, 28 different slopes</h3>
+  <div class="plot" id="plot-hero"></div>
+  <div class="slider">
+    <label for="hero-slider">Step through the 28, sparsest to densest</label>
+    <input type="range" id="hero-slider" min="0" max="27" step="1" value="0">
+    <output id="hero-out" for="hero-slider"></output>
+  </div>
+  <ul class="legend" aria-label="Dictionary size">
+    <li>Dictionary size:</li>
+    <li><i style="background:var(--w1)"></i>16k–32k latents</li>
+    <li><i style="background:var(--w2)"></i>65k–131k</li>
+    <li><i style="background:var(--w3)"></i>262k–1M</li>
+  </ul>
+  <figcaption><b>Left:</b> each dot is one sparse autoencoder from Gemma Scope, and all 28 were trained on the same layer-12 activations of Gemma-2-2B. They differ in how many of their latents are active on a typical token (horizontal axis) and in dictionary size (shade). The vertical axis is the slope of the power law in each one’s dictionary. It rises by 0.099 for every doubling of the number of active latents, and dictionary size hardly matters. <b>Right:</b> the spectrum that slope is fitted to, for whichever dot you point at, with the sparsest and the densest of the 28 in grey for comparison. The ringed dot is the autoencoder from the paper that first reported the power law. It sits on the line with the rest.</figcaption>
+  <details class="nums"><summary>Show the numbers</summary><div class="tbl" id="tbl-hero"></div></details>
+</figure>
+
+<!-- Opening paragraphs go here. -->
+
+<section id="s1">
+<span class="kicker">1</span>
+<h2>A power law in an SAE’s dictionary looks like a fact about the model</h2>
+
+<!-- Section 1 text goes here. -->
+
+<figure id="fig-sae">
+  <span class="fig-n">Fig. 2</span>
+  <h3 class="fig-title">From one activation to the spectrum of a dictionary</h3>
+  <div class="steps">
+    <div class="step">
+      <svg viewBox="0 0 200 76" aria-hidden="true"><g class="i-ink"><rect x="20" y="30" width="12" height="16" rx="2" opacity=".35"/><rect x="36" y="30" width="12" height="16" rx="2" opacity=".8"/><rect x="52" y="30" width="12" height="16" rx="2" opacity=".2"/><rect x="68" y="30" width="12" height="16" rx="2" opacity=".55"/><rect x="84" y="30" width="12" height="16" rx="2" opacity=".3"/><rect x="100" y="30" width="12" height="16" rx="2" opacity=".9"/><rect x="116" y="30" width="12" height="16" rx="2" opacity=".45"/><rect x="132" y="30" width="12" height="16" rx="2" opacity=".25"/><rect x="148" y="30" width="12" height="16" rx="2" opacity=".65"/><rect x="164" y="30" width="12" height="16" rx="2" opacity=".4"/></g></svg>
+      <h4>An activation</h4>
+      <p>One token’s state at one layer: a vector of 2,304 numbers, with something in every entry.</p>
+    </div>
+    <div class="step">
+      <svg viewBox="0 0 200 76" aria-hidden="true"><g class="i-soft"><rect x="14" y="52" width="4" height="4"/><rect x="22" y="52" width="4" height="4"/><rect x="30" y="52" width="4" height="4"/><rect x="46" y="52" width="4" height="4"/><rect x="54" y="52" width="4" height="4"/><rect x="62" y="52" width="4" height="4"/><rect x="70" y="52" width="4" height="4"/><rect x="78" y="52" width="4" height="4"/><rect x="94" y="52" width="4" height="4"/><rect x="102" y="52" width="4" height="4"/><rect x="110" y="52" width="4" height="4"/><rect x="118" y="52" width="4" height="4"/><rect x="134" y="52" width="4" height="4"/><rect x="142" y="52" width="4" height="4"/><rect x="150" y="52" width="4" height="4"/><rect x="166" y="52" width="4" height="4"/><rect x="174" y="52" width="4" height="4"/><rect x="182" y="52" width="4" height="4"/></g><g class="i-real"><rect x="38" y="22" width="4" height="34" rx="2"/><rect x="86" y="34" width="4" height="22" rx="2"/><rect x="126" y="14" width="4" height="42" rx="2"/><rect x="158" y="40" width="4" height="16" rx="2"/></g></svg>
+      <h4>A sparse code</h4>
+      <p>The SAE rewrites it as a sum of a few dictionary directions, perhaps 40 active latents out of 16,384.</p>
+    </div>
+    <div class="step">
+      <svg viewBox="0 0 200 76" aria-hidden="true"><g class="i-ink" opacity=".7"><circle cx="24" cy="44" r="2.4"/><circle cx="34" cy="36" r="2.4"/><circle cx="40" cy="48" r="2.4"/><circle cx="48" cy="30" r="2.4"/><circle cx="52" cy="42" r="2.4"/><circle cx="60" cy="34" r="2.4"/><circle cx="64" cy="50" r="2.4"/><circle cx="72" cy="26" r="2.4"/><circle cx="76" cy="40" r="2.4"/><circle cx="84" cy="32" r="2.4"/><circle cx="44" cy="38" r="2.4"/><circle cx="68" cy="42" r="2.4"/></g><path class="i-ax" d="M118 12V62H188"/><path class="i-line" d="M122 18C140 24 162 40 184 56"/></svg>
+      <h4>Its dictionary’s spectrum</h4>
+      <p>Treat all the directions as a cloud of points and take the eigenvalues of its covariance. On log–log axes they fall on a line.</p>
+    </div>
+  </div>
+  <figcaption>The slope of that line says how unevenly the dictionary spreads its directions over the space. A steep slope means most directions crowd into a few dimensions. A flat one means they are spread evenly, as random directions would be.</figcaption>
+</figure>
+
+<!-- More text for section 1 can go here. -->
+</section>
+
+<section id="s2">
+<span class="kicker">2</span>
+<h2>Its slope moves with a training setting as much as with the layer</h2>
+
+<!-- Section 2 text goes here. -->
+</section>
+
+<section id="s3">
+<span class="kicker">3</span>
+<h2>So compare against data with nothing to find</h2>
+
+<!-- Section 3 text goes here. -->
+
+<figure id="fig-nulls">
+  <span class="fig-n">Fig. 3</span>
+  <h3 class="fig-title">Three sources, one autoencoder recipe</h3>
+  <div class="steps">
+    <div class="step">
+      <h4 style="margin-top:0"><span class="chip" style="background:var(--real)"></span>Real activations</h4>
+      <p>One layer of Gemma-2-2B. Covariance Σ.</p>
+      <div class="then">Then</div>
+      <p>Train an SAE, measure its dictionary.</p>
+    </div>
+    <div class="step">
+      <h4 style="margin-top:0"><span class="chip" style="background:var(--eq)"></span>Equal-variance null</h4>
+      <p>8,192 random directions, 16 active per sample, each contributing the same variance. Covariance exactly Σ.</p>
+      <div class="then">Then</div>
+      <p>The same SAE, the same measurement.</p>
+    </div>
+    <div class="step">
+      <h4 style="margin-top:0"><span class="chip" style="background:var(--vm)"></span>Variance-matched null</h4>
+      <p>The same, except that the directions’ variances follow the very unequal distribution measured in the real SAE’s latents.</p>
+      <div class="then">Then</div>
+      <p>The same SAE, the same measurement.</p>
+    </div>
+  </div>
+  <p class="shared">All three SAEs have 16,384 latents with 40 active per token, and all three leave the same fraction of variance unexplained. The colours are used for these three throughout.</p>
+</figure>
+
+<!-- More text for section 3 can go here. -->
+</section>
+
+<section id="s4">
+<span class="kicker">4</span>
+<h2>Real dictionaries are flatter than the null, and about half of that is latents that almost never fire</h2>
+
+<!-- Section 4 text goes here. -->
+
+<figure id="fig-layers">
+  <span class="fig-n">Fig. 4</span>
+  <h3 class="fig-title">Leave out the latents that almost never fire, and the gap shrinks at every layer</h3>
+  <div class="controls" id="ctl-layers"></div>
+  <p class="readout">Median gap across the eight layers: <b id="layers-med"></b></p>
+  <div class="plot" id="plot-layers"></div>
+  <ul class="legend">
+    <li><i style="background:var(--eq)"></i>SAE trained on the equal-variance null</li>
+    <li><i style="background:var(--real)"></i>SAE trained on real activations</li>
+    <li><i class="bar"></i>the gap between them</li>
+  </ul>
+  <figcaption>γ of the two dictionaries at eight layers. Lower is flatter. Switch between scoring every latent that fires and leaving out, from both SAEs, those that fire on fewer than 0.01 percent of tokens. This rescoring uses one SAE per condition and 4,096 latents from each, so its values differ slightly from the ranges quoted in the text, which use more seeds.</figcaption>
+  <details class="nums"><summary>Show the numbers</summary><div class="tbl" id="tbl-layers"></div></details>
+</figure>
+
+<!-- More text for section 4 can go here. -->
+</section>
+
+<section id="s5">
+<span class="kicker">5</span>
+<h2>Matching the null to the real SAE’s variance distribution does not settle it</h2>
+
+<!-- Section 5 text goes here. -->
+
+<figure id="fig-matched">
+  <span class="fig-n">Fig. 5</span>
+  <h3 class="fig-title">At layer 13 the second null seems to close half the gap, until the rare latents are left out</h3>
+  <div class="controls" id="ctl-matched"></div>
+  <div class="plot" id="plot-matched"></div>
+  <ul class="legend">
+    <li><i style="background:var(--real)"></i>real activations</li>
+    <li><i style="background:var(--eq)"></i>equal-variance null</li>
+    <li><i style="background:var(--vm)"></i>variance-matched null</li>
+    <li><i class="bar"></i>remainder: variance-matched minus real</li>
+  </ul>
+  <figcaption>γ of the three SAEs’ dictionaries at the two layers where all three exist. The shaded bar and the number above it are what the variance-matched null leaves unexplained. At layer 0 the picture barely changes when rarely firing latents are left out. At layer 13 the two nulls land on top of each other.</figcaption>
+  <details class="nums"><summary>Show the numbers</summary><div class="tbl" id="tbl-matched"></div></details>
+</figure>
+
+<!-- More text for section 5 can go here. -->
+</section>
+
+<section id="s6">
+<span class="kicker">6</span>
+<h2>A randomly initialised model leaves the same gap</h2>
+
+<!-- Section 6 text goes here. -->
+
+<figure id="fig-ladder">
+  <span class="fig-n">Fig. 6</span>
+  <h3 class="fig-title">The remainder is as large without a trained model</h3>
+  <div class="controls" id="ctl-ladder"></div>
+  <div class="plot" id="plot-ladder"></div>
+  <ul class="legend">
+    <li><i style="background:var(--real)"></i>SAE trained on the data itself</li>
+    <li><i style="background:var(--eq)"></i>equal-variance null</li>
+    <li><i style="background:var(--vm)"></i>variance-matched null</li>
+    <li><i class="bar"></i>remainder</li>
+  </ul>
+  <figcaption>The same three-way comparison on four sources of data, in two pairs. In each pair the first row uses trained weights and the second does not. The number above each bar is the remainder, and it is larger in the untrained row of both pairs.</figcaption>
+  <details class="nums"><summary>Show the numbers</summary><div class="tbl" id="tbl-ladder"></div></details>
+</figure>
+
+<!-- More text for section 6 can go here. -->
+</section>
+
+<section id="s7">
+<span class="kicker">7</span>
+<h2>What to ask of the next geometry claim</h2>
+
+<!-- Section 7 text goes here. -->
+</section>
+
+</main>
+
+<script id="post-data" type="application/json">{"l0":{"saes":[{"width":"32k","l0":12.5,"slope":-0.727,"icpt":0.122,"spec":[0.0,-0.235,-0.339,-0.405,-0.428,-0.471,-0.506,-0.543,-0.571,-0.6,-0.641,-0.675,-0.718,-0.76,-0.837,-0.867,-0.922,-0.973,-1.01,-1.077,-1.117,-1.159,-1.202,-1.251,-1.286,-1.329,-1.358,-1.394,-1.428,-1.462,-1.494,-1.528,-1.563,-1.596,-1.629,-1.666,-1.703,-1.742,-1.785,-1.83,-1.879,-1.933,-1.991,-2.055,-2.127,-2.211,-2.314,-2.457]},{"width":"131k","l0":12.8,"slope":-0.745,"icpt":0.173,"spec":[0.0,-0.188,-0.303,-0.364,-0.404,-0.434,-0.457,-0.507,-0.536,-0.577,-0.603,-0.638,-0.7,-0.738,-0.815,-0.835,-0.899,-0.949,-0.989,-1.052,-1.095,-1.134,-1.19,-1.234,-1.273,-1.315,-1.348,-1.38,-1.413,-1.444,-1.478,-1.509,-1.542,-1.571,-1.604,-1.637,-1.669,-1.702,-1.738,-1.776,-1.817,-1.864,-1.914,-1.969,-2.029,-2.101,-2.187,-2.308]},{"width":"1m","l0":19.0,"slope":-0.622,"icpt":0.264,"spec":[0.0,-0.022,-0.151,-0.193,-0.248,-0.253,-0.266,-0.316,-0.325,-0.381,-0.403,-0.441,-0.476,-0.509,-0.554,-0.6,-0.629,-0.672,-0.707,-0.746,-0.784,-0.826,-0.864,-0.907,-0.939,-0.971,-1.005,-1.038,-1.068,-1.099,-1.13,-1.16,-1.189,-1.217,-1.248,-1.276,-1.305,-1.335,-1.365,-1.396,-1.427,-1.461,-1.498,-1.539,-1.586,-1.642,-1.709,-1.804]},{"width":"131k","l0":20.4,"slope":-0.68,"icpt":0.153,"spec":[0.0,-0.169,-0.289,-0.344,-0.362,-0.408,-0.439,-0.459,-0.501,-0.529,-0.555,-0.586,-0.636,-0.679,-0.733,-0.775,-0.82,-0.868,-0.913,-0.975,-1.001,-1.048,-1.091,-1.134,-1.168,-1.204,-1.231,-1.26,-1.291,-1.32,-1.349,-1.377,-1.407,-1.435,-1.464,-1.494,-1.523,-1.557,-1.591,-1.628,-1.668,-1.712,-1.759,-1.811,-1.868,-1.934,-2.017,-2.133]},{"width":"262k","l0":21.0,"slope":-0.666,"icpt":0.205,"spec":[0.0,-0.187,-0.221,-0.273,-0.303,-0.334,-0.374,-0.42,-0.426,-0.451,-0.498,-0.554,-0.572,-0.604,-0.661,-0.701,-0.758,-0.797,-0.836,-0.886,-0.926,-0.968,-1.013,-1.054,-1.087,-1.125,-1.154,-1.182,-1.212,-1.241,-1.269,-1.297,-1.327,-1.354,-1.383,-1.411,-1.439,-1.47,-1.502,-1.536,-1.573,-1.613,-1.658,-1.708,-1.762,-1.826,-1.904,-2.013]},{"width":"65k","l0":21.6,"slope":-0.667,"icpt":0.129,"spec":[0.0,-0.215,-0.318,-0.362,-0.375,-0.423,-0.446,-0.477,-0.522,-0.535,-0.569,-0.602,-0.646,-0.685,-0.741,-0.782,-0.831,-0.879,-0.908,-0.979,-1.005,-1.05,-1.091,-1.13,-1.169,-1.203,-1.229,-1.261,-1.292,-1.321,-1.351,-1.38,-1.41,-1.438,-1.468,-1.499,-1.532,-1.567,-1.604,-1.644,-1.686,-1.731,-1.782,-1.836,-1.896,-1.967,-2.054,-2.177]},{"width":"524k","l0":22.0,"slope":-0.617,"icpt":0.248,"spec":[0.0,-0.027,-0.173,-0.229,-0.246,-0.278,-0.31,-0.349,-0.365,-0.386,-0.409,-0.453,-0.47,-0.521,-0.558,-0.615,-0.646,-0.672,-0.712,-0.75,-0.784,-0.83,-0.873,-0.909,-0.94,-0.979,-1.012,-1.043,-1.074,-1.104,-1.137,-1.166,-1.197,-1.226,-1.257,-1.287,-1.317,-1.349,-1.38,-1.412,-1.446,-1.484,-1.525,-1.573,-1.626,-1.688,-1.764,-1.869]},{"width":"32k","l0":22.3,"slope":-0.654,"icpt":0.118,"spec":[0.0,-0.2,-0.321,-0.371,-0.381,-0.439,-0.453,-0.475,-0.523,-0.536,-0.571,-0.607,-0.639,-0.676,-0.741,-0.776,-0.825,-0.869,-0.902,-0.959,-1.002,-1.041,-1.079,-1.116,-1.151,-1.186,-1.217,-1.245,-1.278,-1.308,-1.338,-1.367,-1.398,-1.428,-1.461,-1.494,-1.529,-1.566,-1.606,-1.649,-1.694,-1.743,-1.795,-1.853,-1.919,-1.996,-2.091,-2.225]},{"width":"16k","l0":22.8,"slope":-0.637,"icpt":0.123,"spec":[0.0,-0.206,-0.325,-0.358,-0.382,-0.425,-0.443,-0.468,-0.505,-0.517,-0.558,-0.582,-0.617,-0.649,-0.717,-0.747,-0.795,-0.839,-0.867,-0.92,-0.964,-1.005,-1.038,-1.074,-1.107,-1.142,-1.175,-1.204,-1.239,-1.269,-1.301,-1.331,-1.364,-1.398,-1.432,-1.467,-1.506,-1.546,-1.588,-1.635,-1.682,-1.736,-1.793,-1.857,-1.931,-2.019,-2.13,-2.285]},{"width":"131k","l0":37.8,"slope":-0.596,"icpt":0.131,"spec":[0.0,-0.196,-0.286,-0.313,-0.343,-0.36,-0.388,-0.422,-0.449,-0.463,-0.498,-0.521,-0.572,-0.595,-0.632,-0.677,-0.728,-0.763,-0.802,-0.855,-0.888,-0.926,-0.96,-0.998,-1.025,-1.059,-1.082,-1.11,-1.137,-1.163,-1.189,-1.214,-1.239,-1.267,-1.294,-1.322,-1.35,-1.382,-1.417,-1.452,-1.49,-1.532,-1.577,-1.626,-1.679,-1.743,-1.821,-1.934]},{"width":"65k","l0":38.9,"slope":-0.576,"icpt":0.103,"spec":[0.0,-0.194,-0.296,-0.324,-0.352,-0.379,-0.395,-0.43,-0.453,-0.471,-0.507,-0.528,-0.58,-0.604,-0.65,-0.679,-0.724,-0.761,-0.794,-0.849,-0.881,-0.917,-0.949,-0.982,-1.014,-1.045,-1.07,-1.096,-1.125,-1.15,-1.176,-1.202,-1.23,-1.256,-1.285,-1.314,-1.346,-1.38,-1.416,-1.453,-1.492,-1.535,-1.581,-1.631,-1.687,-1.753,-1.836,-1.952]},{"width":"32k","l0":41.0,"slope":-0.549,"icpt":0.076,"spec":[0.0,-0.192,-0.296,-0.325,-0.35,-0.385,-0.397,-0.442,-0.45,-0.482,-0.509,-0.528,-0.574,-0.593,-0.641,-0.667,-0.713,-0.752,-0.782,-0.829,-0.859,-0.893,-0.925,-0.96,-0.986,-1.018,-1.045,-1.07,-1.098,-1.125,-1.15,-1.178,-1.206,-1.235,-1.265,-1.297,-1.33,-1.365,-1.401,-1.44,-1.481,-1.525,-1.573,-1.625,-1.684,-1.755,-1.842,-1.968]},{"width":"16k","l0":43.2,"slope":-0.524,"icpt":0.086,"spec":[0.0,-0.177,-0.275,-0.303,-0.321,-0.349,-0.375,-0.407,-0.417,-0.447,-0.474,-0.498,-0.542,-0.553,-0.599,-0.627,-0.67,-0.699,-0.73,-0.775,-0.807,-0.836,-0.868,-0.897,-0.925,-0.954,-0.98,-1.008,-1.036,-1.064,-1.093,-1.121,-1.15,-1.181,-1.214,-1.247,-1.282,-1.318,-1.357,-1.397,-1.44,-1.487,-1.538,-1.595,-1.66,-1.739,-1.838,-1.981]},{"width":"524k","l0":65.0,"slope":-0.48,"icpt":0.191,"spec":[0.0,-0.052,-0.146,-0.162,-0.192,-0.213,-0.241,-0.26,-0.279,-0.285,-0.313,-0.342,-0.371,-0.391,-0.437,-0.463,-0.499,-0.53,-0.557,-0.592,-0.627,-0.657,-0.687,-0.716,-0.738,-0.763,-0.787,-0.81,-0.832,-0.854,-0.875,-0.896,-0.919,-0.941,-0.963,-0.986,-1.01,-1.037,-1.065,-1.096,-1.13,-1.165,-1.205,-1.248,-1.296,-1.351,-1.42,-1.516]},{"width":"262k","l0":67.0,"slope":-0.485,"icpt":0.143,"spec":[0.0,-0.086,-0.168,-0.193,-0.25,-0.258,-0.266,-0.304,-0.32,-0.325,-0.35,-0.396,-0.422,-0.439,-0.491,-0.519,-0.554,-0.588,-0.622,-0.652,-0.686,-0.715,-0.746,-0.774,-0.795,-0.821,-0.844,-0.867,-0.891,-0.914,-0.936,-0.957,-0.981,-1.005,-1.028,-1.053,-1.081,-1.11,-1.142,-1.176,-1.212,-1.25,-1.292,-1.337,-1.387,-1.447,-1.52,-1.624]},{"width":"131k","l0":70.1,"slope":-0.496,"icpt":0.177,"spec":[0.0,-0.063,-0.143,-0.175,-0.205,-0.223,-0.226,-0.277,-0.285,-0.3,-0.327,-0.369,-0.398,-0.425,-0.47,-0.501,-0.532,-0.571,-0.602,-0.643,-0.672,-0.703,-0.737,-0.76,-0.784,-0.81,-0.832,-0.857,-0.879,-0.902,-0.925,-0.948,-0.972,-0.996,-1.023,-1.05,-1.079,-1.109,-1.142,-1.177,-1.214,-1.253,-1.295,-1.341,-1.393,-1.455,-1.53,-1.639]},{"width":"1m","l0":73.0,"slope":-0.468,"icpt":0.225,"spec":[0.0,-0.027,-0.111,-0.113,-0.157,-0.169,-0.204,-0.223,-0.233,-0.245,-0.276,-0.3,-0.329,-0.347,-0.387,-0.408,-0.446,-0.474,-0.497,-0.541,-0.57,-0.598,-0.631,-0.658,-0.682,-0.706,-0.73,-0.751,-0.773,-0.795,-0.817,-0.837,-0.86,-0.88,-0.901,-0.923,-0.945,-0.969,-0.994,-1.021,-1.051,-1.084,-1.12,-1.16,-1.205,-1.256,-1.321,-1.409]},{"width":"65k","l0":75.9,"slope":-0.468,"icpt":0.086,"spec":[0.0,-0.097,-0.205,-0.238,-0.266,-0.287,-0.307,-0.33,-0.347,-0.379,-0.404,-0.436,-0.448,-0.489,-0.525,-0.548,-0.587,-0.621,-0.65,-0.684,-0.716,-0.745,-0.771,-0.796,-0.823,-0.845,-0.868,-0.889,-0.915,-0.936,-0.96,-0.984,-1.01,-1.035,-1.063,-1.092,-1.122,-1.154,-1.187,-1.221,-1.258,-1.298,-1.34,-1.387,-1.44,-1.502,-1.58,-1.692],"li":true},{"width":"32k","l0":79.6,"slope":-0.446,"icpt":0.096,"spec":[0.0,-0.071,-0.171,-0.21,-0.234,-0.264,-0.285,-0.305,-0.326,-0.356,-0.379,-0.402,-0.423,-0.448,-0.482,-0.507,-0.546,-0.577,-0.605,-0.633,-0.667,-0.693,-0.713,-0.743,-0.766,-0.792,-0.812,-0.835,-0.859,-0.882,-0.908,-0.932,-0.96,-0.986,-1.015,-1.045,-1.076,-1.108,-1.142,-1.176,-1.212,-1.253,-1.295,-1.343,-1.397,-1.461,-1.542,-1.66]},{"width":"16k","l0":84.3,"slope":-0.42,"icpt":0.11,"spec":[0.0,-0.065,-0.149,-0.181,-0.21,-0.229,-0.252,-0.268,-0.279,-0.319,-0.343,-0.357,-0.383,-0.412,-0.437,-0.456,-0.491,-0.518,-0.546,-0.579,-0.604,-0.631,-0.652,-0.676,-0.698,-0.721,-0.747,-0.767,-0.793,-0.816,-0.843,-0.868,-0.896,-0.923,-0.952,-0.982,-1.013,-1.045,-1.078,-1.113,-1.15,-1.191,-1.236,-1.286,-1.343,-1.411,-1.499,-1.628]},{"width":"131k","l0":135.1,"slope":-0.378,"icpt":0.092,"spec":[0.0,-0.105,-0.131,-0.149,-0.173,-0.2,-0.235,-0.259,-0.268,-0.27,-0.296,-0.335,-0.348,-0.376,-0.393,-0.423,-0.452,-0.481,-0.501,-0.532,-0.556,-0.58,-0.596,-0.618,-0.638,-0.656,-0.676,-0.695,-0.716,-0.737,-0.757,-0.778,-0.801,-0.824,-0.849,-0.875,-0.903,-0.933,-0.964,-0.995,-1.03,-1.068,-1.108,-1.152,-1.203,-1.263,-1.339,-1.447]},{"width":"65k","l0":142.1,"slope":-0.374,"icpt":0.084,"spec":[0.0,-0.083,-0.132,-0.142,-0.2,-0.222,-0.253,-0.259,-0.27,-0.291,-0.309,-0.33,-0.346,-0.38,-0.406,-0.428,-0.451,-0.479,-0.497,-0.529,-0.553,-0.578,-0.596,-0.618,-0.637,-0.658,-0.677,-0.696,-0.717,-0.738,-0.759,-0.781,-0.804,-0.828,-0.853,-0.879,-0.906,-0.935,-0.964,-0.996,-1.03,-1.066,-1.105,-1.149,-1.199,-1.259,-1.335,-1.445]},{"width":"32k","l0":158.7,"slope":-0.358,"icpt":0.094,"spec":[0.0,-0.023,-0.127,-0.15,-0.159,-0.19,-0.229,-0.239,-0.254,-0.264,-0.286,-0.306,-0.326,-0.349,-0.381,-0.398,-0.421,-0.441,-0.466,-0.493,-0.515,-0.534,-0.556,-0.577,-0.594,-0.614,-0.636,-0.655,-0.676,-0.696,-0.717,-0.739,-0.762,-0.786,-0.81,-0.834,-0.86,-0.887,-0.916,-0.946,-0.979,-1.014,-1.052,-1.096,-1.145,-1.205,-1.282,-1.394]},{"width":"16k","l0":181.3,"slope":-0.322,"icpt":0.066,"spec":[0.0,-0.075,-0.14,-0.163,-0.165,-0.2,-0.22,-0.241,-0.257,-0.264,-0.287,-0.301,-0.318,-0.329,-0.35,-0.379,-0.401,-0.422,-0.441,-0.458,-0.479,-0.497,-0.516,-0.533,-0.551,-0.572,-0.59,-0.61,-0.629,-0.65,-0.672,-0.694,-0.716,-0.739,-0.763,-0.788,-0.813,-0.839,-0.868,-0.899,-0.931,-0.967,-1.007,-1.053,-1.105,-1.167,-1.246,-1.362]},{"width":"131k","l0":270.4,"slope":-0.284,"icpt":0.104,"spec":[0.0,-0.032,-0.045,-0.124,-0.131,-0.137,-0.142,-0.161,-0.178,-0.187,-0.201,-0.219,-0.235,-0.24,-0.267,-0.291,-0.306,-0.32,-0.336,-0.361,-0.376,-0.393,-0.408,-0.426,-0.442,-0.458,-0.475,-0.49,-0.508,-0.525,-0.544,-0.564,-0.584,-0.605,-0.627,-0.651,-0.675,-0.702,-0.729,-0.758,-0.79,-0.824,-0.862,-0.906,-0.956,-1.017,-1.091,-1.202]},{"width":"65k","l0":302.8,"slope":-0.279,"icpt":0.056,"spec":[0.0,-0.045,-0.099,-0.17,-0.173,-0.191,-0.194,-0.208,-0.229,-0.233,-0.249,-0.265,-0.282,-0.289,-0.306,-0.329,-0.35,-0.363,-0.376,-0.401,-0.411,-0.43,-0.448,-0.462,-0.476,-0.497,-0.513,-0.529,-0.546,-0.564,-0.583,-0.601,-0.622,-0.642,-0.664,-0.687,-0.71,-0.736,-0.763,-0.792,-0.823,-0.857,-0.896,-0.941,-0.992,-1.056,-1.137,-1.264]},{"width":"32k","l0":366.4,"slope":-0.258,"icpt":0.019,"spec":[0.0,-0.071,-0.117,-0.16,-0.208,-0.216,-0.223,-0.24,-0.244,-0.256,-0.274,-0.285,-0.294,-0.302,-0.32,-0.34,-0.354,-0.374,-0.384,-0.398,-0.411,-0.427,-0.441,-0.456,-0.472,-0.49,-0.507,-0.526,-0.545,-0.562,-0.582,-0.602,-0.623,-0.643,-0.666,-0.688,-0.712,-0.737,-0.765,-0.794,-0.826,-0.861,-0.901,-0.948,-1.003,-1.069,-1.154,-1.297]},{"width":"16k","l0":443.8,"slope":-0.242,"icpt":0.075,"spec":[0.0,-0.024,-0.083,-0.119,-0.129,-0.141,-0.146,-0.163,-0.18,-0.192,-0.201,-0.214,-0.232,-0.241,-0.25,-0.262,-0.274,-0.286,-0.296,-0.315,-0.327,-0.341,-0.354,-0.371,-0.385,-0.405,-0.42,-0.439,-0.457,-0.476,-0.496,-0.516,-0.537,-0.56,-0.584,-0.609,-0.635,-0.664,-0.695,-0.728,-0.764,-0.802,-0.845,-0.895,-0.951,-1.017,-1.101,-1.213]}],"ranks":[1,2,3,4,5,6,7,8,9,10,12,14,16,18,21,24,28,32,36,42,48,55,63,73,83,96,110,126,145,166,191,219,252,289,332,381,437,502,577,662,760,873,1002,1151,1321,1517,1742,2000],"sigma_slope":-0.883,"fit":{"a":-1.086,"b":0.099,"r2":0.984}},"layers":[{"layer":0,"R":{"all":[0.4103,0.7768],"fir":[0.4102,0.7767],"rare":0.003},"Z":{"all":[0.8701,1.0922],"fir":[0.8352,1.0133],"rare":0.278}},{"layer":3,"R":{"all":[0.6174,0.7778],"fir":[0.6233,0.7812],"rare":0.039},"Z":{"all":[0.8998,1.054],"fir":[0.813,0.9136],"rare":0.387}},{"layer":6,"R":{"all":[0.6817,0.8231],"fir":[0.7024,0.8372],"rare":0.105},"Z":{"all":[0.913,1.0625],"fir":[0.8286,0.9219],"rare":0.398}},{"layer":9,"R":{"all":[0.6408,0.8796],"fir":[0.6605,0.8892],"rare":0.11},"Z":{"all":[0.9202,1.1336],"fir":[0.7849,0.9473],"rare":0.401}},{"layer":13,"R":{"all":[0.6052,0.9736],"fir":[0.6333,0.9936],"rare":0.155},"Z":{"all":[0.9007,1.2087],"fir":[0.7288,0.9699],"rare":0.403}},{"layer":17,"R":{"all":[0.5315,0.8846],"fir":[0.5508,0.8945],"rare":0.137},"Z":{"all":[0.8526,1.1822],"fir":[0.6918,0.9663],"rare":0.398}},{"layer":21,"R":{"all":[0.4737,0.7947],"fir":[0.4838,0.7983],"rare":0.103},"Z":{"all":[0.9179,1.157],"fir":[0.7397,0.9578],"rare":0.391}},{"layer":24,"R":{"all":[0.4307,0.8086],"fir":[0.4411,0.8148],"rare":0.111},"Z":{"all":[0.9212,1.1834],"fir":[0.7301,0.959],"rare":0.397}}],"matched":[{"layer":0,"Z":{"all":[0.8701,1.0922],"fir":[0.8352,1.0133],"rare":0.278},"N":{"all":[0.7241,1.0046],"fir":[0.7351,0.9775],"rare":0.312},"R":{"all":[0.4103,0.7768],"fir":[0.4102,0.7767],"rare":0.003}},{"layer":13,"Z":{"all":[0.9007,1.2087],"fir":[0.7288,0.9699],"rare":0.403},"N":{"all":[0.7217,1.0674],"fir":[0.7449,0.9331],"rare":0.587},"R":{"all":[0.6052,0.9736],"fir":[0.6333,0.9936],"rare":0.155}}],"ladder":[{"key":"embT","trained":true,"pair":"emb","Z":{"all":[0.8341,1.0059],"fir":[0.8357,1.005],"rare":0.012},"N":{"all":[0.6693,0.9356],"fir":[0.7012,0.9464],"rare":0.178},"R":{"all":[0.3521,0.7193],"fir":[0.353,0.72],"rare":0.004}},{"key":"embR","trained":false,"pair":"emb","Z":{"all":[0.8192,1.0335],"fir":[0.7445,0.9517],"rare":0.264},"N":{"all":[0.6651,0.9362],"fir":[0.6397,0.8964],"rare":0.388},"R":{"all":[0.2484,0.6167],"fir":[0.2484,0.6167],"rare":0.0}},{"key":"L0","trained":true,"pair":"blk","Z":{"all":[0.8701,1.0922],"fir":[0.8352,1.0133],"rare":0.278},"N":{"all":[0.7241,1.0046],"fir":[0.7351,0.9775],"rare":0.312},"R":{"all":[0.4103,0.7768],"fir":[0.4102,0.7767],"rare":0.003}},{"key":"randL0","trained":false,"pair":"blk","Z":{"all":[0.9788,1.2242],"fir":[0.705,0.9473],"rare":0.405},"N":{"all":[0.918,1.1776],"fir":[0.9123,1.0684],"rare":0.395},"R":{"all":[0.4399,0.8519],"fir":[0.4405,0.8526],"rare":0.005}}]}</script>
+<script>
+(() => {
+'use strict';
+const D = JSON.parse(document.getElementById('post-data').textContent);
+if (!D.l0) return;
+const NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const T = (parent, x, y, str, cls, anchor) => { const t = S('text', { x, y, class: cls || 't-tick' }, parent); if (anchor) t.setAttribute('text-anchor', anchor); t.textContent = str; return t; };
+const H = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+const f2 = v => { const s = Math.abs(v).toFixed(2); return (v < 0 && s !== '0.00' ? '−' : '') + s; };
+const pct = v => Math.round(v * 100) + '%';
+const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+
+// one set of numbers that glides to a new target; the chart repaints on every frame
+function animator(initial) {
+  let cur = initial.slice(), raf = 0, paint = () => {};
+  return {
+    setPaint(p) { paint = p; },
+    repaint() { paint(cur); },
+    to(target, ms) {
+      cancelAnimationFrame(raf);
+      if (reduce || ms === 0) { cur = target.slice(); paint(cur); return; }
+      const from = cur.slice(), t0 = performance.now(), dur = ms || 460;
+      const step = now => { const k = Math.min(1, (now - t0) / dur), e = ease(k); cur = from.map((v, i) => v + (target[i] - v) * e); paint(cur); if (k < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    },
+  };
+}
+// charts are drawn at the container's real width, so text keeps its size on a phone
+function mount(id, build) {
+  const box = document.getElementById(id); let w = 0;
+  const go = () => { const nw = Math.floor(box.getBoundingClientRect().width); if (nw > 0 && nw !== w) { w = nw; box.textContent = ''; build(box, w); } };
+  new ResizeObserver(go).observe(box); go();
+}
+const tip = H('div', 'tip', null, document.body); tip.hidden = true;
+function showTip(ev, title, rows) {
+  tip.textContent = '';
+  H('div', 'tip-h', title, tip);
+  rows.forEach(r => { const row = H('div', 'tip-r', null, tip); if (r.color) H('span', 'tip-k', null, row).style.background = r.color; H('b', null, r.value, row); H('span', null, ' ' + r.label, row); });
+  tip.hidden = false;
+  const pad = 14, bw = tip.offsetWidth, bh = tip.offsetHeight;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + bw > innerWidth - 8) x = ev.clientX - bw - pad;
+  if (y + bh > innerHeight - 8) y = ev.clientY - bh - pad;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+const hideTip = () => { tip.hidden = true; };
+function segmented(parent, label, options, value, onChange) {
+  const wrap = H('div', 'ctl', null, parent); H('span', 'ctl-l', label, wrap);
+  const seg = H('div', 'seg', null, wrap); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', label);
+  const btns = options.map(o => { const b = H('button', null, o.label, seg); b.type = 'button'; b.setAttribute('aria-pressed', String(o.value === value)); b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); onChange(o.value); }); return b; });
+}
+function table(id, head, rows) {
+  const t = H('table', null, null, document.getElementById(id)), tr = H('tr', null, null, H('thead', null, null, t));
+  head.forEach(h => H('th', null, h, tr));
+  const tb = H('tbody', null, null, t);
+  rows.forEach(r => { const row = H('tr', null, null, tb); r.forEach((c, i) => H(i ? 'td' : 'th', null, c, row)); });
+}
+const MODES = [{ value: 'all', label: 'All latents that fire' }, { value: 'fir', label: 'Without rarely firing' }];
+const WINS = [{ value: 0, label: 'Ranks 31–450' }, { value: 1, label: 'Ranks 101–1000' }];
+const pair = a => f2(a[0]) + ' / ' + f2(a[1]);
+
+// ------------------------------------------------------------------ Figure 1
+(function hero() {
+  const L = D.l0, saes = L.saes, n = saes.length, li = saes.findIndex(s => s.li);
+  const bin = w => (w === '16k' || w === '32k') ? 1 : (w === '65k' || w === '131k') ? 2 : 3;
+  const slider = document.getElementById('hero-slider'), out = document.getElementById('hero-out');
+  slider.max = n - 1;
+  const pack = s => s.spec.concat([s.slope, s.icpt]);
+  let sel = li, paintSel = () => {};
+  const anim = animator(pack(saes[sel]));
+  function select(i, ms) {
+    if (i === sel && ms !== 0) return;
+    sel = i; slider.value = i;
+    const s = saes[i];
+    out.textContent = 'L₀ ' + s.l0 + ' · ' + s.width + ' latents · slope ' + f2(s.slope);
+    paintSel(); anim.to(pack(s), ms === 0 ? 0 : 340);
+  }
+  slider.addEventListener('input', () => select(+slider.value));
+  mount('plot-hero', (box, w) => {
+    const two = w >= 720, gap = 36;
+    const lw = two ? Math.round((w - gap) * 0.57) : w, rw = two ? w - gap - lw : w;
+    const lh = two ? 390 : 340, rh = two ? 390 : 300, h = two ? lh : lh + rh + 22;
+    const svg = S('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': 'Left: spectrum slope against active latents per token for 28 sparse autoencoders at layer 12; the slope rises along a straight line. Right: the eigenvalue spectrum of the selected autoencoder.' }, box);
+    // left panel: slope against L0
+    const m = { l: 44, r: 12, t: 32, b: 46 }, px0 = m.l, px1 = lw - m.r, py0 = m.t, py1 = lh - m.b;
+    const xs = lin(Math.log2(10), Math.log2(560), px0, px1), x = v => xs(Math.log2(v)), y = lin(-0.95, -0.15, py1, py0);
+    [-0.8, -0.6, -0.4, -0.2].forEach(v => { S('line', { x1: px0, x2: px1, y1: y(v), y2: y(v), class: 'grid' }, svg); T(svg, px0 - 8, y(v) + 4, f2(v), 't-tick', 'end'); });
+    S('line', { x1: px0, x2: px1, y1: py1, y2: py1, class: 'axis' }, svg);
+    [16, 32, 64, 128, 256].forEach(v => { S('line', { x1: x(v), x2: x(v), y1: py1, y2: py1 + 5, class: 'axis' }, svg); T(svg, x(v), py1 + 20, String(v), 't-tick', 'middle'); });
+    T(svg, (px0 + px1) / 2, lh - 6, 'active latents per token (L₀), log scale', 't-axis', 'middle');
+    T(svg, 0, 14, (lw < 470 ? 'Spectrum slope' : 'Slope of the dictionary’s spectrum') + ', ranks 11–150 (higher is flatter)', 't-axis');
+    S('line', { x1: px0, x2: px1, y1: y(L.sigma_slope), y2: y(L.sigma_slope), class: 'ref' }, svg);
+    T(svg, px0 + 6, y(L.sigma_slope) - 7, 'the activations’ own covariance: ' + f2(L.sigma_slope), 't-note');
+    const fy = v => L.fit.a + L.fit.b * Math.log2(v);
+    S('line', { x1: x(11), y1: y(fy(11)), x2: x(500), y2: y(fy(500)), class: 'fit' }, svg);
+    T(svg, x(12), y(-0.33), '+' + L.fit.b.toFixed(3) + ' per doubling', 't-anno');
+    T(svg, x(12), y(-0.33) + 17, 'R² = ' + L.fit.r2.toFixed(2), 't-note');
+    const P = saes[li], lxp = x(P.l0) + 34, lyp = y(P.slope) + 58;
+    S('line', { x1: x(P.l0) + 7, y1: y(P.slope) + 7, x2: lxp - 4, y2: lyp - 13, class: 'leader' }, svg);
+    T(svg, lxp, lyp, 'the published SAE', 't-lab');
+    saes.forEach(s => S('circle', { cx: x(s.l0), cy: y(s.slope), r: 5, class: 'dot w' + bin(s.width) }, svg));
+    S('circle', { cx: x(P.l0), cy: y(P.slope), r: 9, class: 'pub' }, svg);
+    const ring = S('circle', { r: 12.5, class: 'sel' }, svg);
+    paintSel = () => { ring.setAttribute('cx', x(saes[sel].l0)); ring.setAttribute('cy', y(saes[sel].slope)); };
+    const hit = S('rect', { x: px0 - 12, y: py0 - 12, width: px1 - px0 + 24, height: py1 - py0 + 24, class: 'hit' }, svg);
+    const nearest = ev => { const r = svg.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top; let best = -1, bd = 1e9; saes.forEach((s, i) => { const d = Math.hypot(x(s.l0) - mx, y(s.slope) - my); if (d < bd) { bd = d; best = i; } }); return bd < 46 ? best : -1; };
+    const point = ev => { const i = nearest(ev); if (i < 0) { hideTip(); return; } select(i); const s = saes[i]; showTip(ev, s.li ? 'The published SAE' : 'Gemma Scope SAE, layer 12', [{ value: f2(s.slope), label: 'slope, ranks 11–150' }, { value: String(s.l0), label: 'active latents per token' }, { value: s.width, label: 'latents in the dictionary' }]); };
+    hit.addEventListener('pointermove', point); hit.addEventListener('pointerdown', point); hit.addEventListener('pointerleave', hideTip);
+
+    // right panel: the selected SAE's spectrum
+    const ox = two ? lw + gap : 0, oy = two ? 0 : lh + 22;
+    const q = { l: 46, r: 12, t: 32, b: 46 }, qx0 = ox + q.l, qx1 = ox + rw - q.r, qy0 = oy + q.t, qy1 = oy + rh - q.b;
+    const rx = lin(0, Math.log10(2000), qx0, qx1), ry = lin(-3.45, 0.15, qy1, qy0);
+    const b0 = rx(Math.log10(11)), b1 = rx(Math.log10(150));
+    S('rect', { x: b0, y: qy0, width: b1 - b0, height: qy1 - qy0, class: 'band' }, svg);
+    T(svg, (b0 + b1) / 2, qy1 - 9, 'ranks 11–150', 't-note', 'middle');
+    [[0, '1'], [-1, '10⁻¹'], [-2, '10⁻²'], [-3, '10⁻³']].forEach(a => { S('line', { x1: qx0, x2: qx1, y1: ry(a[0]), y2: ry(a[0]), class: 'grid' }, svg); T(svg, qx0 - 8, ry(a[0]) + 4, a[1], 't-tick', 'end'); });
+    S('line', { x1: qx0, x2: qx1, y1: qy1, y2: qy1, class: 'axis' }, svg);
+    [1, 10, 100, 1000].forEach(v => { const X = rx(Math.log10(v)); S('line', { x1: X, x2: X, y1: qy1, y2: qy1 + 5, class: 'axis' }, svg); T(svg, X, qy1 + 20, String(v), 't-tick', 'middle'); });
+    T(svg, (qx0 + qx1) / 2, oy + rh - 6, 'rank of eigenvalue, log scale', 't-axis', 'middle');
+    const head = T(svg, ox, oy + 14, 'Its spectrum (eigenvalue ÷ largest). Fitted slope ', 't-axis'), big = S('tspan', { class: 't-anno' }, head);
+    const lx = L.ranks.map(k => rx(Math.log10(k)));
+    const pathOf = spec => spec.map((v, j) => (j ? 'L' : 'M') + lx[j].toFixed(1) + ' ' + ry(v).toFixed(1)).join('');
+    [0, n - 1].forEach(i => S('path', { d: pathOf(saes[i].spec), class: 'ghost' }, svg));
+    const line = S('path', { class: 'spec' }, svg), fit = S('line', { class: 'fitline' }, svg);
+    anim.setPaint(c => {
+      const k = c.length - 2, slope = c[k], ic = c[k + 1], a = Math.log10(8), b = Math.log10(210);
+      line.setAttribute('d', pathOf(c.slice(0, k)));
+      fit.setAttribute('x1', rx(a)); fit.setAttribute('y1', ry(ic + slope * a)); fit.setAttribute('x2', rx(b)); fit.setAttribute('y2', ry(ic + slope * b));
+      big.textContent = f2(slope);
+    });
+    anim.repaint(); paintSel();
+  });
+  select(li, 0);
+  table('tbl-hero', ['Dictionary size', 'Active latents per token', 'Slope, ranks 11–150'], saes.map(s => [s.width + (s.li ? ' (published)' : ''), String(s.l0), f2(s.slope)]));
+})();
+
+// ------------------------------------------------------------------ Figure 4
+(function layers() {
+  const Ls = D.layers, st = { mode: 'all', win: 0 };
+  const target = () => Ls.flatMap(d => [d.R[st.mode][st.win], d.Z[st.mode][st.win]]);
+  const anim = animator(target()), med = document.getElementById('layers-med');
+  const update = ms => { const g = Ls.map(d => d.Z[st.mode][st.win] - d.R[st.mode][st.win]).sort((a, b) => a - b); med.textContent = f2((g[3] + g[4]) / 2); anim.to(target(), ms); };
+  const ctl = document.getElementById('ctl-layers');
+  segmented(ctl, 'Latents scored', MODES, st.mode, v => { st.mode = v; update(); });
+  segmented(ctl, 'Range of the spectrum', WINS, st.win, v => { st.win = v; update(); });
+  mount('plot-layers', (box, w) => {
+    const narrow = w < 520, h = 340, m = { l: 40, r: narrow ? 10 : 64, t: 16, b: 46 };
+    const svg = S('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': 'Gamma of the real SAE and of the SAE trained on the equal-variance null at eight layers of Gemma-2-2B.' }, box);
+    const px0 = m.l, px1 = w - m.r, py0 = m.t, py1 = h - m.b, bw = (px1 - px0) / Ls.length;
+    const y = lin(0.3, 1.3, py1, py0), cx = i => px0 + (i + .5) * bw;
+    [0.4, 0.6, 0.8, 1.0, 1.2].forEach(v => { S('line', { x1: px0, x2: px1, y1: y(v), y2: y(v), class: v === 1 ? 'ref' : 'grid' }, svg); T(svg, px0 - 8, y(v) + 4, v.toFixed(1), 't-tick', 'end'); });
+    T(svg, px0 + 4, y(1.3) + 10, 'γ: dictionary slope ÷ covariance slope. At 1 the two are equally steep.', 't-note');
+    Ls.forEach((d, i) => T(svg, cx(i), py1 + 20, String(d.layer), 't-tick', 'middle'));
+    T(svg, (px0 + px1) / 2, h - 6, 'layer of Gemma-2-2B', 't-axis', 'middle');
+    const bars = Ls.map((d, i) => S('rect', { x: cx(i) - 4, width: 8, rx: 4, class: 'gapbar' }, svg));
+    const zs = Ls.map((d, i) => S('circle', { cx: cx(i), r: 5.5, class: 'dot eq' }, svg));
+    const rs = Ls.map((d, i) => S('circle', { cx: cx(i), r: 5.5, class: 'dot real' }, svg));
+    const lz = narrow ? null : T(svg, cx(Ls.length - 1) + 12, 0, 'null', 't-lab'), lr = narrow ? null : T(svg, cx(Ls.length - 1) + 12, 0, 'real', 't-lab');
+    anim.setPaint(c => {
+      Ls.forEach((d, i) => { const R = y(c[2 * i]), Z = y(c[2 * i + 1]); rs[i].setAttribute('cy', R); zs[i].setAttribute('cy', Z); bars[i].setAttribute('y', Math.min(R, Z)); bars[i].setAttribute('height', Math.max(.5, Math.abs(R - Z))); });
+      if (lz) { const k = 2 * (Ls.length - 1); lr.setAttribute('y', y(c[k]) + 4); lz.setAttribute('y', y(c[k + 1]) + 4); }
+    });
+    anim.repaint();
+    Ls.forEach((d, i) => {
+      const hit = S('rect', { x: px0 + i * bw, y: py0, width: bw, height: py1 - py0, class: 'hit' }, svg);
+      hit.addEventListener('pointermove', ev => { const R = d.R[st.mode][st.win], Z = d.Z[st.mode][st.win]; showTip(ev, 'Layer ' + d.layer, [{ color: 'var(--eq)', value: f2(Z), label: 'SAE trained on the null' }, { color: 'var(--real)', value: f2(R), label: 'SAE trained on real activations' }, { value: f2(Z - R), label: 'gap' }, { value: pct(d.Z.rare) + ' / ' + pct(d.R.rare), label: 'of latents rarely fire: null / real' }]); });
+      hit.addEventListener('pointerleave', hideTip);
+    });
+  });
+  update(0);
+  table('tbl-layers', ['Layer', 'Real, all', 'Null, all', 'Real, without rare', 'Null, without rare', 'Rarely firing: real', 'null'], Ls.map(d => [String(d.layer), pair(d.R.all), pair(d.Z.all), pair(d.R.fir), pair(d.Z.fir), pct(d.R.rare), pct(d.Z.rare)]));
+})();
+
+// ------------------------------------------------------------------ Figures 5 and 6
+function rowsChart(key, rows, aria) {
+  const st = { mode: 'all', win: 0 };
+  const target = () => rows.flatMap(r => [r.d.R[st.mode][st.win], r.d.Z[st.mode][st.win], r.d.N[st.mode][st.win]]);
+  const anim = animator(target());
+  const ctl = document.getElementById('ctl-' + key);
+  segmented(ctl, 'Latents scored', MODES, st.mode, v => { st.mode = v; anim.to(target()); });
+  segmented(ctl, 'Range of the spectrum', WINS, st.win, v => { st.win = v; anim.to(target()); });
+  mount('plot-' + key, (box, w) => {
+    const narrow = w < 560, lw = narrow ? 0 : 204, rowH = narrow ? 68 : 54, headH = 28;
+    let yy = 6; const ys = rows.map(r => { if (r.group) yy += headH; const y0 = yy; yy += rowH; return y0; });
+    const h = yy + 46, px0 = lw + 12, px1 = w - 16, x = lin(0.15, 1.3, px0, px1);
+    const svg = S('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': aria }, box);
+    [0.2, 0.4, 0.6, 0.8, 1.0, 1.2].forEach(v => { S('line', { x1: x(v), x2: x(v), y1: 2, y2: yy, class: v === 1 ? 'ref' : 'grid' }, svg); T(svg, x(v), yy + 18, v.toFixed(1), 't-tick', 'middle'); });
+    T(svg, (px0 + px1) / 2, h - 6, 'γ (lower is flatter)', 't-axis', 'middle');
+    const marks = rows.map((r, i) => {
+      const y0 = ys[i], cy = narrow ? y0 + rowH - 20 : y0 + rowH / 2;
+      if (r.group) T(svg, 0, y0 - 10, r.group, 't-group');
+      if (narrow) T(svg, px0 - 6, y0 + 16, r.label + (r.sub ? ' · ' + r.sub : ''), 't-row');
+      else { T(svg, 0, cy + (r.sub ? -2 : 4), r.label, 't-row'); if (r.sub) T(svg, 0, cy + 14, r.sub, 't-sub'); }
+      const bar = S('rect', { y: cy - 7, height: 14, rx: 3, class: 'gapbar' }, svg), val = T(svg, 0, cy - 12, '', 't-val', 'middle');
+      const cz = S('circle', { cy, r: 5.5, class: 'dot eq' }, svg), cn = S('circle', { cy, r: 5.5, class: 'dot vm' }, svg), cr = S('circle', { cy, r: 5.5, class: 'dot real' }, svg);
+      const hit = S('rect', { x: 0, y: y0, width: w, height: rowH, class: 'hit' }, svg);
+      hit.addEventListener('pointermove', ev => { const R = r.d.R[st.mode][st.win], Z = r.d.Z[st.mode][st.win], N = r.d.N[st.mode][st.win]; showTip(ev, r.tip, [{ color: 'var(--real)', value: f2(R), label: 'SAE trained on the data' }, { color: 'var(--eq)', value: f2(Z), label: 'equal-variance null' }, { color: 'var(--vm)', value: f2(N), label: 'variance-matched null' }, { value: f2(N - R), label: 'remainder' }, { value: f2(Z - R), label: 'gap to the equal-variance null' }]); });
+      hit.addEventListener('pointerleave', hideTip);
+      return { bar, val, cz, cn, cr };
+    });
+    anim.setPaint(c => rows.forEach((r, i) => {
+      const R = x(c[3 * i]), Z = x(c[3 * i + 1]), N = x(c[3 * i + 2]), k = marks[i], a = Math.min(R, N), b = Math.max(R, N);
+      k.cr.setAttribute('cx', R); k.cz.setAttribute('cx', Z); k.cn.setAttribute('cx', N);
+      k.bar.setAttribute('x', a); k.bar.setAttribute('width', Math.max(.5, b - a));
+      k.val.setAttribute('x', (a + b) / 2); k.val.textContent = f2(c[3 * i + 2] - c[3 * i]);
+    }));
+    anim.repaint();
+  });
+  table('tbl-' + key, ['', 'Real', 'Equal-variance', 'Variance-matched', 'Real, without rare', 'Equal-variance', 'Variance-matched'], rows.map(r => [r.tip, pair(r.d.R.all), pair(r.d.Z.all), pair(r.d.N.all), pair(r.d.R.fir), pair(r.d.Z.fir), pair(r.d.N.fir)]));
+}
+rowsChart('matched', D.matched.map(d => ({ d, label: 'Layer ' + d.layer, sub: d.layer ? 'middle of the network' : 'after the first block', tip: 'Gemma-2-2B, layer ' + d.layer })),
+  'Gamma of the real SAE and of the SAEs trained on the two nulls at layers 0 and 13.');
+const LAD = {
+  embT: { group: 'Token embeddings', label: 'Gemma’s embeddings', sub: 'trained', tip: 'Gemma’s token embeddings (trained)' },
+  embR: { label: 'A random matrix', sub: 'never trained', tip: 'Random embedding matrix (never trained)' },
+  L0: { group: 'After the first block', label: 'Gemma', sub: 'trained', tip: 'After Gemma’s first block (trained)' },
+  randL0: { label: 'Randomly initialised Gemma', sub: 'never trained', tip: 'After a random Gemma’s first block (never trained)' },
+};
+rowsChart('ladder', D.ladder.map(d => Object.assign({ d }, LAD[d.key])),
+  'Gamma of the three SAEs on trained and untrained sources: token embeddings, and the output of the first block.');
+})();
+</script>
+</body>
+</html>
