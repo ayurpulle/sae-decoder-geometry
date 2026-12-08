@@ -36,7 +36,10 @@ OI = {"black": "#000000", "orange": "#E69F00", "sky": "#56B4E9", "green": "#009E
 COND = {"real": OI["blue"], "gaussian": OI["verm"], "scrambled": OI["green"]}
 CLAB = {"real": "real activations", "gaussian": r"Gaussian $N(\mu,\Sigma)$", "scrambled": "scrambled"}
 WIDTHS = ["16k", "32k", "65k", "131k", "262k", "524k", "1m"]
-WCOL = dict(zip(WIDTHS, plt.get_cmap("viridis")(np.linspace(0.0, 0.88, len(WIDTHS)))))
+# One hue per width, so that lines lying on top of each other stay distinguishable. Neighbouring widths, and the
+# widths whose lines overlap most, get the pairs that are furthest apart for colour-blind readers; the marker
+# shapes repeat the encoding.
+WCOL = dict(zip(WIDTHS, [OI["black"], OI["verm"], OI["blue"], OI["green"], OI["sky"], OI["orange"], OI["purple"]]))
 WMARK = dict(zip(WIDTHS, ["o", "s", "^", "D", "v", "P", "X"]))
 plt.rcParams.update({
     "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
@@ -101,13 +104,17 @@ def fig1():
         p = sorted((l0, sl[PRIMARY]) for wd, l0, sl in pts if wd == width)
         if p:
             x, y = zip(*p)
-            a.plot(x, y, "-", color=WCOL[width], marker=WMARK[width], lw=0.8, ms=3.2, label=f"{width} ({len(p)})")
+            a.plot(x, y, "-", color=WCOL[width], marker=WMARK[width], lw=1.0, ms=4.2, mec="white", mew=0.5,
+                   label=f"{width} ({len(p)})")
     a.axhline(s1m[PRIMARY][12], color=OI["grey"], ls="--", lw=0.8)
     a.text(11, s1m[PRIMARY][12] + 0.02, r"$\Sigma$ slope, layer 12", fontsize=6.5, color="#555555")
     li = [(l0, sl[PRIMARY]) for wd, l0, sl in pts if wd == "65k" and 60 < l0 < 90][0]
-    a.plot([li[0]], [li[1]], "o", ms=8, mfc="none", mec="k", mew=0.8)
-    a.annotate("Li et al.'s SAE", xy=li, xytext=(17, -0.33), fontsize=6.5,
-               arrowprops=dict(arrowstyle="-", lw=0.5))
+    # redraw the circled SAE's own marker on top, so the ring is not read as circling a neighbour
+    a.plot([li[0]], [li[1]], ls="none", color=WCOL["65k"], marker=WMARK["65k"], ms=4.2, mec="white", mew=0.5, zorder=6)
+    a.plot([li[0]], [li[1]], "o", ms=8, mfc="none", mec="k", mew=0.8, zorder=7)
+    # label placed below the lines, so its leader crosses none of them
+    a.annotate("Li et al.'s SAE", xy=li, xytext=(112, -0.52), fontsize=6.5, va="center",
+               arrowprops=dict(arrowstyle="-", lw=0.5, shrinkA=1, shrinkB=4.5))
     a.set_xscale("log", base=2)
     a.set_xticks([16, 32, 64, 128, 256]); a.set_xticklabels(["16", "32", "64", "128", "256"]); a.minorticks_off()
     a.set_xlim(10, 520)

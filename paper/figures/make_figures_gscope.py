@@ -583,7 +583,8 @@ OI = {"black": "#000000", "orange": "#E69F00", "sky": "#56B4E9", "green": "#009E
 WCOLW = {"(3, 50)": OI["sky"], "(10, 150)": OI["blue"], "(30, 450)": OI["orange"], "(100, 1000)": OI["verm"]}
 L0COL = {20: OI["purple"], 40: OI["blue"], 70: OI["green"], 140: OI["orange"]}
 WIDTHS = ["16k", "32k", "65k", "131k", "262k", "524k", "1m"]
-WCOL = dict(zip(WIDTHS, plt.get_cmap("viridis")(np.linspace(0.0, 0.88, len(WIDTHS)))))
+# One hue per width, the same assignment as make_figures_thesisA.py, so a width keeps its colour across figures.
+WCOL = dict(zip(WIDTHS, [OI["black"], OI["verm"], OI["blue"], OI["green"], OI["sky"], OI["orange"], OI["purple"]]))
 WMARK = dict(zip(WIDTHS, ["o", "s", "^", "D", "v", "P", "X"]))
 LI = ["layer_0/width_65k/average_l0_73", "layer_12/width_65k/average_l0_72", "layer_24/width_65k/average_l0_124"]
 
@@ -687,10 +688,12 @@ for j, w in enumerate(WINS):
     for wd in WIDTHS:
         pts = sorted((row["l0"], row["gamma"][w] * s200[w]) for row in rows if row["width"] == wd)
         if pts:
-            ax.plot([p[0] for p in pts], [p[1] for p in pts], marker=WMARK[wd], color=WCOL[wd], ms=2.6, lw=0.7,
-                    label=wd)
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], marker=WMARK[wd], color=WCOL[wd], ms=3.6, lw=0.8,
+                    mec="white", mew=0.3, label=wd)
     xx = np.array([10, 500])
-    ax.plot(xx, l12[w]["slope_a"] + l12[w]["slope_b_per_doubling"] * np.log2(xx), "k--", lw=0.6)
+    # the fit is grey, so it is not read as the black 16k line
+    ax.plot(xx, l12[w]["slope_a"] + l12[w]["slope_b_per_doubling"] * np.log2(xx), "--", color="#666666", lw=0.6,
+            zorder=1)
     log2_axis(ax, [16, 64, 256])
     ax.set_xlabel("L0 (measured, log scale)")
     ax.set_ylim(-0.82, -0.15)
