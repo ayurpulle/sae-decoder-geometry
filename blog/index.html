@@ -187,13 +187,21 @@ footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rule);
   <details class="nums"><summary>Show the numbers</summary><div class="tbl" id="tbl-hero"></div></details>
 </figure>
 
-<!-- Opening paragraphs go here. -->
+<p>A <a href="https://transformer-circuits.pub/2023/monosemantic-features">widely held hope</a> in interpretability is that we can take a language model’s activations apart into the concepts it is using. The best known tool for this is the sparse autoencoder, or SAE: a small network trained to rewrite each activation as a sum of a few directions, chosen from a large dictionary that it learns for itself. That is, instead of a few thousand numbers that mean nothing to us, we get a short list of dictionary entries that are switched on, and the idea is that each entry stands for something the model is representing. It would be useful, you could imagine, if the dictionary as a whole also told us how the model organises what it knows, so that the shape of the dictionary was a map of the model’s concepts. Unfortunately, it is not that simple.</p>
+
+<p>The best known result of this kind is a power law. <a href="https://arxiv.org/abs/2410.19750">Li and colleagues</a> looked at the dictionaries of SAEs trained on Gemma-2-2B (the <a href="https://arxiv.org/abs/2408.05147">Gemma Scope</a> SAEs) and found that their directions are spread over the space very unevenly, in a way that follows a power law, and that the unevenness is greatest in the middle layers of the network. The natural reading is that the middle of the model organises its features differently from the two ends, and that one number, the slope of the power law, measures it. The first assumption we make when reading it that way is that the number belongs to the model. In my opinion there is no a priori reason to believe that, the dictionary was not found in the model, it was learned by a second network that we trained and configured ourselves. Thus, we turn our attention to the tool.</p>
+
+<p><b>What this post asks.</b> Whilst looking at this result, I wondered how much of the slope belongs to the model and how much to the instrument we used to look at it. There are, as far as I can see, three places the shape of a dictionary can come from: how the model organises its features, the plain statistics of its activations, and the way the SAE was trained. Only the first is a fact about what the model has learned. The figure above is the short version of the answer for the third: every dot is an SAE trained on the same layer of the same model, and the slope goes wherever the SAE’s sparsity takes it. The rest of the post takes the second seriously, by building data that has the statistics and nothing else, and then asks the question I should probably have asked first, which is whether the part I could not explain needs a trained model at all. It does not. That is the result here.</p>
+
+<!-- The origin of the idea (where it first came up) could go here. -->
 
 <section id="s1">
 <span class="kicker">1</span>
 <h2>A power law in an SAE’s dictionary looks like a fact about the model</h2>
 
-<!-- Section 1 text goes here. -->
+<p>I will keep this as a high-level overview, so I will not go into the weeds of how SAEs are trained unless necessary, but some vocabulary is needed. At each layer, a language model’s internal state for one token is a vector of a few thousand numbers (2,304 of them in Gemma-2-2B). An SAE rewrites that vector as a sum of a few directions from its dictionary. Each dictionary entry is called a latent, a latent has a direction, and on any given token it is either switched on or, far more often, not. Whoever trains the SAE chooses two things: how many latents the dictionary has (from sixteen thousand to a million in Gemma Scope), and how sparse the code is, that is, how many latents are switched on for a typical token. The second is written L<sub>0</sub>, and it is the one to keep an eye on.</p>
+
+<p>As a primer for what ‘the shape of a dictionary’ means, imagine yourself standing in the middle of a large room with a few thousand arrows, firing them one by one into the walls, the floor and the ceiling. If you fire them every which way, they end up spread evenly around you, and whichever way you turn you see about as many arrows as any other. If you have a favourite wall, most of them end up there, with a few stragglers elsewhere. Now ask how much of the cloud of arrows lies along each direction of the room, and sort the directions from the most crowded to the least. That sorted list is the spectrum. In the even room it is flat, every direction has its fair share, and in the favourite-wall room it starts high and falls away quickly. A dictionary is the same thing with latents for arrows, except that the room has 2,304 dimensions (I cannot picture it either).</p>
 
 <figure id="fig-sae">
   <span class="fig-n">Fig. 2</span>
@@ -218,21 +226,31 @@ footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rule);
   <figcaption>The slope of that line says how unevenly the dictionary spreads its directions over the space. A steep slope means most directions crowd into a few dimensions. A flat one means they are spread evenly, as random directions would be.</figcaption>
 </figure>
 
-<!-- More text for section 1 can go here. -->
+<p>Plot that sorted list on logarithmic axes and, for an SAE’s dictionary, you get something close to a straight line, which is what a power law is. The slope of the line says how quickly the spectrum falls. Li and colleagues found a slope of −0.47 at layer 12 of Gemma-2-2B, steeper than at either end of the network, and a <a href="https://arxiv.org/abs/2505.00190">later replication</a> on a different kind of SAE found slopes of −0.54 to −0.72. The authors left the origin of the power law open.</p>
+
+<p>Ok, you may ask, this is important if you collect dictionaries, but why should anyone else care about the slope of a line? Because results in interpretability increasingly arrive as geometry. Features lie on a manifold, concepts form clusters, a dictionary has a particular spectrum. If we are going to lean on results like these to say what a model has learned, and a safety case built on interpretability would have to, then we need to know which part of the geometry belongs to the model and which part belongs to the thing we looked through. The slope is a good place to practise, because it is one number.</p>
 </section>
 
 <section id="s2">
 <span class="kicker">2</span>
 <h2>Its slope moves with the SAE’s hyperparameters as much as with the layer</h2>
 
-<!-- Section 2 text goes here. -->
+<p>If the slope were a property of the layer, every SAE trained on that layer should agree on it. Gemma Scope has 28 SAEs for layer 12, and they do not agree (this is the figure at the top of the post). The slope climbs steadily as the SAE gets less sparse, by 0.099 for every doubling of L<sub>0</sub>, from −0.73 for the sparsest SAE, with about 12 latents switched on per token, to −0.24 for the least sparse, with about 444. The size of the dictionary matters much less. SAEs whose dictionaries differ sixty-fold in size but have the same sparsity differ in slope by 0.05 to 0.06.</p>
+
+<p>For scale, the differences between layers in the original comparison are a little over 0.2. Two SAEs trained on the same layer can differ by more than twice that. The profile across layers moves too. With every SAE set to 40 active latents, the middle of the network is 0.23 steeper than layer 0, and at 140 active latents the dip is 0.06. The SAEs in the original comparison were not equally sparse either, which accounts for about a quarter of its contrast between layers 12 and 24. (A <a href="https://simplex.pub/character-counts/">recent case study from Simplex</a> meets the same asymmetry from another direction: the way SAE latents tile a feature manifold is stable across dictionary size and changes with sparsity.)</p>
+
+<p>None of this says the published number was wrong, that SAE sits on the line with all the others. It says that the slope behaves like a setting on the instrument at least as much as a reading of the model, and that a slope, or a profile of slopes across layers, means little until you know the sparsity at which it was measured. Everything below compares SAEs trained with the same settings.</p>
 </section>
 
 <section id="s3">
 <span class="kicker">3</span>
 <h2>So compare against data with nothing to find</h2>
 
-<!-- Section 3 text goes here. -->
+<p>Fixing the settings still leaves a question, which is what a slope of −0.47 should be compared with. The activations themselves are far from evenly spread. They vary a great deal along some directions and hardly at all along others, and this pattern (their covariance, which I will call Σ) has a power-law spectrum of its own, steepest in the middle of the network too. An SAE trained on anything with that pattern will pick up some of its shape, whether or not there are any features in it. So to see what the model adds, I need data with the same pattern and nothing else, and I need to train the same SAE on it. This is the logic of a placebo. You do not learn much from how patients do on the drug, you learn from how they do compared with patients on the sugar pill.</p>
+
+<p>The obvious sugar pill is random noise with the same covariance, and it fails for an instructive reason. Noise of that kind cannot be written as a sum of a few directions, so the SAE leaves 52 to 60 percent of the variance unexplained, against 11 to 29 percent on real activations. The two SAEs are then doing different jobs, and any difference between their dictionaries could come from that alone.</p>
+
+<p>So I built sparse synthetic data. Each sample is a sum of about 16 directions chosen at random from a fixed set of 8,192 random directions, which I call synthetic features, and the set is constructed so that the data’s covariance comes out as exactly Σ. A share of dense noise is then mixed in and tuned until the SAE trained on the result leaves the same fraction of variance unexplained as the SAE trained on real activations does. I call such a source a null. It matches the real data in covariance and in how hard it is to reconstruct, and it has no learned features, because its directions are random.</p>
 
 <figure id="fig-nulls">
   <span class="fig-n">Fig. 3</span>
@@ -260,14 +278,20 @@ footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rule);
   <p class="shared">All three SAEs have 16,384 latents with 40 active per token, and all three leave the same fraction of variance unexplained. The colours are used for these three throughout.</p>
 </figure>
 
-<!-- More text for section 3 can go here. -->
+<p>To compare across layers I divide each dictionary’s slope by the slope of Σ over the same stretch of the spectrum, and call the ratio γ. A γ of 1 means the dictionary is exactly as steep as the data it was trained on, and a smaller γ means it is flatter. I read γ mainly in two stretches, ranks 31 to 450 and ranks 101 to 1000, which lie past the first few dominant directions (if there is a law about how a model organises its features, it should still hold out here, where no single direction dominates).</p>
+
+<p>There is one fixed point worth knowing. In the simplest null, where every synthetic feature is equally strong, the set of synthetic features has a γ of exactly 1, by a short piece of algebra. So whatever else the SAE trained on it reads is the SAE’s doing. I call this one the equal-variance null.</p>
+
+<p>Before each experiment I wrote down the rule that would decide its outcome, and what I expected to happen. Many of those predictions failed, which I am told builds character, and the <a href="https://github.com/ayurpulle/sae-decoder-geometry/blob/master/paper/build/thesisA.pdf">paper</a> lists all of them.</p>
 </section>
 
 <section id="s4">
 <span class="kicker">4</span>
 <h2>Real dictionaries are flatter than the null, and about half of that is latents that almost never fire</h2>
 
-<!-- Section 4 text goes here. -->
+<p>Across eight layers of Gemma-2-2B, the SAE trained on the equal-variance null stays about as steep as the data, with γ between 0.88 and 1.16. The SAE trained on real activations reads between 0.38 and 0.86. Real dictionaries are flatter at every layer, and under every variation of the null that I tried. That is, the sugar pill leaves the dictionary looking like the data, and the real thing does not.</p>
+
+<p>That looked like the result, and I would have been happy to stop there. Unfortunately, I checked which latents were being measured. A dictionary’s spectrum counts every latent once, however rarely it is used. In the null’s SAE, up to 40 percent of the latents that fire at all fire on fewer than one token in ten thousand, where in the real SAE the share is at most 16 percent. These barely used directions form a steep cloud of their own, and they were sitting in the comparison.</p>
 
 <figure id="fig-layers">
   <span class="fig-n">Fig. 4</span>
@@ -284,14 +308,16 @@ footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rule);
   <details class="nums"><summary>Show the numbers</summary><div class="tbl" id="tbl-layers"></div></details>
 </figure>
 
-<!-- More text for section 4 can go here. -->
+<p>With those latents left out of both SAEs, the gap shrinks at every layer. At the median layer about half of it is left in ranks 31 to 450, and about a third in ranks 101 to 1000. Real dictionaries are still flatter at all eight layers in the first stretch and at seven in the second (the exception is layer 13, where nothing is left).</p>
+
+<p>So the claim survives at about half its size, and the half that went was carried by latents the SAE almost never uses. Had I not looked, I would have reported all of it as a difference between real and synthetic data.</p>
 </section>
 
 <section id="s5">
 <span class="kicker">5</span>
 <h2>Matching the null to the real SAE’s variance distribution does not settle it</h2>
 
-<!-- Section 5 text goes here. -->
+<p>The equal-variance null is a strict sugar pill, and in one respect an unfair one. Real SAEs do not use their latents equally. A few latents carry a great deal of the variance and most carry very little (at layer 13, the top one percent carry 35 percent of it). That matters for shape, because of a constraint from linear algebra: if a set of directions has to reproduce the covariance Σ, and some of them are far stronger than others, the strong ones are forced towards the directions along which the data varies most, and that flattens the cloud as a whole. So I built a second null, whose synthetic features are given the same spread of strengths as the real SAE’s latents. I call it the variance-matched null.</p>
 
 <figure id="fig-matched">
   <span class="fig-n">Fig. 5</span>
@@ -308,14 +334,20 @@ footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rule);
   <details class="nums"><summary>Show the numbers</summary><div class="tbl" id="tbl-matched"></div></details>
 </figure>
 
-<!-- More text for section 5 can go here. -->
+<p>At layer 13 this looked like progress. Scored on every latent, the variance-matched null’s SAE moves about half of the way from the equal-variance one to the real one, and the result repeats across three training runs. Then leave out the rarely firing latents, as before. The two nulls’ SAEs now read almost the same, so matching the variances closes none of the gap, and what it had closed was a difference between the two nulls’ rarely firing latents. The size of what is left is not stable either. Across versions of the null that all pass the same calibration, the unexplained part at layer 13 runs from 0.04 to 0.29.</p>
+
+<p>At layer 0 the result holds up better and explains less. Matching the variances closes about 30 percent of the gap and leaves about 0.3 unexplained, and that remainder does not depend on the rarely firing latents. I then tried the strongest version of the idea that I could think of, a synthetic dictionary whose strong features are tied to the data’s main directions so tightly that the dictionary itself is as flat as the real one. In ranks 31 to 450 the SAE trained on it came out no flatter (0.73 against 0.74). It did not inherit the structure it was handed. In ranks 101 to 1000 it did close somewhere between half and nearly all of what was left, depending on how it is scored.</p>
+
+<p>There is a further problem with the experiment itself. The SAEs trained on either null end up with their variance more concentrated in a few latents than the real SAE’s, so I never did get an SAE with the real spread of strengths. The experiment changes what goes in, and I cannot say it changed the thing I meant it to change.</p>
 </section>
 
 <section id="s6">
 <span class="kicker">6</span>
 <h2>A randomly initialised model leaves the same gap</h2>
 
-<!-- Section 6 text goes here. -->
+<p>That leaves a remainder. Real dictionaries are flatter than either null predicts, by about 0.3 at layer 0, and it is tempting to call this the part the model learned. There is a direct way to test that, which is to run the whole comparison where nothing has been learned (this follows <a href="https://arxiv.org/abs/2501.17727">Heap and colleagues</a>, who showed that SAEs trained on randomly initialised transformers score like trained ones on standard interpretability measures).</p>
+
+<p>I did it twice. The first pair is Gemma’s token embeddings and a random matrix of the same shape. The second pair is the output of Gemma’s first block and the output of the first block of a Gemma that was randomly initialised and never trained. For each of the four I measured Σ, built both nulls, trained all three SAEs and computed the remainder. The rule was that the remainder persists without training if the untrained one is at least 70 percent of the trained one in both stretches of the spectrum.</p>
 
 <figure id="fig-ladder">
   <span class="fig-n">Fig. 6</span>
@@ -332,14 +364,26 @@ footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rule);
   <details class="nums"><summary>Show the numbers</summary><div class="tbl" id="tbl-ladder"></div></details>
 </figure>
 
-<!-- More text for section 6 can go here. -->
+<p>It persists in both pairs, and in both the untrained remainder is the larger one. In ranks 31 to 450 it is 0.42 for random embeddings against 0.32 for Gemma’s, and 0.48 after a random first block against 0.31 after the trained one. Leaving out the rarely firing latents does not change the verdict.</p>
+
+<p>The two pairs are not equally firm. The embedding result held under every check I made afterwards. The first-block result is weaker in ranks 101 to 1000, where it depends on which null is used and on where the line for ‘rarely firing’ is drawn. The two pairs are also not independent, since about half of the variance after a random model’s first block depends only on the current token, as all of an embedding’s does.</p>
+
+<p>The random-embedding case also shows what the remainder can be. A random embedding matrix has no preferred directions, and the SAE trained on it has a dictionary that is simply a round cloud, as flat as a dictionary can be. The null’s SAE is steeper than that. So the remainder there is a fact about the SAE trained on my synthetic data, which is steeper than it ‘should’ be, and it measures nothing about a model, because there is no model. The same may be true on the trained model. This statistic cannot tell me.</p>
 </section>
 
 <section id="s7">
 <span class="kicker">7</span>
 <h2>What to ask of the next geometry claim</h2>
 
-<!-- Section 7 text goes here. -->
+<p>I do not know what makes real dictionaries flat, or what kind of synthetic data would produce an SAE that is equally flat. I have one lead, found after the fact: a measure of how much a dictionary mixes the main directions of Σ together is higher with trained weights in every pair I looked at, where the remainder is not. I did not choose it in advance, so it is a lead and not a result.</p>
+
+<p>The limits are real. This is one family of models, with small SAEs that I trained myself, and the comparisons without rarely firing latents rest on one training run each. Almost all of the nulls reach the right reconstruction error by adding dense noise, and the one sparse alternative I tried behaved like noise too.</p>
+
+<p>None of this says that the geometry of SAE dictionaries is meaningless. It says that this statistic, at this size, cannot carry the weight that was put on it, and that it took a handful of inexpensive checks to find that out. The checks apply to most claims of this kind, so here they are as questions. At what settings was it measured, and would the number move if the SAE were sparser or denser? (If the sparsity is not reported, assume it would.) Compared with what, that is, is there a baseline with the same covariance and the same reconstruction error, and does the baseline show the effect too? Which latents are counted, and do the ones that almost never fire carry the effect? Was the rule fixed first? (A result that could have come out either way, under a rule written down beforehand, is worth more than one read off a plot.) And does it need a trained model?</p>
+
+<p>The last is the one I would most like to see become routine. It costs a few extra training runs, and it is the only check here that separates what a model learned from what any network of that shape would show. That is the question to ask of the next geometry claim.</p>
+
+<p>The <a href="https://github.com/ayurpulle/sae-decoder-geometry/blob/master/paper/build/thesisA.pdf">paper</a> has the construction of the nulls, every rule and prediction with its outcome, and about forty pages of appendices. The <a href="https://github.com/ayurpulle/sae-decoder-geometry">code and stored results</a> reproduce every figure on this page.</p>
 </section>
 
 </main>
